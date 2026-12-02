@@ -1189,10 +1189,12 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-media-jumps{display:flex;flex-wrap:wrap;gap:8px}
 .fcn-media-jumps a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 13px;border:1px solid #d5bcdf;border-radius:999px;text-decoration:none}
 .fcn-media-jumps a:hover{background:#f3ebf7}
+.fcn-media-galleries{display:grid;min-width:0;gap:clamp(24px,4vw,48px)}
+#fcn-media-photos .fcn-project-feature{align-items:start}
 .fcn-media-album{min-width:0;margin:0}
 .fcn-media-photo-track{--visible:1;display:grid;grid-auto-flow:column;grid-auto-columns:100%;margin:0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin}
 .fcn-media-photo-track li{min-width:0;scroll-snap-align:start}
-.fcn-media-photo-track img{height:auto;aspect-ratio:3/2;object-fit:contain;background:#341544}
+.fcn-media-photo-track img,.fcn-media-photo-track video{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;border-radius:12px;background:#341544}
 .fcn-media-album .fcn-carousel-controls{justify-content:center;margin-top:12px}
 @media(max-width:720px){.fcn-media-page .fcn-project-feature{grid-template-columns:minmax(0,1fr)}}
 .fcn-media-album figcaption{margin:0 0 12px;color:#341544;font-size:clamp(16px,2vw,22px);font-weight:750;line-height:1.3}
@@ -3639,24 +3641,43 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
         <p>Découvrez en images les moments forts du <strong>FCN </strong>: mobilisations citoyennes, rencontres communautaires, formations, campagnes, conférences… Chaque photo témoigne de notre proximité avec le peuple et de notre travail quotidien pour refonder Haïti.</p>
         <a class="fcn-project-button" href="https://www.flickr.com/photos/203245498@N04/albums/72177720327855700">Voir l’album sur Flickr <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="fcn-media-album">
-        <figcaption id="fcn-karibe-title">Lancement officiel du parti à l’hôtel Karibe le 26 juillet 2025.</figcaption>
-        <ul class="fcn-media-photo-track" id="fcn-karibe-photos" role="list" aria-labelledby="fcn-karibe-title" tabindex="0">
-          <li><img src="./assets/fcn/karibe/01.jpg" alt="Le public face à deux intervenants sur scène" width="1280" height="854" loading="lazy" decoding="async"></li>
-          <li><img src="./assets/fcn/karibe/02.jpg" alt="Trois participants autour d’une table" width="1280" height="854" loading="lazy" decoding="async"></li>
-          <li><img src="./assets/fcn/karibe/03.jpg" alt="Un orateur au micro accompagné d’un interprète" width="1280" height="854" loading="lazy" decoding="async"></li>
-          <li><img src="./assets/fcn/karibe/04.jpg" alt="Le public assis dans la salle" width="1280" height="854" loading="lazy" decoding="async"></li>
-          <li><img src="./assets/fcn/karibe/05.jpg" alt="Une prise de parole au pupitre" width="1280" height="854" loading="lazy" decoding="async"></li>
-          <li><img src="./assets/fcn/karibe/06.jpg" alt="Une intervenante sur scène devant le public" width="1280" height="854" loading="lazy" decoding="async"></li>
-          <li><img src="./assets/fcn/karibe/07.jpg" alt="Des participants réunis dans la salle" width="1280" height="852" loading="lazy" decoding="async"></li>
-          <li><img src="./assets/fcn/karibe/08.jpg" alt="Vue d’ensemble de la salle pendant un discours" width="1280" height="854" loading="lazy" decoding="async"></li>
-        </ul>
-        <div class="fcn-carousel-controls" hidden>
-          <button type="button" class="fcn-carousel-prev" aria-controls="fcn-karibe-photos" aria-label="Photo précédente">←</button>
-          <span class="fcn-carousel-position" aria-live="polite"></span>
-          <button type="button" class="fcn-carousel-next" aria-controls="fcn-karibe-photos" aria-label="Photo suivante">→</button>
-        </div>
-      </figure>
+      <div class="fcn-media-galleries">
+        <figure class="fcn-media-album">
+          <figcaption id="fcn-karibe-title">Lancement officiel du parti à l’hôtel Karibe le 26 juillet 2025.</figcaption>
+          <ul class="fcn-media-photo-track" id="fcn-karibe-photos" role="list" aria-labelledby="fcn-karibe-title" tabindex="0">
+            <li><img src="./assets/fcn/karibe/01.jpg" alt="Le public face à deux intervenants sur scène" width="1280" height="854" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/karibe/02.jpg" alt="Trois participants autour d’une table" width="1280" height="854" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/karibe/03.jpg" alt="Un orateur au micro accompagné d’un interprète" width="1280" height="854" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/karibe/04.jpg" alt="Le public assis dans la salle" width="1280" height="854" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/karibe/05.jpg" alt="Une prise de parole au pupitre" width="1280" height="854" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/karibe/06.jpg" alt="Une intervenante sur scène devant le public" width="1280" height="854" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/karibe/07.jpg" alt="Des participants réunis dans la salle" width="1280" height="852" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/karibe/08.jpg" alt="Vue d’ensemble de la salle pendant un discours" width="1280" height="854" loading="lazy" decoding="async"></li>
+          </ul>
+          <div class="fcn-carousel-controls" hidden>
+            <button type="button" class="fcn-carousel-prev" aria-controls="fcn-karibe-photos" aria-label="Photo précédente">←</button>
+            <span class="fcn-carousel-position" aria-live="polite"></span>
+            <button type="button" class="fcn-carousel-next" aria-controls="fcn-karibe-photos" aria-label="Photo suivante">→</button>
+          </div>
+        </figure>
+        <figure class="fcn-media-album">
+          <figcaption id="fcn-jeremie-title">Lancement du parti à Jérémie le 17 octobre 2025</figcaption>
+          <ul class="fcn-media-photo-track" id="fcn-jeremie-photos" role="list" aria-labelledby="fcn-jeremie-title" tabindex="0">
+            <li><img src="./assets/fcn/jeremie/01.jpg" alt="Des participants brandissent des pancartes du FCN" width="1000" height="667" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/jeremie/02.jpg" alt="Des participants assis au premier rang" width="1000" height="667" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/jeremie/03.jpg" alt="Des pancartes levées face à la scène" width="1000" height="667" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/jeremie/04.jpg" alt="Le public assis dans la salle" width="1000" height="667" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/jeremie/05.jpg" alt="Vue de la salle et des pancartes" width="1000" height="667" loading="lazy" decoding="async"></li>
+            <li><img src="./assets/fcn/jeremie/06.jpg" alt="Un intervenant prend la parole au pupitre" width="1000" height="667" loading="lazy" decoding="async"></li>
+            <li><video src="./assets/fcn/jeremie/lancement.mp4" poster="./assets/fcn/jeremie/06.jpg" controls playsinline preload="none" aria-label="Vidéo du lancement à Jérémie"><a href="./assets/fcn/jeremie/lancement.mp4">Ouvrir la vidéo</a></video></li>
+          </ul>
+          <div class="fcn-carousel-controls" hidden>
+            <button type="button" class="fcn-carousel-prev" aria-controls="fcn-jeremie-photos" aria-label="Média précédent">←</button>
+            <span class="fcn-carousel-position" aria-live="polite"></span>
+            <button type="button" class="fcn-carousel-next" aria-controls="fcn-jeremie-photos" aria-label="Média suivant">→</button>
+          </div>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -5177,7 +5198,7 @@ document.head.append(api);
 <script id="fcn-scroll-carousels-script">
 document.querySelectorAll('.fcn-news-track, .fcn-compare-cards, .fcn-values-track, .fcn-editorial-related-track, .fcn-media-video-grid, .fcn-press-track, .fcn-diaspora-outcomes, .fcn-media-photo-track').forEach(track => {
   if (track.closest('[hidden]')) return;
-  const section = track.closest('section');
+  const section = track.closest('.fcn-media-album, section');
   const cards = [...track.children];
   const controls = section.querySelector('.fcn-carousel-controls');
   const previous = section.querySelector('.fcn-carousel-prev');
