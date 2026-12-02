@@ -1130,17 +1130,17 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-diaspora-detail-grid .fcn-diaspora-panel{border-top:3px solid #d5bcdf}
 .fcn-diaspora-detail-grid .fcn-diaspora-stats div{padding:clamp(12px,2vw,20px);border:0;border-left:3px solid #ffda24;border-radius:8px;background:#f3ebf7}
 .fcn-diaspora-detail-grid h4{margin:16px 0 7px;font-size:16px}
-.fcn-diaspora-outcomes{gap:0 clamp(20px,5vw,60px)}
-.fcn-diaspora-outcomes .fcn-diaspora-panel{padding:clamp(18px,3vw,34px) 0;border:0;border-top:1px solid #e8dceb;border-radius:0;background:transparent}
-.fcn-diaspora-outcomes .fcn-diaspora-panel h3{margin:0 0 14px;font-size:clamp(20px,2.4vw,30px);line-height:1.2;letter-spacing:-.035em}
-.fcn-diaspora-budget{grid-column:1/-1}
-.fcn-diaspora-budget .fcn-diaspora-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,34px);margin:clamp(16px,3vw,32px) 0}
-.fcn-diaspora-budget .fcn-diaspora-stats div{padding:0;border:0;background:transparent}
-.fcn-diaspora-budget .fcn-diaspora-stats dd{color:#341544}
-.fcn-diaspora-budget-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,34px);align-items:start}
-.fcn-diaspora-detail-grid .fcn-diaspora-budget-copy h4{margin-top:0}
-.fcn-diaspora-bank .fcn-diaspora-minimum{margin:14px 0 0}
-.fcn-diaspora-minimum strong{color:#341544;font-size:clamp(17px,2vw,22px)}
+.fcn-diaspora-outcomes{--visible:4;--gap:clamp(12px,1.8vw,24px);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible));gap:var(--gap);margin:0;padding:0 0 10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;list-style:none}
+.fcn-diaspora-outcomes .fcn-diaspora-panel{padding:clamp(16px,2vw,26px);border-radius:16px;scroll-snap-align:start}
+.fcn-diaspora-outcomes .fcn-diaspora-number{display:block;margin-bottom:clamp(18px,3vw,34px);color:#652b87;font-size:clamp(34px,4vw,55px);font-weight:800;line-height:1;letter-spacing:-.05em}
+.fcn-diaspora-outcomes .fcn-diaspora-panel h3{margin:0 0 14px;font-size:clamp(19px,1.75vw,25px);line-height:1.2;letter-spacing:-.035em}
+.fcn-diaspora-outcomes .fcn-diaspora-stats{margin:0 0 16px}
+.fcn-diaspora-outcomes .fcn-diaspora-stats dd{font-size:clamp(18px,1.8vw,24px)}
+.fcn-diaspora-outcomes .fcn-diaspora-panel ul{padding-left:18px;line-height:1.55}
+.fcn-diaspora-outcomes .fcn-diaspora-panel li+li{margin-top:7px}
+.fcn-diaspora-outcomes .fcn-diaspora-minimum{margin:14px 0 0;padding-top:12px;border-top:1px solid #e8dceb}
+@media(max-width:980px){.fcn-diaspora-outcomes{--visible:2}}
+@media(max-width:560px){.fcn-diaspora-outcomes{--visible:1}}
 .fcn-diaspora-detail-grid ul{padding-left:20px;line-height:1.55}
 .fcn-diaspora-detail-grid li+li{margin-top:7px}
 .fcn-diaspora-detail-grid.fcn-diaspora-integration{grid-template-columns:1fr}
@@ -1150,7 +1150,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-diaspora-program h5{margin:0 0 7px;color:#652b87;font-size:15px}
 .fcn-diaspora-program>:last-child{margin-bottom:0}
 @media(max-width:720px){
-  .fcn-diaspora-detail-grid,.fcn-diaspora-budget .fcn-diaspora-stats,.fcn-diaspora-budget-copy,.fcn-diaspora-programs{grid-template-columns:1fr}
+  .fcn-diaspora-detail-grid,.fcn-diaspora-programs{grid-template-columns:1fr}
   .fcn-diaspora-integration .fcn-diaspora-panel:first-child .fcn-diaspora-stats{grid-template-columns:1fr}
 }
 .fcn-press-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,25px);padding:0;margin:0;list-style:none}
@@ -3298,44 +3298,53 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   </section>
   <section class="fcn-project-band" id="retombees-diaspora" aria-labelledby="retombees-diaspora-title">
     <div class="fcn-about-shell fcn-project-shell">
-      <h2 id="retombees-diaspora-title">Retombées économiques potentielles</h2>
-      <div class="fcn-diaspora-detail-grid fcn-diaspora-outcomes">
-        <article class="fcn-diaspora-panel fcn-diaspora-budget">
-          <h3>1. Augmentation du budget national</h3>
+      <div class="fcn-press-carousel-header">
+        <h2 id="retombees-diaspora-title">Retombées économiques potentielles</h2>
+        <div class="fcn-carousel-controls" hidden>
+          <button type="button" class="fcn-carousel-prev" aria-controls="fcn-diaspora-outcomes-track" aria-label="Propositions précédentes">←</button>
+          <span class="fcn-carousel-position" aria-live="polite"></span>
+          <button type="button" class="fcn-carousel-next" aria-controls="fcn-diaspora-outcomes-track" aria-label="Propositions suivantes">→</button>
+        </div>
+      </div>
+      <ul class="fcn-diaspora-outcomes" id="fcn-diaspora-outcomes-track" aria-labelledby="retombees-diaspora-title" role="list" tabindex="0">
+        <li class="fcn-diaspora-panel">
+          <span class="fcn-diaspora-number" aria-hidden="true">01</span>
+          <h3>Augmentation du budget national</h3>
           <dl class="fcn-diaspora-stats">
             <div><dt>Taxe fixe proposée par Haïtien vivant à l’étranger</dt><dd>250 USD par an</dd></div>
             <div><dt>Hausse estimée du budget national</dt><dd>+1,5 milliard USD par an</dd></div>
           </dl>
-          <div class="fcn-diaspora-budget-copy">
-            <p>Collecte proposée via la <strong>DGI</strong>, les <strong>ambassades</strong>, les <strong>consulats</strong> et le <strong>Ministère des Haïtiens Vivant à l’Étranger</strong>.</p>
-            <div>
-              <h4>Autres sources de revenus</h4>
-              <ul>
-                <li>Renouvellement des <strong>passeports</strong>.</li>
-                <li>Délivrance de <strong>cartes d’identification nationales</strong>.</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-        <article class="fcn-diaspora-panel">
-          <h3>2. Incitatifs à l’investissement</h3>
+          <p>Collecte proposée via la <strong>DGI</strong>, les <strong>ambassades</strong>, les <strong>consulats</strong> et le <strong>Ministère des Haïtiens Vivant à l’Étranger</strong>.</p>
+        </li>
+        <li class="fcn-diaspora-panel">
+          <span class="fcn-diaspora-number" aria-hidden="true">02</span>
+          <h3>Autres sources de revenus</h3>
+          <ul>
+            <li>Renouvellement des <strong>passeports</strong>.</li>
+            <li>Délivrance de <strong>cartes d’identification nationales</strong>.</li>
+          </ul>
+        </li>
+        <li class="fcn-diaspora-panel">
+          <span class="fcn-diaspora-number" aria-hidden="true">03</span>
+          <h3>Incitatifs à l’investissement</h3>
           <p>Pour stimuler les investissements de la diaspora, le document propose de :</p>
           <ul>
             <li>Signer des <strong>conventions fiscales</strong> avec les pays hôtes.</li>
             <li>Mettre en place des <strong>déductions fiscales incitatives</strong>.</li>
             <li>Assurer la protection juridique des investisseurs issus de la diaspora.</li>
           </ul>
-        </article>
-        <article class="fcn-diaspora-panel fcn-diaspora-bank">
-          <h3>3. Ouverture de comptes bancaires obligatoires</h3>
+        </li>
+        <li class="fcn-diaspora-panel">
+          <span class="fcn-diaspora-number" aria-hidden="true">04</span>
+          <h3>Ouverture de comptes bancaires obligatoires</h3>
           <p>Selon la proposition, chaque émigré haïtien devrait :</p>
           <ul>
             <li>S’<strong>enregistrer au consulat</strong>.</li>
             <li>Ouvrir un compte à la <strong>BNC</strong> ou dans une banque commerciale agréée.</li>
           </ul>
           <p class="fcn-diaspora-minimum">Y déposer <strong>au moins 500 USD par an</strong> ou l’équivalent en gourdes.</p>
-        </article>
-      </div>
+        </li>
+      </ul>
       <a class="fcn-diaspora-return" href="#propositions-diaspora">Retour aux propositions <span aria-hidden="true">↑</span></a>
     </div>
   </section>
@@ -5270,7 +5279,7 @@ document.head.append(api);
 </script>
 
 <script id="fcn-scroll-carousels-script">
-document.querySelectorAll('.fcn-news-track, .fcn-compare-cards, .fcn-values-track, .fcn-editorial-related-track, .fcn-media-video-grid, .fcn-press-track').forEach(track => {
+document.querySelectorAll('.fcn-news-track, .fcn-compare-cards, .fcn-values-track, .fcn-editorial-related-track, .fcn-media-video-grid, .fcn-press-track, .fcn-diaspora-outcomes').forEach(track => {
   if (track.closest('[hidden]')) return;
   const section = track.closest('section');
   const cards = [...track.children];
