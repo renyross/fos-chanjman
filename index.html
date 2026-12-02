@@ -1156,6 +1156,17 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-press-card a:hover{text-decoration:underline}
 @media(max-width:900px){.fcn-press-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.fcn-press-grid{grid-template-columns:1fr}}
+
+.fcn-press-carousel-header{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:clamp(16px,3vw,30px)}
+.fcn-press-carousel-header h2{margin:0}
+.fcn-press-grid.fcn-press-track{--visible:3;--gap:clamp(12px,2.4vw,25px);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible));gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;padding-bottom:8px}
+.fcn-press-track .fcn-press-card{grid-template-rows:auto auto 1fr auto;scroll-snap-align:start;padding:0 0 12px;overflow:hidden;border-top:1px solid #e8dceb;border-radius:16px}
+.fcn-press-card-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 35%;background:#e8dceb}
+.fcn-press-track .fcn-press-card>:is(p,h3,a){margin-inline:clamp(14px,1.8vw,22px)}
+.fcn-press-track .fcn-press-card h3{margin-block:0;line-height:1.28}
+.fcn-press-track .fcn-press-card a{font-weight:750;color:#652b87}
+@media(max-width:900px){.fcn-press-grid.fcn-press-track{--visible:2}}
+@media(max-width:560px){.fcn-press-grid.fcn-press-track{--visible:1}}
 .fcn-interview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fcn-interview-audio{background:#341544;color:#fff}
 .fcn-interview-audio>p,.fcn-interview-audio>a{color:#ffda24}
@@ -3452,34 +3463,47 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   </section>
   <section class="fcn-project-band fcn-project-tinted" id="revue-de-presse" aria-labelledby="revue-de-presse-title">
     <div class="fcn-about-shell fcn-project-shell">
-      <h2 id="revue-de-presse-title">Revue de presse</h2>
-      <ul class="fcn-press-grid" role="list">
+      <div class="fcn-press-carousel-header">
+        <h2 id="revue-de-presse-title">Revue de presse</h2>
+        <div class="fcn-carousel-controls" hidden>
+          <button type="button" class="fcn-carousel-prev" aria-controls="fcn-press-carousel" aria-label="Articles précédents">←</button>
+          <span class="fcn-carousel-position" aria-live="polite"></span>
+          <button type="button" class="fcn-carousel-next" aria-controls="fcn-press-carousel" aria-label="Articles suivants">→</button>
+        </div>
+      </div>
+      <ul class="fcn-press-grid fcn-press-track" id="fcn-press-carousel" role="list" aria-labelledby="revue-de-presse-title" tabindex="0">
         <li class="fcn-press-card">
+          <img class="fcn-press-card-image" src="./assets/fcn/e330914185bff91143be.jpg" alt="Des participants réunis dans une salle" loading="lazy" decoding="async">
           <p>Gazette Haïti</p>
           <h3>Haïti/Politique : « Fòs Chanjman Nasyonal », un nouveau parti politique voit le jour</h3>
           <a href="https://gazettehaiti.com/node/12547" aria-label="Lire sur Gazette Haïti : Haïti/Politique : « Fòs Chanjman Nasyonal », un nouveau parti politique voit le jour">Lire l’article <span aria-hidden="true">↗</span></a>
         </li>
         <li class="fcn-press-card">
+          <img class="fcn-press-card-image" src="./assets/fcn/24f1abf8487b4f2ac253.webp" alt="Une prise de parole devant le public" loading="lazy" decoding="async">
           <p>Juno7</p>
           <h3>Lancement officiel du parti Fòs Chanjman Nasyonal (FCN) à Pétion-Ville</h3>
           <a href="https://www.juno7.ht/lancement-officiel-du-parti-fcn-a-petion-ville/" aria-label="Lire sur Juno7 : Lancement officiel du parti Fòs Chanjman Nasyonal (FCN) à Pétion-Ville">Lire l’article <span aria-hidden="true">↗</span></a>
         </li>
         <li class="fcn-press-card">
+          <img class="fcn-press-card-image" src="./assets/fcn/c18e72da08752c677429.webp" alt="Un groupe avance au milieu d’une foule" loading="lazy" decoding="async">
           <p>Le Facteur Haïti</p>
           <h3>FCN : Un nouveau parti politique qui prône le changement national</h3>
           <a href="https://lefacteurhaiti.com/fcn-un-nouveau-parti-politique-qui-prone-le-changement-national/" aria-label="Lire sur Le Facteur Haïti : FCN : Un nouveau parti politique qui prône le changement national">Lire l’article <span aria-hidden="true">↗</span></a>
         </li>
         <li class="fcn-press-card">
+          <img class="fcn-press-card-image" src="./assets/fcn/3b504d454562bdc27244.jpg" alt="Un rassemblement dans la rue" loading="lazy" decoding="async">
           <p>Le Nouvelliste</p>
           <h3>Lancement du mouvement politique Fòs Chanjman Nasyonal</h3>
           <a href="https://lenouvelliste.com/article/258476/lancement-du-mouvement-politique-fos-chanjman-nasyonal" aria-label="Lire sur Le Nouvelliste : Lancement du mouvement politique Fòs Chanjman Nasyonal">Lire l’article <span aria-hidden="true">↗</span></a>
         </li>
         <li class="fcn-press-card">
+          <img class="fcn-press-card-image" src="./assets/fcn/8b68822cf26ea404bb62.webp" alt="Portrait d’Auguste D’Meza" loading="lazy" decoding="async">
           <p>Juno7</p>
           <h3>Le Professeur Auguste D’Meza dénonce l’échec du CPT et plaide pour une nouvelle ère politique fondée sur la «MOUNITÉ»</h3>
           <a href="https://www.juno7.ht/le-professeur-auguste-dmeza-denonce-lechec-du-cpt-e/" aria-label="Lire sur Juno7 : Le Professeur Auguste D’Meza dénonce l’échec du CPT et plaide pour une nouvelle ère politique fondée sur la «MOUNITÉ»">Lire l’article <span aria-hidden="true">↗</span></a>
         </li>
         <li class="fcn-press-card">
+          <img class="fcn-press-card-image" src="./assets/fcn/9dbff0f12ccabc91aaf7.webp" alt="Logo de Fòs Chanjman Nasyonal" loading="lazy" decoding="async">
           <p>Le National</p>
           <h3>La FCN réclame le départ du CPT et des élections cette année</h3>
           <a href="https://www.lenational.org/article/politique/7484/la-fcn-reclame-le-depart-du-cpt-et-des-elections-cette-annee" aria-label="Lire sur Le National : La FCN réclame le départ du CPT et des élections cette année">Lire l’article <span aria-hidden="true">↗</span></a>
@@ -5210,7 +5234,7 @@ document.head.append(api);
 </script>
 
 <script id="fcn-scroll-carousels-script">
-document.querySelectorAll('.fcn-news-track, .fcn-compare-cards, .fcn-values-track, .fcn-editorial-related-track, .fcn-media-video-grid').forEach(track => {
+document.querySelectorAll('.fcn-news-track, .fcn-compare-cards, .fcn-values-track, .fcn-editorial-related-track, .fcn-media-video-grid, .fcn-press-track').forEach(track => {
   if (track.closest('[hidden]')) return;
   const section = track.closest('section');
   const cards = [...track.children];
