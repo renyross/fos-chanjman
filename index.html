@@ -404,15 +404,15 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-hero{min-height:clamp(600px,46vw,810px)}
 .fcn-hero-content{max-width:530px}
 .fcn-hero h1{line-height:.96}
-.fcn-hero-search{width:min(100%,480px);margin-top:20px;height:48px}
-.fcn-hero-search .fcn-search-results{top:auto;bottom:calc(100% + 6px)}
+
+
 @media(max-width:1090px){
   .fcn-nav-shell,.fcn-hero-shell{width:calc(100% - 56px)}
 }
 @media(max-width:720px){
   .fcn-nav-shell,.fcn-hero-shell{width:calc(100% - 36px)}
   .fcn-hero{min-height:600px}
-  .fcn-hero-search{margin-top:16px}
+
 }
 </style>
 
@@ -795,13 +795,25 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 </style>
 
 <style id="fcn-hero-carousel-style">
-.fcn-hero{min-height:clamp(630px,48vw,845px)}
-.fcn-hero h1{line-height:1.04;letter-spacing:-.045em}
+.fcn-hero{min-height:clamp(540px,48vw,845px);padding-block:clamp(48px,7vw,100px)}
+.fcn-hero-content{max-width:1000px}
+.fcn-hero-kicker{padding:0;background:transparent;color:#ead6f5}
+.fcn-hero h1{font-size:clamp(34px,6.6vw,94px);line-height:1.04;letter-spacing:-.05em}
+.fcn-hero h1 .fcn-hero-accent{display:block;color:#ffda24;font-weight:650}
+.fcn-hero h1 .fcn-hero-accent span{color:inherit}
+.fcn-hero-values{max-width:65ch;line-height:1.6}
+.fcn-hero-actions .fcn-button{min-height:52px;padding:12px 20px;border-radius:8px;font-size:clamp(14px,1.3vw,17px)}
+.fcn-hero-actions .fcn-primary{background:#ffda24;color:#341544}
+.fcn-hero-actions .fcn-primary:hover{background:#ffe982}
+.fcn-hero-actions .fcn-primary span{display:inline;width:auto;height:auto;border:0}
+.fcn-hero-actions .fcn-secondary{border:1px solid #ffffff85;background:#ffffff20}
 .fcn-hero-photo img[hidden]{display:none}
 .fcn-hero-photo .fcn-hero-portrait{object-position:right 15%}
+.fcn-hero-photo::after{background:linear-gradient(90deg,#25112ef5,#25112eba 58%,#25112e73)}
 @media(max-width:720px){
-  .fcn-hero{min-height:625px}
+  .fcn-hero{min-height:500px;align-items:center}
   .fcn-hero-photo .fcn-hero-portrait{object-position:85% top}
+  .fcn-hero-photo::after{background:#25112ec7}
 }
 </style>
 
@@ -1393,18 +1405,12 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   <div class="fcn-hero-shell">
     <div class="fcn-hero-content">
       <p class="fcn-hero-kicker">Fòs Chanjman Nasyonal</p>
-      <h1 id="fcn-hero-title">Nous pouvons<br><span class="fcn-hero-together">vivre à l’aise</span><span> chez nous.</span></h1>
-      <p class="fcn-hero-values">Équité · Transparence · Justice sociale · Inclusion</p>
+      <h1 id="fcn-hero-title">Nous pouvons<span class="fcn-hero-accent"><span class="fcn-hero-together">vivre à l’aise</span><span> chez nous.</span></span></h1>
+      <p class="fcn-hero-values">Fòs Chanjman Nasyonal place l’équité, la transparence, la justice sociale et l’inclusion au cœur de son projet pour Haïti.</p>
       <div class="fcn-hero-actions">
-        <a class="fcn-button fcn-primary" href="https://www.foschanjman.com/fr/devenir-membre"><span aria-hidden="true">→</span> Devenir membre</a>
-        <a class="fcn-button fcn-secondary" href="https://www.foschanjman.com/fr/projets">Découvrir nos projets</a>
+        <a class="fcn-button fcn-primary" href="https://www.foschanjman.com/fr/devenir-membre">Devenir membre <span aria-hidden="true">→</span></a>
+        <a class="fcn-button fcn-secondary" href="https://www.foschanjman.com/fr/projets">Découvrir nos projets <span aria-hidden="true">→</span></a>
       </div>
-<form class="fcn-search fcn-hero-search" role="search">
-      <label class="fcn-visually-hidden" for="fcn-hero-search-input">Rechercher sur le site</label>
-      <input id="fcn-hero-search-input" type="search" placeholder="Ex. jeunesse, diaspora, communiqués…" required>
-      <button type="submit" aria-label="Rechercher"><span aria-hidden="true"></span></button>
-      <div class="fcn-search-results" hidden></div>
-    </form>
     </div>
     <div class="fcn-hero-photo">
       <img src="./assets/fcn/f6ad4c763c682746cbf9.webp" alt="Citadelle au-dessus des montagnes, avec le drapeau haïtien" fetchpriority="high">
@@ -4854,6 +4860,7 @@ const fcnTranslate = (() => {
     "Devenir bénévole": ["Vin volontè", "Volunteer", "Ser voluntario"],
     "Faire un don": ["Fè yon don", "Donate", "Hacer una donación"],
     "Nous pouvons": ["Nou ka", "We can", "Podemos"],
+    "Fòs Chanjman Nasyonal place l’équité, la transparence, la justice sociale et l’inclusion au cœur de son projet pour Haïti.": ["Fòs Chanjman Nasyonal mete ekite, transparans, jistis sosyal ak enklizyon nan kè pwojè li pou Ayiti.", "Fòs Chanjman Nasyonal puts equity, transparency, social justice and inclusion at the heart of its plans for Haiti.", "Fòs Chanjman Nasyonal sitúa la equidad, la transparencia, la justicia social y la inclusión en el centro de su proyecto para Haití."],
     "vivre à l’aise": ["alèz", "live comfortably", "vivir bien"],
     "chez nous.": ["lakay nou.", "in our own country.", "en nuestro propio país."],
     "Équité · Transparence · Justice sociale · Inclusion": ["Ekite · Transparans · Jistis sosyal · Enklizyon", "Equity · Transparency · Social justice · Inclusion", "Equidad · Transparencia · Justicia social · Inclusión"],
