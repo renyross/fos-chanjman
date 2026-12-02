@@ -1129,7 +1129,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-diaspora-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,27px)}
 .fcn-diaspora-detail-grid .fcn-diaspora-panel{border-top:3px solid #d5bcdf}
 .fcn-diaspora-detail-grid .fcn-diaspora-stats div{padding:clamp(12px,2vw,20px);border:0;border-left:3px solid #ffda24;border-radius:8px;background:#f3ebf7}
-.fcn-diaspora-detail-grid h4{margin:16px 0 7px;font-size:16px}
+.fcn-diaspora-detail-grid h4,.fcn-diaspora-outcomes h4{margin:16px 0 7px;font-size:16px}
 .fcn-diaspora-outcomes{--visible:4;--gap:clamp(12px,1.8vw,24px);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible));gap:var(--gap);margin:0;padding:0 0 10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;list-style:none}
 .fcn-diaspora-outcomes .fcn-diaspora-panel{padding:clamp(16px,2vw,26px);border-radius:16px;scroll-snap-align:start}
 .fcn-diaspora-outcomes .fcn-diaspora-number{display:block;margin-bottom:clamp(18px,3vw,34px);color:#652b87;font-size:clamp(34px,4vw,55px);font-weight:800;line-height:1;letter-spacing:-.05em}
@@ -1144,14 +1144,12 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-diaspora-detail-grid ul{padding-left:20px;line-height:1.55}
 .fcn-diaspora-detail-grid li+li{margin-top:7px}
 .fcn-diaspora-detail-grid.fcn-diaspora-integration{grid-template-columns:1fr}
-.fcn-diaspora-integration .fcn-diaspora-panel:first-child .fcn-diaspora-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fcn-diaspora-programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fcn-diaspora-programs{display:grid;gap:12px}
 .fcn-diaspora-program{padding:12px 14px;border:1px solid #e8dceb;border-radius:8px;background:#faf7fb}
-.fcn-diaspora-program h5{margin:0 0 7px;color:#652b87;font-size:15px}
+.fcn-diaspora-program h4{margin:0 0 7px;color:#652b87;font-size:15px}
 .fcn-diaspora-program>:last-child{margin-bottom:0}
 @media(max-width:720px){
-  .fcn-diaspora-detail-grid,.fcn-diaspora-programs{grid-template-columns:1fr}
-  .fcn-diaspora-integration .fcn-diaspora-panel:first-child .fcn-diaspora-stats{grid-template-columns:1fr}
+  .fcn-diaspora-detail-grid{grid-template-columns:1fr}
 }
 .fcn-press-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,25px);padding:0;margin:0;list-style:none}
 .fcn-press-card{display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-width:0;padding:clamp(17px,2.6vw,32px);border:1px solid #e8dceb;border-top:3px solid #ffda24;border-radius:12px;background:#fff;overflow-wrap:anywhere}
@@ -3350,10 +3348,18 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   </section>
   <section class="fcn-project-band fcn-project-tinted" id="integration-diaspora" aria-labelledby="integration-diaspora-title">
     <div class="fcn-about-shell fcn-project-shell">
-      <h2 id="integration-diaspora-title">Intégration économique</h2>
-      <div class="fcn-diaspora-detail-grid fcn-diaspora-integration">
-        <article class="fcn-diaspora-panel">
-          <h3>a) Valorisation des transferts de la diaspora</h3>
+      <div class="fcn-press-carousel-header">
+        <h2 id="integration-diaspora-title">Intégration économique</h2>
+        <div class="fcn-carousel-controls" hidden>
+          <button type="button" class="fcn-carousel-prev" aria-controls="fcn-diaspora-integration-track" aria-label="Propositions précédentes">←</button>
+          <span class="fcn-carousel-position" aria-live="polite"></span>
+          <button type="button" class="fcn-carousel-next" aria-controls="fcn-diaspora-integration-track" aria-label="Propositions suivantes">→</button>
+        </div>
+      </div>
+      <ul class="fcn-diaspora-outcomes" id="fcn-diaspora-integration-track" aria-labelledby="integration-diaspora-title" role="list" tabindex="0">
+        <li class="fcn-diaspora-panel">
+          <span class="fcn-diaspora-number" aria-hidden="true">01</span>
+          <h3>Valorisation des transferts de la diaspora</h3>
           <dl class="fcn-diaspora-stats">
             <div><dt>Transferts annuels de la diaspora estimés dans le document</dt><dd>Environ 3,5 milliards USD</dd></div>
             <div><dt>Part du PIB indiquée dans le document</dt><dd>37 %</dd></div>
@@ -3365,9 +3371,10 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
             <li>Faciliter <strong>l’exportation de produits haïtiens</strong> vers les communautés de la diaspora.</li>
             <li><strong>Implanter la BNC à l’étranger</strong> (Canada, États-Unis, Chili, France, etc.) pour canaliser les fonds et en faire <strong>la Banque de la Diaspora Haïtienne</strong>.</li>
           </ul>
-        </article>
-        <article class="fcn-diaspora-panel fcn-diaspora-graduates">
-          <h3>b) Rapatriement des diplômés haïtiens</h3>
+        </li>
+        <li class="fcn-diaspora-panel">
+          <span class="fcn-diaspora-number" aria-hidden="true">02</span>
+          <h3>Rapatriement des diplômés haïtiens</h3>
           <dl class="fcn-diaspora-stats">
             <div><dt>Part des diplômés universitaires haïtiens vivant à l’étranger indiquée dans le document</dt><dd>Environ 84 %</dd></div>
           </dl>
@@ -3377,24 +3384,28 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
             <li><strong>Transférer compétences et connaissances</strong>.</li>
             <li>Servir de <strong>pont stratégique</strong> entre Haïti et les pays d’accueil.</li>
           </ul>
-          <h4>Exemples de programmes incitatifs</h4>
+        </li>
+        <li class="fcn-diaspora-panel">
+          <span class="fcn-diaspora-number" aria-hidden="true">03</span>
+          <h3>Programmes incitatifs</h3>
           <div class="fcn-diaspora-programs">
-          <div class="fcn-diaspora-program">
-            <h5>« Vinn dekouvri / wè Ayiti »</h5>
-            <ul>
-              <li>Billets aller-retour à frais partagés.</li>
-              <li>Séjour de deux semaines pour redécouvrir Haïti.</li>
-            </ul>
+            <div class="fcn-diaspora-program">
+              <h4>« Vinn dekouvri / wè Ayiti »</h4>
+              <ul>
+                <li>Billets aller-retour à frais partagés.</li>
+                <li>Séjour de deux semaines pour redécouvrir Haïti.</li>
+              </ul>
+            </div>
+            <div class="fcn-diaspora-program">
+              <h4>Programme d’incitation au retour professionnel</h4>
+              <p>Le programme prévoit une <strong>subvention de 50 %</strong> et un <strong>contrat de six mois</strong>.</p>
+              <p>Les entreprises locales ou internationales offriraient des salaires compétitifs, un logement, le transport et une prise en charge familiale.</p>
+            </div>
           </div>
-          <div class="fcn-diaspora-program">
-            <h5>Programme d’incitation au retour professionnel</h5>
-            <p>Le programme prévoit une <strong>subvention de 50 %</strong> et un <strong>contrat de six mois</strong>.</p>
-            <p>Les entreprises locales ou internationales offriraient des salaires compétitifs, un logement, le transport et une prise en charge familiale.</p>
-          </div>
-          </div>
-        </article>
-        <article class="fcn-diaspora-panel">
-          <h3>c) Tourisme comme levier de développement</h3>
+        </li>
+        <li class="fcn-diaspora-panel">
+          <span class="fcn-diaspora-number" aria-hidden="true">04</span>
+          <h3>Tourisme comme levier de développement</h3>
           <p>Les Haïtiens de la diaspora sont les <strong>principaux consommateurs du secteur touristique haïtien</strong>.</p>
           <dl class="fcn-diaspora-stats">
             <div><dt>Immigrés haïtiens cités dans le document, auxquels s’ajoutent des millions d’enfants nés à l’étranger</dt><dd>4,2 millions</dd></div>
@@ -3402,8 +3413,8 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           <p>La volonté de visiter Haïti reste forte lorsque les conditions le permettent.</p>
           <h4>« Vinn dekouvri / wè Ayiti »</h4>
           <p>Le programme peut devenir un <strong>vecteur de relance du tourisme</strong> et un outil de <strong>reconnexion culturelle</strong>.</p>
-        </article>
-      </div>
+        </li>
+      </ul>
       <a class="fcn-diaspora-return" href="#propositions-diaspora">Retour aux propositions <span aria-hidden="true">↑</span></a>
     </div>
   </section>
