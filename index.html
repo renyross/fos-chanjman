@@ -357,8 +357,8 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-search-results p,.fcn-search-results a{display:block;margin:0;padding:8px 14px;color:#432052}
 .fcn-search-results p{font-size:13px;font-weight:700}
 .fcn-search-results a:hover,.fcn-search-results a:focus-visible{background:#f4eaf8}
-.fcn-newsletter{display:inline-flex;align-items:center;gap:9px;padding:0;white-space:nowrap;border:0;background:transparent;color:#432052;font:inherit;cursor:pointer}
-.fcn-newsletter span{display:grid;place-items:center;width:36px;height:36px;border:1px solid #e4d7e9;font-size:19px}
+.fcn-header-contact{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;white-space:nowrap;border:1px solid #e4d7e9;border-radius:8px;color:#432052;font-size:14px;font-weight:800;text-decoration:none}
+.fcn-header-contact:hover{background:#f4eaf8}
 .fcn-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(540px,48vw,760px);padding-block:80px;background:#25112e}
 .fcn-hero-shell{display:block}
 .fcn-hero-content{position:relative;z-index:1;max-width:570px;padding:0}
@@ -388,7 +388,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   .fcn-search{order:1;grid-column:1/-1}
   .fcn-header .fcn-top{gap:10px}
   .fcn-top .fcn-brand img{width:clamp(92px,28vw,150px)}
-  .fcn-newsletter{display:none}
+  .fcn-header-contact{display:none}
   .fcn-hero{min-height:590px;align-items:end;padding-block:45px}
   .fcn-hero-photo{inset:0}
   .fcn-hero-photo img{object-position:72% center}
@@ -1382,7 +1382,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
       <button type="submit" aria-label="Rechercher"><span aria-hidden="true"></span></button>
       <div class="fcn-search-results" hidden></div>
     </form>
-    <button class="fcn-newsletter" type="button"><span aria-hidden="true">↗</span> Infolettre</button>
+    <a class="fcn-header-contact" href="https://www.foschanjman.com/fr/contact">Nous joindre <span aria-hidden="true">↗</span></a>
     <button class="fcn-menu-toggle" type="button" aria-controls="fcn-navigation" aria-expanded="false"><span class="fcn-menu-icon" aria-hidden="true"></span><span class="fcn-menu-label">Menu</span></button>
   </div>
   <div class="fcn-nav-band">
@@ -1471,19 +1471,6 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
       input.focus();
     });
   });
-  header.querySelector('.fcn-newsletter').addEventListener('click', () => {
-    const newsletter = document.querySelector('[data-fcn-newsletter]');
-    if (newsletter.closest('[hidden]')) {
-      const url = new URL(location.href);
-      url.searchParams.delete('page');
-      url.hash = 'fcn-newsletter-heading';
-      location.assign(url.href);
-      return;
-    }
-    newsletter.scrollIntoView({block: 'center'});
-    newsletter.querySelector('input[type="email"]')?.focus({preventScroll: true});
-  });
-
   function closeGroups(except) {
     groups.forEach(group => {
       if (group !== except) group.open = false;
