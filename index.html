@@ -472,6 +472,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-giving-form input[type=radio]:focus-visible+span{outline:2px solid #652b87;outline-offset:2px}
 .fcn-giving-fixed strong,.fcn-giving-custom{display:block;padding:6px 10px;border:1px solid #e4d7e9;border-radius:6px;background:#fff}
 .fcn-giving-form .fcn-giving-custom{display:flex;align-items:center;gap:8px;margin-top:5px;cursor:text}
+.fcn-giving-form .fcn-giving-custom[hidden]{display:none}
 .fcn-giving-custom input{min-width:0;width:100%;border:0;background:transparent;color:#341544;font:inherit}
 .fcn-giving-payment{display:grid;gap:6px}
 .fcn-giving-payment>label{color:#543d5e;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
@@ -1854,11 +1855,13 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
         <fieldset>
           <legend>02 · Votre montant indicatif</legend>
           <div class="fcn-giving-amounts">
-            <label><input type="radio" name="fcn-giving-amount" value="50"><span>50 $</span></label>
-            <label><input type="radio" name="fcn-giving-amount" value="100" checked><span>100 $</span></label>
-            <label><input type="radio" name="fcn-giving-amount" value="250"><span>250 $</span></label>
+            <label><input type="radio" name="fcn-giving-amount" value="10" checked><span>10 $US</span></label>
+            <label><input type="radio" name="fcn-giving-amount" value="20"><span>20 $US</span></label>
+            <label><input type="radio" name="fcn-giving-amount" value="50"><span>50 $US</span></label>
+            <label><input type="radio" name="fcn-giving-amount" value="100"><span>100 $US</span></label>
+            <label><input type="radio" name="fcn-giving-amount" value="custom"><span>Autre</span></label>
           </div>
-          <label class="fcn-giving-custom"><span aria-hidden="true">$</span><input type="number" min="0.01" step="0.01" inputmode="decimal" aria-label="Autre montant en dollars" placeholder="Autre montant"></label>
+          <label class="fcn-giving-custom" hidden><span aria-hidden="true">$US</span><input type="number" min="0.01" step="0.01" inputmode="decimal" aria-label="Autre montant en dollars américains" placeholder="Autre montant"></label>
         </fieldset>
         <div class="fcn-giving-payment">
           <label for="fcn-giving-processor">Processeur de paiement</label>
@@ -5032,6 +5035,7 @@ const fcnTranslate = (() => {
     "Mettre en pause": ["Pran yon poz", "Pause", "Pausar"],
     "Aucune page trouvée.": ["Nou pa jwenn okenn paj.", "No pages found.", "No se encontraron páginas."],
     "{count} résultat(s)": ["{count} rezilta", "{count} results", "{count} resultados"],
+    "Autre": ["Lòt", "Other", "Otro"],
     "À saisir sur Zeffy : {amount} $ · don ponctuel": ["Antre sou Zeffy: {amount} $ · don yon sèl fwa", "Enter on Zeffy: ${amount} · one-time donation", "Introduce en Zeffy: {amount} $ · donación única"],
     "À saisir sur Zeffy : {amount} $ · don régulier": ["Antre sou Zeffy: {amount} $ · don regilye", "Enter on Zeffy: ${amount} · recurring donation", "Introduce en Zeffy: {amount} $ · donación periódica"]
   }));
@@ -5340,28 +5344,20 @@ document.querySelectorAll('.fcn-news-track, .fcn-compare-cards, .fcn-values-trac
   const summary = form.querySelector('output');
   const custom = form.querySelector('input[type="number"]');
   const amounts = [...form.querySelectorAll('input[name="fcn-giving-amount"]')];
-  let useCustom = false;
+  const customField = custom.closest("label");
   function refresh() {
     const rhythm = form.querySelector('input[name="fcn-giving-rhythm"]:checked').value;
     const preset = amounts.find(input => input.checked);
-    const amount = useCustom && custom.validity.valid ? custom.valueAsNumber : Number(preset?.value);
+    const useCustom = preset?.value === "custom";
+    customField.hidden = !useCustom;
+    const amount = useCustom ? (custom.validity.valid ? custom.valueAsNumber : NaN) : Number(preset?.value);
     const formatted = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 2}).format(amount);
     summary.value = Number.isFinite(amount)
       ? fcnTranslate('À saisir sur Zeffy : {amount} $ · don ' + rhythm).replace('{amount}', formatted)
       : '';
   }
-  custom.addEventListener('input', () => {
-    useCustom = custom.value !== '';
-    if (useCustom) amounts.forEach(input => { input.checked = false; });
-    refresh();
-  });
-  form.addEventListener('change', event => {
-    if (amounts.includes(event.target)) {
-      useCustom = false;
-      custom.value = '';
-    }
-    refresh();
-  });
+  custom.addEventListener('input', refresh);
+  form.addEventListener('change', refresh);
   form.addEventListener('submit', event => event.preventDefault());
   document.addEventListener('fcn-language-change', refresh);
   refresh();
