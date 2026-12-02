@@ -1128,14 +1128,22 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 @media(max-width:720px){.fcn-diaspora-facts,.fcn-diaspora-fund{grid-template-columns:1fr}}
 .fcn-diaspora-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,27px)}
 .fcn-diaspora-detail-grid .fcn-diaspora-panel{border-top:3px solid #d5bcdf}
-.fcn-diaspora-detail-grid .fcn-diaspora-budget{grid-column:1/-1;background:#faf7fb;border-top-color:#ffda24}
-.fcn-diaspora-budget .fcn-diaspora-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
 .fcn-diaspora-detail-grid .fcn-diaspora-stats div{padding:clamp(12px,2vw,20px);border:0;border-left:3px solid #ffda24;border-radius:8px;background:#f3ebf7}
-.fcn-diaspora-budget .fcn-diaspora-stats div{background:#fff}
-.fcn-diaspora-budget-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);column-gap:clamp(16px,3vw,34px);align-items:start}
-.fcn-diaspora-budget-copy>p{grid-row:span 2}
 .fcn-diaspora-detail-grid h4{margin:16px 0 7px;font-size:16px}
+.fcn-diaspora-outcomes .fcn-diaspora-panel{padding:clamp(18px,3vw,34px);border-radius:18px}
+.fcn-diaspora-outcomes .fcn-diaspora-panel h3{margin:0 0 14px;font-size:clamp(21px,2.4vw,32px);line-height:1.16;letter-spacing:-.035em}
+.fcn-diaspora-outcomes .fcn-diaspora-budget{grid-column:1/-1;border:0;background:#341544;color:#fff}
+.fcn-diaspora-budget h3,.fcn-diaspora-budget h4,.fcn-diaspora-budget p,.fcn-diaspora-budget ul{color:inherit}
+.fcn-diaspora-outcomes .fcn-diaspora-budget h3{color:inherit}
+.fcn-diaspora-budget .fcn-diaspora-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);margin:clamp(14px,3vw,30px) 0}
+.fcn-diaspora-budget .fcn-diaspora-stats div{border:1px solid #ffffff38;border-radius:12px;background:#ffffff10}
+.fcn-diaspora-budget .fcn-diaspora-stats dt{color:#f3ebf7}
+.fcn-diaspora-budget .fcn-diaspora-stats dd{color:#ffda24}
+.fcn-diaspora-budget-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(14px,3vw,34px);align-items:start;padding-top:20px;border-top:1px solid #ffffff38}
 .fcn-diaspora-detail-grid .fcn-diaspora-budget-copy h4{margin-top:0}
+.fcn-diaspora-outcomes .fcn-diaspora-bank{background:#faf7fb}
+.fcn-diaspora-bank .fcn-diaspora-minimum{margin:16px 0 0;padding:14px 16px;border-inline-start:4px solid #ffda24;border-radius:8px;background:#fff}
+.fcn-diaspora-minimum strong{color:#652b87;font-size:clamp(18px,2vw,24px)}
 .fcn-diaspora-detail-grid ul{padding-left:20px;line-height:1.55}
 .fcn-diaspora-detail-grid li+li{margin-top:7px}
 .fcn-diaspora-detail-grid.fcn-diaspora-integration{grid-template-columns:1fr}
@@ -1147,7 +1155,6 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 @media(max-width:720px){
   .fcn-diaspora-detail-grid,.fcn-diaspora-budget .fcn-diaspora-stats,.fcn-diaspora-budget-copy,.fcn-diaspora-programs{grid-template-columns:1fr}
   .fcn-diaspora-integration .fcn-diaspora-panel:first-child .fcn-diaspora-stats{grid-template-columns:1fr}
-  .fcn-diaspora-budget-copy>p{grid-row:auto}
 }
 .fcn-press-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,25px);padding:0;margin:0;list-style:none}
 .fcn-press-card{display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-width:0;padding:clamp(17px,2.6vw,32px);border:1px solid #e8dceb;border-top:3px solid #ffda24;border-radius:12px;background:#fff;overflow-wrap:anywhere}
@@ -3295,7 +3302,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   <section class="fcn-project-band" id="retombees-diaspora" aria-labelledby="retombees-diaspora-title">
     <div class="fcn-about-shell fcn-project-shell">
       <h2 id="retombees-diaspora-title">Retombées économiques potentielles</h2>
-      <div class="fcn-diaspora-detail-grid">
+      <div class="fcn-diaspora-detail-grid fcn-diaspora-outcomes">
         <article class="fcn-diaspora-panel fcn-diaspora-budget">
           <h3>1. Augmentation du budget national</h3>
           <dl class="fcn-diaspora-stats">
@@ -3304,11 +3311,13 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           </dl>
           <div class="fcn-diaspora-budget-copy">
             <p>Collecte proposée via la <strong>DGI</strong>, les <strong>ambassades</strong>, les <strong>consulats</strong> et le <strong>Ministère des Haïtiens Vivant à l’Étranger</strong>.</p>
-            <h4>Autres sources de revenus</h4>
-            <ul>
-              <li>Renouvellement des <strong>passeports</strong>.</li>
-              <li>Délivrance de <strong>cartes d’identification nationales</strong>.</li>
-            </ul>
+            <div>
+              <h4>Autres sources de revenus</h4>
+              <ul>
+                <li>Renouvellement des <strong>passeports</strong>.</li>
+                <li>Délivrance de <strong>cartes d’identification nationales</strong>.</li>
+              </ul>
+            </div>
           </div>
         </article>
         <article class="fcn-diaspora-panel">
@@ -3320,14 +3329,14 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
             <li>Assurer la protection juridique des investisseurs issus de la diaspora.</li>
           </ul>
         </article>
-        <article class="fcn-diaspora-panel">
+        <article class="fcn-diaspora-panel fcn-diaspora-bank">
           <h3>3. Ouverture de comptes bancaires obligatoires</h3>
           <p>Selon la proposition, chaque émigré haïtien devrait :</p>
           <ul>
             <li>S’<strong>enregistrer au consulat</strong>.</li>
             <li>Ouvrir un compte à la <strong>BNC</strong> ou dans une banque commerciale agréée.</li>
-            <li>Y déposer <strong>au moins 500 USD par an</strong> ou l’équivalent en gourdes.</li>
           </ul>
+          <p class="fcn-diaspora-minimum">Y déposer <strong>au moins 500 USD par an</strong> ou l’équivalent en gourdes.</p>
         </article>
       </div>
       <a class="fcn-diaspora-return" href="#propositions-diaspora">Retour aux propositions <span aria-hidden="true">↑</span></a>
