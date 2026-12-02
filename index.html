@@ -1189,15 +1189,16 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-media-jumps{display:flex;flex-wrap:wrap;gap:8px}
 .fcn-media-jumps a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 13px;border:1px solid #d5bcdf;border-radius:999px;text-decoration:none}
 .fcn-media-jumps a:hover{background:#f3ebf7}
-.fcn-media-galleries{display:grid;min-width:0;gap:clamp(24px,4vw,48px)}
-#fcn-media-photos .fcn-project-feature{align-items:start}
+.fcn-photo-shell>div:first-child{max-width:70ch;margin-bottom:clamp(24px,4vw,42px)}
+.fcn-media-galleries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+@media(max-width:720px){.fcn-media-galleries{grid-template-columns:minmax(0,1fr)}}
 .fcn-media-album{min-width:0;margin:0}
-.fcn-media-photo-track{--visible:1;display:grid;grid-auto-flow:column;grid-auto-columns:100%;margin:0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.fcn-media-photo-track{--visible:1;display:grid;grid-auto-flow:column;grid-auto-columns:100%;margin:0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none}
+.fcn-media-photo-track::-webkit-scrollbar{display:none}
 .fcn-media-photo-track li{min-width:0;scroll-snap-align:start}
 .fcn-media-photo-track img,.fcn-media-photo-track video{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;border-radius:12px;background:#341544}
 .fcn-media-album .fcn-carousel-controls{justify-content:center;margin-top:12px}
 @media(max-width:720px){.fcn-media-page .fcn-project-feature{grid-template-columns:minmax(0,1fr)}}
-.fcn-media-album figcaption{margin:0 0 12px;color:#341544;font-size:clamp(16px,2vw,22px);font-weight:750;line-height:1.3}
 .fcn-media-video-intro{margin-bottom:20px}
 .fcn-media-video-intro p{margin:0;color:#543d5e}
 .fcn-media-closing{margin:0;padding-left:clamp(14px,3vw,26px);border-left:4px solid #ffda24;font-size:clamp(17px,2.4vw,27px)}
@@ -3635,16 +3636,15 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   </section>
 
   <section class="fcn-project-band fcn-project-tinted" id="fcn-media-photos" aria-labelledby="fcn-media-photos-title">
-    <div class="fcn-about-shell fcn-project-shell fcn-project-feature">
+    <div class="fcn-about-shell fcn-project-shell fcn-photo-shell">
       <div>
         <h2 id="fcn-media-photos-title">Photos</h2>
         <p>Découvrez en images les moments forts du <strong>FCN </strong>: mobilisations citoyennes, rencontres communautaires, formations, campagnes, conférences… Chaque photo témoigne de notre proximité avec le peuple et de notre travail quotidien pour refonder Haïti.</p>
         <a class="fcn-project-button" href="https://www.flickr.com/photos/203245498@N04/albums/72177720327855700">Voir l’album sur Flickr <span aria-hidden="true">↗</span></a>
       </div>
       <div class="fcn-media-galleries">
-        <figure class="fcn-media-album">
-          <figcaption id="fcn-karibe-title">Lancement officiel du parti à l’hôtel Karibe le 26 juillet 2025.</figcaption>
-          <ul class="fcn-media-photo-track" id="fcn-karibe-photos" role="list" aria-labelledby="fcn-karibe-title" tabindex="0">
+        <figure class="fcn-media-album" id="fcn-karibe-title">
+          <ul class="fcn-media-photo-track" id="fcn-karibe-photos" role="list" aria-label="Lancement officiel du parti à l’hôtel Karibe le 26 juillet 2025." tabindex="0">
             <li><img src="./assets/fcn/karibe/01.jpg" alt="Le public face à deux intervenants sur scène" width="1280" height="854" loading="lazy" decoding="async"></li>
             <li><img src="./assets/fcn/karibe/02.jpg" alt="Trois participants autour d’une table" width="1280" height="854" loading="lazy" decoding="async"></li>
             <li><img src="./assets/fcn/karibe/03.jpg" alt="Un orateur au micro accompagné d’un interprète" width="1280" height="854" loading="lazy" decoding="async"></li>
@@ -3656,13 +3656,11 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           </ul>
           <div class="fcn-carousel-controls" hidden>
             <button type="button" class="fcn-carousel-prev" aria-controls="fcn-karibe-photos" aria-label="Photo précédente">←</button>
-            <span class="fcn-carousel-position" aria-live="polite"></span>
             <button type="button" class="fcn-carousel-next" aria-controls="fcn-karibe-photos" aria-label="Photo suivante">→</button>
           </div>
         </figure>
-        <figure class="fcn-media-album">
-          <figcaption id="fcn-jeremie-title">Lancement du parti à Jérémie le 17 octobre 2025</figcaption>
-          <ul class="fcn-media-photo-track" id="fcn-jeremie-photos" role="list" aria-labelledby="fcn-jeremie-title" tabindex="0">
+        <figure class="fcn-media-album" id="fcn-jeremie-title">
+          <ul class="fcn-media-photo-track" id="fcn-jeremie-photos" role="list" aria-label="Lancement du parti à Jérémie le 17 octobre 2025" tabindex="0">
             <li><img src="./assets/fcn/jeremie/01.jpg" alt="Des participants brandissent des pancartes du FCN" width="1000" height="667" loading="lazy" decoding="async"></li>
             <li><img src="./assets/fcn/jeremie/02.jpg" alt="Des participants assis au premier rang" width="1000" height="667" loading="lazy" decoding="async"></li>
             <li><img src="./assets/fcn/jeremie/03.jpg" alt="Des pancartes levées face à la scène" width="1000" height="667" loading="lazy" decoding="async"></li>
@@ -3673,13 +3671,11 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           </ul>
           <div class="fcn-carousel-controls" hidden>
             <button type="button" class="fcn-carousel-prev" aria-controls="fcn-jeremie-photos" aria-label="Média précédent">←</button>
-            <span class="fcn-carousel-position" aria-live="polite"></span>
             <button type="button" class="fcn-carousel-next" aria-controls="fcn-jeremie-photos" aria-label="Média suivant">→</button>
           </div>
         </figure>
-        <figure class="fcn-media-album">
-          <figcaption id="fcn-cayes-title">Lancement du parti le 18 octobre 2025 aux Cayes.</figcaption>
-          <ul class="fcn-media-photo-track" id="fcn-cayes-photos" role="list" aria-labelledby="fcn-cayes-title" tabindex="0">
+        <figure class="fcn-media-album" id="fcn-cayes-title">
+          <ul class="fcn-media-photo-track" id="fcn-cayes-photos" role="list" aria-label="Lancement du parti le 18 octobre 2025 aux Cayes." tabindex="0">
             <li><img src="./assets/fcn/cayes/01.jpg" alt="Le public face à la scène du lancement" width="960" height="640" loading="lazy" decoding="async"></li>
             <li><img src="./assets/fcn/cayes/02.jpg" alt="Les participants assis au premier rang" width="1280" height="854" loading="lazy" decoding="async"></li>
             <li><img src="./assets/fcn/cayes/03.jpg" alt="Un orateur au pupitre devant le public" width="1280" height="962" loading="lazy" decoding="async"></li>
@@ -3691,7 +3687,6 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           </ul>
           <div class="fcn-carousel-controls" hidden>
             <button type="button" class="fcn-carousel-prev" aria-controls="fcn-cayes-photos" aria-label="Photo précédente">←</button>
-            <span class="fcn-carousel-position" aria-live="polite"></span>
             <button type="button" class="fcn-carousel-next" aria-controls="fcn-cayes-photos" aria-label="Photo suivante">→</button>
           </div>
         </figure>
@@ -5238,7 +5233,7 @@ document.querySelectorAll('.fcn-news-track, .fcn-compare-cards, .fcn-values-trac
     previous.disabled = page === 0;
     next.disabled = page >= total - 1;
     const label = String(page + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
-    if (position.textContent !== label) position.textContent = label;
+    if (position && position.textContent !== label) position.textContent = label;
   }
 
   function move(direction) {
