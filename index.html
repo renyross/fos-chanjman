@@ -809,6 +809,13 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-hero-actions .fcn-primary span{display:inline;width:auto;height:auto;border:0}
 .fcn-hero-actions .fcn-secondary{border:1px solid #ffffff85;background:#ffffff20}
 .fcn-hero-photo img[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .fcn-hero-photo img:not([hidden]){animation:fcn-hero-zoom 6.5s ease-in-out infinite}
+}
+@keyframes fcn-hero-zoom{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.09)}
+}
 .fcn-hero-photo .fcn-hero-portrait{object-position:right 15%}
 .fcn-hero-photo::after{background:linear-gradient(90deg,#25112ef5,#25112eba 58%,#25112e73)}
 @media(max-width:720px){
