@@ -1157,6 +1157,15 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 @media(max-width:900px){.fcn-press-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.fcn-press-grid{grid-template-columns:1fr}}
 
+
+.fcn-charter-principles{padding-block:clamp(28px,6vw,80px)}
+.fcn-charter-principles h2{max-width:22ch;margin:0 0 clamp(22px,4vw,48px);color:#341544;font-size:var(--fcn-section-title-size);font-weight:800;letter-spacing:-.05em;line-height:1.04}
+.fcn-charter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:0;padding:0;list-style:none}
+.fcn-charter-card{padding:clamp(20px,3vw,34px);border:1px solid #e8dceb;border-radius:16px;background:#faf7fc}
+.fcn-charter-card h3{margin:0 0 12px;color:#341544;font-size:clamp(19px,2.1vw,26px);font-weight:800;line-height:1.2}
+.fcn-charter-card h3::before{display:block;width:28px;height:4px;margin-bottom:16px;border-radius:4px;background:#ffda24;content:""}
+.fcn-charter-card p{max-width:62ch;margin:0;color:#543d5e;line-height:1.6}
+@media(max-width:620px){.fcn-charter-grid{grid-template-columns:1fr}}
 .fcn-press-carousel-header{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:clamp(16px,3vw,30px)}
 .fcn-press-carousel-header h2{margin:0}
 .fcn-press-grid.fcn-press-track{--visible:3;--gap:clamp(12px,2.4vw,25px);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible));gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;padding-bottom:8px}
@@ -2084,30 +2093,51 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     <h1 id="fcn-subpage-title">Charte &amp; Statuts</h1>
     <p>Consultez les principes fondateurs, les objectifs et les règles qui encadrent la vie de Fòs Chanjman Nasyonal.</p>
   </section>
-  <div class="fcn-about-shell fcn-subpage-body">
-    <section class="fcn-subpage-block"><h3>Les principes fondateurs </h3>
-<h3>et objectifs du parti sont énoncés ainsi :</h3>
-<h3><strong>Unité et solidarité nationales </strong></h3>
-<p><strong>Viser la constitution d’une nation unie et solidaire tendant vers un idéal humaniste, mue par une même volonté de progrès.</strong></p>
-<h3><strong>Participation citoyenne</strong></h3>
-<p><strong> Favoriser la participation responsable de tous les Haïtiens et Haïtiennes à la recherche de solutions aux problèmes de développement économique, social et culturel.</strong></p>
-<h3><strong>Justice sociale</strong></h3>
-<p><strong>Prôner la justice sociale par la promotion de l’équité et de l’égalité pour tous les citoyens haïtiens.</strong></p>
-<h3><strong>Renouvellement politique</strong></h3>
-<p><strong>Encourager le renouvellement de la classe politique par l’implication d’une nouvelle génération d’acteurs politiques déterminés à travailler pour le bien commun</strong></p>
-<h3><strong>Transparence et bonne gouvernance </strong></h3>
-<p><strong>Promettre la transparence et une bonne gouvernance en instaurant des mécanismes rigoureux pour une gestion rationnelle des ressources publiques</strong></p>
-<h3><strong>Sécurité alimentaire</strong></h3>
-<p>Encourager le développement de l’agriculture nationale pour atteindre la sécurité alimentaire, en appuyant particulièrement les petits exploitants et en réduisant la dépendance aux importations.</p></section>
-<section class="fcn-subpage-block"><h3>Éducation pour tous</h3>
-<p><strong>Prioriser l’accès à une éducation de qualité pour tous, et développer des formations alignées sur les besoins du développement socio-économique</strong></p>
-<h3>Sécurité publique renforcée </h3>
-<p><strong>Instaurer la sécurité en modernisant et en renforçant les forces de l’ordre (<em>PNH et FADH</em>)</strong></p>
-<h3>Réforme de la santé</h3>
-<p><strong>Réaliser la réforme du système de santé en modernisant les infrastructures sanitaires et en offrant de meilleures conditions de travail au personnel de santé</strong></p>
-<p>Développement durable</p>
-<p><strong>S’inscrire dans une démarche de développement durable en intégrant les énergies renouvelables, en lançant un programme national de reboisement et en améliorant la gestion écologique des déchets</strong></p></section>
-  </div>
+  <section class="fcn-about-shell fcn-charter-principles" aria-labelledby="fcn-charter-principles-title">
+    <h2 id="fcn-charter-principles-title">Les principes fondateurs et objectifs du parti</h2>
+    <ul class="fcn-charter-grid" role="list">
+      <li class="fcn-charter-card">
+        <h3>Unité et solidarité nationales</h3>
+        <p>Viser la constitution d’une nation unie et solidaire tendant vers un idéal humaniste, mue par une même volonté de progrès.</p>
+      </li>
+      <li class="fcn-charter-card">
+        <h3>Participation citoyenne</h3>
+        <p>Favoriser la participation responsable de tous les Haïtiens et Haïtiennes à la recherche de solutions aux problèmes de développement économique, social et culturel.</p>
+      </li>
+      <li class="fcn-charter-card">
+        <h3>Justice sociale</h3>
+        <p>Prôner la justice sociale par la promotion de l’équité et de l’égalité pour tous les citoyens haïtiens.</p>
+      </li>
+      <li class="fcn-charter-card">
+        <h3>Renouvellement politique</h3>
+        <p>Encourager le renouvellement de la classe politique par l’implication d’une nouvelle génération d’acteurs politiques déterminés à travailler pour le bien commun</p>
+      </li>
+      <li class="fcn-charter-card">
+        <h3>Transparence et bonne gouvernance</h3>
+        <p>Promettre la transparence et une bonne gouvernance en instaurant des mécanismes rigoureux pour une gestion rationnelle des ressources publiques</p>
+      </li>
+      <li class="fcn-charter-card">
+        <h3>Sécurité alimentaire</h3>
+        <p>Encourager le développement de l’agriculture nationale pour atteindre la sécurité alimentaire, en appuyant particulièrement les petits exploitants et en réduisant la dépendance aux importations.</p>
+      </li>
+      <li class="fcn-charter-card">
+        <h3>Éducation pour tous</h3>
+        <p>Prioriser l’accès à une éducation de qualité pour tous, et développer des formations alignées sur les besoins du développement socio-économique</p>
+      </li>
+      <li class="fcn-charter-card">
+        <h3>Sécurité publique renforcée</h3>
+        <p>Instaurer la sécurité en modernisant et en renforçant les forces de l’ordre (<em>PNH et FADH</em>)</p>
+      </li>
+      <li class="fcn-charter-card">
+        <h3>Réforme de la santé</h3>
+        <p>Réaliser la réforme du système de santé en modernisant les infrastructures sanitaires et en offrant de meilleures conditions de travail au personnel de santé</p>
+      </li>
+      <li class="fcn-charter-card">
+        <h3>Développement durable</h3>
+        <p>S’inscrire dans une démarche de développement durable en intégrant les énergies renouvelables, en lançant un programme national de reboisement et en améliorant la gestion écologique des déchets</p>
+      </li>
+    </ul>
+  </section>
 </main>
 </template>
 <template id="fcn-subpage-conseil-administratif" data-title="Conseil administratif">
