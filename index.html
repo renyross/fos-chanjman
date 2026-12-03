@@ -4768,6 +4768,13 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   const routes = new Set(subpages.map(template => template.id.slice('fcn-subpage-'.length)));
   const current = new URL(location.href);
   const target = current.searchParams.get('page');
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (target === 'diaspora' && current.hash === '#retombees-diaspora' && navigation?.type === 'reload') {
+    current.searchParams.delete('page');
+    current.hash = '';
+    location.replace(current.href);
+    return;
+  }
   const template = subpages.find(page => page.id === 'fcn-subpage-' + target);
   if (template) {
     document.querySelector('.fcn-hero').hidden = true;
