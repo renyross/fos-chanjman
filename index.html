@@ -4815,6 +4815,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     else destination.searchParams.delete('page');
     destination.hash = href.hash;
     link.href = destination.href;
+    link.setAttribute('data-fcn-local-route', '');
     if (slug && slug === target) link.setAttribute('aria-current', 'page');
     if (slug === 'a-propos-de-nous') link.setAttribute('data-fcn-about-link', '');
   }
@@ -5050,7 +5051,10 @@ const fcnTranslate = (() => {
   const summary = languageMenu.querySelector('summary');
   const choices = [...languageMenu.querySelectorAll('a[hreflang]')];
   const languages = ['ht', 'en', 'es'];
-  const roots = document.querySelectorAll('title, .fcn-header, .fcn-hero, .fcn-home-main, .fcn-site-footer, .fcn-back-top');
+  const subpage = document.querySelector('#fcn-subpage main');
+  const subpageTitle = subpage ? document.title.replace(/ \| Fòs Chanjman Nasyonal$/, '') : '';
+  const roots = document.querySelectorAll('title, .fcn-header, .fcn-hero, .fcn-home-main, #fcn-subpage main, .fcn-site-footer, .fcn-back-top');
+  const localLinks = document.querySelectorAll('a[data-fcn-local-route]');
   const entries = [];
   const attributes = ['alt', 'aria-label', 'placeholder', 'title'];
   let language = 'fr';
@@ -5082,16 +5086,20 @@ const fcnTranslate = (() => {
     }
   }
 
+  function withLanguage(url, code) {
+    const destination = new URL(url);
+    if (code === 'fr') destination.searchParams.delete('lang');
+    else destination.searchParams.set('lang', code);
+    return destination.href;
+  }
+
   function applyLanguage(code) {
     const selected = choices.find(choice => choice.hreflang === code) ?? choices[0];
     language = selected.hreflang;
     document.documentElement.lang = language;
     entries.forEach(update => update());
-    const subpage = document.querySelector('#fcn-subpage main');
-    if (subpage) {
-      subpage.lang = 'fr';
-      document.title = (subpage.dataset.pageTitle || document.querySelector('#fcn-subpage h1').textContent) + ' | Fòs Chanjman Nasyonal';
-    }
+    if (subpage) document.title = translate(subpageTitle) + ' | Fòs Chanjman Nasyonal';
+    for (const link of localLinks) link.href = withLanguage(link.href, language);
     summary.textContent = language.toUpperCase();
     summary.setAttribute('aria-label', selected.dataset.languageLabel);
     choices.forEach(choice => {
@@ -5099,22 +5107,23 @@ const fcnTranslate = (() => {
       else choice.removeAttribute('aria-current');
     });
     const play = document.querySelector('.fcn-podcast-play');
-    play.setAttribute('aria-label', translate(play.firstElementChild.textContent === 'Ⅱ' ? 'Mettre en pause' : 'Lire'));
+    if (play) play.setAttribute('aria-label', translate(play.firstElementChild.textContent === 'Ⅱ' ? 'Mettre en pause' : 'Lire'));
     document.dispatchEvent(new Event('fcn-language-change'));
   }
 
   for (const choice of choices) {
-    const url = new URL(location.href);
-    if (choice.hreflang === 'fr') url.searchParams.delete('lang');
-    else url.searchParams.set('lang', choice.hreflang);
-    choice.href = url.href;
+    choice.href = withLanguage(location.href, choice.hreflang);
     choice.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      history.replaceState(history.state, '', choice.href);
       applyLanguage(choice.hreflang);
       languageMenu.open = false;
       summary.focus();
+      try {
+        history.replaceState(history.state, '', choice.href);
+      } catch (error) {
+        if (error.name !== 'SecurityError') throw error;
+      }
     });
   }
 
