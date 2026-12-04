@@ -5120,8 +5120,22 @@ const fcnTranslate = (() => {
     document.dispatchEvent(new Event('fcn-language-change'));
   }
 
+  const publicHosts = ['www.foschanjman.com', 'foschanjman.com'];
+  const embeddedOnPublicSite = window.top !== window && document.referrer
+    && publicHosts.includes(new URL(document.referrer).hostname);
+  const languageUrl = new URL(location.href);
+  if (embeddedOnPublicSite) {
+    languageUrl.hostname = 'www.foschanjman.com';
+    languageUrl.pathname = '/fr/';
+  }
+
   for (const choice of choices) {
-    choice.href = withLanguage(location.href, choice.hreflang);
+    choice.href = withLanguage(languageUrl, choice.hreflang);
+    if (embeddedOnPublicSite) {
+      // Update the visible, shareable address outside the Brizy iframe.
+      choice.target = '_top';
+      continue;
+    }
     choice.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
