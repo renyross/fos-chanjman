@@ -874,16 +874,28 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-project-kicker{margin:0 0 14px;color:#652b87;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .fcn-project-feature img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .fcn-project-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
-.fcn-candidates-table-wrap{overflow-x:auto;border:1px solid #e8dceb;border-radius:8px}
-.fcn-candidates-table{width:100%;min-width:640px;border-collapse:collapse;text-align:left;color:#543d5e}
-.fcn-candidates-table th,.fcn-candidates-table td{padding:12px 16px;vertical-align:top}
-.fcn-candidates-table thead{background:#f3ebf7;color:#341544}
-.fcn-candidates-table tbody tr{border-top:1px solid #e8dceb}
-.fcn-candidates-table tbody th{color:#341544}
-.fcn-candidates-pagination{margin-top:32px}
-.fcn-candidates-menu{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.fcn-candidates-menu a{padding:8px 14px;border:1px solid #e8dceb;border-radius:8px;color:#652b87;font-weight:750}
-.fcn-candidates-menu a[aria-current="page"]{background:#652b87;border-color:#652b87;color:#fff}
+.fcn-candidates-directory{padding-block:clamp(28px,5vw,68px);background:#f6f1f8}
+.fcn-candidates-menu{display:flex;flex-wrap:wrap;gap:4px;padding:7px;margin:18px 0 24px;border:1px solid #e8dceb;border-radius:16px;background:#fff}
+.fcn-candidates-menu a{padding:9px 14px;border-radius:10px;color:#543d5e;font-weight:750}
+.fcn-candidates-menu a:hover{background:#f3ebf7}
+.fcn-candidates-menu a[aria-current="page"]{background:#341544;color:#fff}
+.fcn-candidates-layout{display:grid;grid-template-columns:clamp(190px,22%,260px) minmax(0,1fr);align-items:start;gap:clamp(16px,2.4vw,30px)}
+.fcn-candidates-filters{display:grid;gap:14px;padding:20px;border:1px solid #e8dceb;border-radius:16px;background:#fff}
+.fcn-candidates-filters h3,.fcn-candidate-card h3{margin:0;color:#341544}
+.fcn-candidates-filters label{display:grid;gap:5px;font-weight:700;color:#543d5e}
+.fcn-candidates-filters select{width:100%;min-height:44px;padding:8px 10px;border:1px solid #ccb5d6;border-radius:8px;background:#faf7fc;color:#341544;font:inherit;font-weight:500}
+.fcn-candidates-filters button{min-height:44px;justify-content:center;cursor:pointer}
+.fcn-candidates-summary{margin:0 0 14px;color:#543d5e;font-weight:700}
+.fcn-candidates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px}
+.fcn-candidate-card{min-width:0;display:grid;grid-template-rows:auto 1fr;overflow:hidden;border:1px solid #e8dceb;border-radius:14px;background:#fff}
+.fcn-candidate-monogram{display:grid;place-items:center;min-height:112px;background:#eaddf0;color:#652b87}
+.fcn-candidate-monogram span{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#faf4fc;font-size:21px;font-weight:800}
+.fcn-candidate-copy{display:grid;align-content:start;gap:9px;padding:14px}
+.fcn-candidate-card h3{font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.fcn-candidate-copy p{margin:0;color:#543d5e;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.fcn-candidate-copy .fcn-candidate-office{justify-self:start;padding:3px 8px;border-radius:6px;background:#f3ebf7;color:#652b87;font-weight:750}
+.fcn-candidates-pagination{margin-top:24px}
+@media(max-width:680px){.fcn-candidates-layout{grid-template-columns:1fr}}
 .fcn-project-page .fcn-project-button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 14px;border-radius:6px;background:#ffda24;color:#341544;text-decoration:none}
 .fcn-project-page .fcn-project-button:hover{background:#ffe982}
 .fcn-project-tinted{background:#f3ebf7}
@@ -3860,14 +3872,37 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
       <a href="https://www.foschanjman.com/fr/conseil-administratif">Découvrir le Conseil administratif <span aria-hidden="true">↗</span></a>
     </div>
   </section>
-  <section class="fcn-about-shell fcn-team" aria-labelledby="fcn-candidats-list">
-    <div class="fcn-team-header">
+  <section class="fcn-candidates-directory" aria-labelledby="fcn-candidats-list">
+    <div class="fcn-about-shell">
       <h2 id="fcn-candidats-list">Les candidatures</h2>
-      <p>Les candidatures sont regroupées par poste. Choisissez un poste pour filtrer le tableau.</p>
+      <nav class="fcn-candidates-menu" aria-label="Filtrer les candidatures par poste"></nav>
+      <div class="fcn-candidates-layout">
+        <form class="fcn-candidates-filters">
+          <h3>Filtrer les candidats</h3>
+          <label>Poste <select name="poste"><option value="">Tous les postes</option></select></label>
+          <label>Département <select name="departement"><option value="">Tous les départements</option></select></label>
+          <label>Commune <select name="commune"><option value="">Toutes les communes</option></select></label>
+          <button type="submit" class="fcn-project-button">Appliquer les filtres</button>
+        </form>
+        <div>
+          <p class="fcn-candidates-summary"></p>
+          <div class="fcn-candidates-grid"></div>
+          <nav class="fcn-project-actions fcn-candidates-pagination" aria-label="Pages des candidatures"></nav>
+        </div>
+      </div>
     </div>
-    <nav class="fcn-candidates-menu" aria-label="Filtrer les candidatures par poste"></nav>
-    <div class="fcn-candidates-table-wrap" role="region" aria-label="Tableau des candidatures" tabindex="0">
-      <table class="fcn-candidates-table" aria-labelledby="fcn-candidats-list">
+    <template class="fcn-candidate-card-template">
+      <article class="fcn-candidate-card">
+        <div class="fcn-candidate-monogram" aria-hidden="true"><span></span></div>
+        <div class="fcn-candidate-copy">
+          <h3></h3>
+          <p class="fcn-candidate-office"></p>
+          <p class="fcn-candidate-position"></p>
+          <p class="fcn-candidate-location"></p>
+        </div>
+      </article>
+    </template>
+    <table class="fcn-candidates-table" hidden>
         <thead>
           <tr><th scope="col">Nom</th><th scope="col">Sexe</th><th scope="col">Poste</th><th scope="col">Position</th><th scope="col">Localité</th></tr>
         </thead>
@@ -4663,8 +4698,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           <tr><th scope="row">Rosemitha VOLCY</th><td>F</td><td>CASEC</td><td>2ème Adjoint</td><td>Chambellan, Grand’Anse<br>1ère Section Déjean</td></tr>
           <tr><th scope="row">Joseph Wilson ZEUS</th><td>M</td><td>CASEC</td><td>2ème Adjoint</td><td>Arniquet, Sud<br>3ème Section d’Arniquet</td></tr>
         </tbody>
-      </table>
-    </div>
+    </table>
   </section>
 </main>
 </template>
@@ -5563,60 +5597,126 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     const content = template.content.cloneNode(true);
     if (target === 'candidats') {
       const table = content.querySelector('.fcn-candidates-table');
-      const body = table.tBodies[0];
-      const originalRows = [...body.rows];
+      const candidates = [...table.tBodies[0].rows].map(row => {
+        const [name, sex, office, position, locality] = [...row.cells];
+        const [place, department] = locality.firstChild.textContent.split(', ');
+        return {
+          name: name.textContent, sex: sex.textContent, office: office.textContent,
+          position: position.textContent, department: department ?? (office.textContent === 'Président' ? '' : place),
+          commune: department ? place : '',
+          place, section: locality.querySelector('br')?.nextSibling?.textContent ?? ''
+        };
+      });
+      table.remove();
+
       const offices = new Map([
         ['president', 'Président'], ['senateur', 'Sénateur'], ['depute', 'Député'],
-        ['maire', 'Maire'],
-        ['casec', 'CASEC'], ['asec', 'ASEC']
+        ['maire', 'Maire'], ['casec', 'CASEC'], ['asec', 'ASEC']
       ]);
-      const requestedOffice = current.searchParams.get('poste');
-      const office = offices.has(requestedOffice) ? requestedOffice : '';
+      const form = content.querySelector('.fcn-candidates-filters');
+      const officeSelect = form.elements.poste;
+      const departmentSelect = form.elements.departement;
+      const communeSelect = form.elements.commune;
+      const distinct = values => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+      for (const [value, label] of offices) officeSelect.add(new Option(label, value));
+      for (const value of distinct(candidates.map(candidate => candidate.department))) {
+        departmentSelect.add(new Option(value, value));
+      }
+      const updateCommunes = () => {
+        const selected = communeSelect.value;
+        communeSelect.length = 1;
+        const matching = candidates.filter(candidate => !departmentSelect.value || candidate.department === departmentSelect.value);
+        for (const value of distinct(matching.map(candidate => candidate.commune))) {
+          communeSelect.add(new Option(value, value));
+        }
+        communeSelect.value = [...communeSelect.options].some(option => option.value === selected) ? selected : '';
+      };
+      for (const select of [officeSelect, departmentSelect]) {
+        const value = current.searchParams.get(select.name);
+        if ([...select.options].some(option => option.value === value)) select.value = value;
+      }
+      updateCommunes();
+      const requestedCommune = current.searchParams.get('commune');
+      if ([...communeSelect.options].some(option => option.value === requestedCommune)) communeSelect.value = requestedCommune;
+      departmentSelect.addEventListener('change', updateCommunes);
+
+      const office = officeSelect.value;
+      const filterUrl = (officeValue, pageNumber) => {
+        const url = new URL(current);
+        for (const [key, value] of [
+          ['poste', officeValue], ['departement', departmentSelect.value],
+          ['commune', communeSelect.value], ['liste', pageNumber]
+        ]) {
+          if (value) url.searchParams.set(key, value);
+          else url.searchParams.delete(key);
+        }
+        url.hash = 'fcn-candidats-list';
+        return url;
+      };
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        location.assign(filterUrl(officeSelect.value, null));
+      });
+
       const menu = content.querySelector('.fcn-candidates-menu');
       for (const [value, label] of [['', 'Tous les postes'], ...offices]) {
-        const url = new URL(current);
-        url.searchParams.delete('liste');
-        if (value) url.searchParams.set('poste', value);
-        else url.searchParams.delete('poste');
-        url.hash = 'fcn-candidats-list';
         const link = document.createElement('a');
-        link.href = url.href;
+        link.href = filterUrl(value, null).href;
         link.textContent = label;
         link.setAttribute('data-fcn-external', '');
         if (value === office) link.setAttribute('aria-current', 'page');
         menu.append(link);
       }
       const labels = office ? [offices.get(office)] : [...offices.values()];
-      const records = labels.flatMap(label => originalRows.filter(row => row.cells[2].textContent === label));
+      const records = labels.flatMap(label => candidates.filter(candidate => candidate.office === label
+        && (!departmentSelect.value || candidate.department === departmentSelect.value)
+        && (!communeSelect.value || candidate.commune === communeSelect.value)));
       const pageSize = 10;
       const totalPages = Math.ceil(records.length / pageSize);
       const requestedPage = Number(current.searchParams.get('liste'));
       const page = Number.isSafeInteger(requestedPage)
-        ? Math.min(totalPages, Math.max(1, requestedPage))
+        ? Math.min(Math.max(1, totalPages), Math.max(1, requestedPage))
         : 1;
       const first = (page - 1) * pageSize;
       const last = Math.min(first + pageSize, records.length);
-      body.replaceChildren(...records.slice(first, last));
+      const summary = content.querySelector('.fcn-candidates-summary');
+      summary.textContent = records.length
+        ? `${records.length} candidature${records.length > 1 ? 's' : ''} · ${first + 1} à ${last}`
+        : 'Aucune candidature ne correspond à ces filtres.';
 
-      const pagination = document.createElement('nav');
-      pagination.className = 'fcn-project-actions fcn-candidates-pagination';
-      pagination.setAttribute('aria-label', 'Pages des candidatures');
-      const status = document.createElement('span');
-      status.textContent = `Page ${page} sur ${totalPages} · Candidats ${first + 1} à ${last} sur ${records.length}`;
-      pagination.append(status);
-      for (const [label, number] of [['Précédente', page - 1], ['Suivante', page + 1]]) {
-        if (number < 1 || number > totalPages) continue;
-        const url = new URL(current);
-        url.searchParams.set('liste', number);
-        url.hash = 'fcn-candidats-list';
-        const link = document.createElement('a');
-        link.className = 'fcn-project-button';
-        link.href = url.href;
-        link.textContent = label;
-        link.setAttribute('data-fcn-external', '');
-        pagination.append(link);
+      const grid = content.querySelector('.fcn-candidates-grid');
+      const cardTemplate = content.querySelector('.fcn-candidate-card-template');
+      for (const candidate of records.slice(first, last)) {
+        const card = cardTemplate.content.cloneNode(true);
+        const names = candidate.name.split(/\s+/);
+        card.querySelector('.fcn-candidate-monogram span').textContent = names[0][0] + names.at(-1)[0];
+        card.querySelector('h3').textContent = candidate.name;
+        card.querySelector('.fcn-candidate-office').textContent = candidate.office;
+        const position = card.querySelector('.fcn-candidate-position');
+        position.textContent = [candidate.position !== '—' ? candidate.position : '', candidate.sex !== '—' ? `Sexe ${candidate.sex}` : ''].filter(Boolean).join(' · ');
+        position.hidden = !position.textContent;
+        const locality = card.querySelector('.fcn-candidate-location');
+        locality.textContent = [candidate.place, candidate.commune && candidate.department].filter(Boolean).join(', ');
+        if (candidate.section) locality.append(document.createElement('br'), candidate.section);
+        grid.append(card);
       }
-      table.closest('.fcn-candidates-table-wrap').after(pagination);
+
+      const pagination = content.querySelector('.fcn-candidates-pagination');
+      pagination.hidden = totalPages < 2;
+      if (totalPages > 1) {
+        const status = document.createElement('span');
+        status.textContent = `Page ${page} sur ${totalPages}`;
+        pagination.append(status);
+        for (const [label, number] of [['Précédente', page - 1], ['Suivante', page + 1]]) {
+          if (number < 1 || number > totalPages) continue;
+          const link = document.createElement('a');
+          link.className = 'fcn-project-button';
+          link.href = filterUrl(office, number).href;
+          link.textContent = label;
+          link.setAttribute('data-fcn-external', '');
+          pagination.append(link);
+        }
+      }
     }
     container.append(content);
     container.hidden = false;
@@ -5660,8 +5760,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     if (slug && !routes.has(slug)) continue;
     const destination = new URL(current);
     if (target === 'candidats') {
-      destination.searchParams.delete('liste');
-      destination.searchParams.delete('poste');
+      for (const key of ['liste', 'poste', 'departement', 'commune']) destination.searchParams.delete(key);
     }
     if (slug) destination.searchParams.set('page', slug);
     else destination.searchParams.delete('page');
@@ -5989,7 +6088,7 @@ const fcnTranslate = (() => {
     const url = new URL(shareContent[language].url);
     if (subpage) {
       const current = new URL(location.href);
-      for (const key of ['page', 'poste', 'liste']) {
+      for (const key of ['page', 'poste', 'departement', 'commune', 'liste']) {
         const value = current.searchParams.get(key);
         if (value) url.searchParams.set(key, value);
       }
