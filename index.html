@@ -872,6 +872,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-project-kicker{margin:0 0 14px;color:#652b87;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .fcn-project-feature img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .fcn-project-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+.fcn-candidates-pagination{margin-top:24px}
 .fcn-project-page .fcn-project-button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 14px;border-radius:6px;background:#ffda24;color:#341544;text-decoration:none}
 .fcn-project-page .fcn-project-button:hover{background:#ffe982}
 .fcn-project-tinted{background:#f3ebf7}
@@ -8133,7 +8134,40 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     document.querySelector('.fcn-hero').hidden = true;
     document.querySelector('.fcn-home-main').hidden = true;
     const container = document.getElementById('fcn-subpage');
-    container.append(template.content.cloneNode(true));
+    const content = template.content.cloneNode(true);
+    if (target === 'candidats') {
+      const cards = [...content.querySelectorAll('.fcn-project-card')];
+      const pageSize = 10;
+      const totalPages = Math.ceil(cards.length / pageSize);
+      const requestedPage = Number(current.searchParams.get('liste'));
+      const page = Number.isSafeInteger(requestedPage)
+        ? Math.min(totalPages, Math.max(1, requestedPage))
+        : 1;
+      const first = (page - 1) * pageSize;
+      const last = Math.min(first + pageSize, cards.length);
+      [...cards.slice(0, first), ...cards.slice(last)].forEach(card => card.remove());
+
+      const pagination = document.createElement('nav');
+      pagination.className = 'fcn-about-shell fcn-project-actions fcn-candidates-pagination';
+      pagination.setAttribute('aria-label', 'Pages des candidatures');
+      const status = document.createElement('span');
+      status.textContent = `Page ${page} sur ${totalPages} · Fiches ${first + 1} à ${last} sur ${cards.length}`;
+      pagination.append(status);
+      for (const [label, number] of [['Précédente', page - 1], ['Suivante', page + 1]]) {
+        if (number < 1 || number > totalPages) continue;
+        const url = new URL(current);
+        url.searchParams.set('liste', number);
+        url.hash = '';
+        const link = document.createElement('a');
+        link.className = 'fcn-project-button';
+        link.href = url.href;
+        link.textContent = label;
+        link.setAttribute('data-fcn-external', '');
+        pagination.append(link);
+      }
+      content.querySelector('.fcn-project-cards').after(pagination);
+    }
+    container.append(content);
     container.hidden = false;
     if (location.protocol === 'http:' || location.protocol === 'https:') {
       container.querySelectorAll('iframe[data-fcn-video-src]').forEach(frame => {
@@ -8174,6 +8208,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     const slug = localSlug ?? (match?.[1] === 'editorial' ? 'blog' : match?.[1]);
     if (slug && !routes.has(slug)) continue;
     const destination = new URL(current);
+    if (target === 'candidats') destination.searchParams.delete('liste');
     if (slug) destination.searchParams.set('page', slug);
     else destination.searchParams.delete('page');
     destination.hash = href.hash;
