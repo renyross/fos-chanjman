@@ -5781,7 +5781,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
       const records = labels.flatMap(label => candidates.filter(candidate => candidate.office === label
         && (!departmentSelect.value || candidate.department === departmentSelect.value)
         && (!communeSelect.value || candidate.commune === communeSelect.value)));
-      const pageSize = 10;
+      const pageSize = 12;
       const totalPages = Math.ceil(records.length / pageSize);
       const requestedPage = Number(current.searchParams.get('liste'));
       const page = Number.isSafeInteger(requestedPage)
