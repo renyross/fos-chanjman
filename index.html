@@ -5597,21 +5597,37 @@ const fcnTranslate = (() => {
     return destination.href;
   }
 
+  function currentShareUrl() {
+    const url = new URL(shareContent[language].url);
+    if (subpage) {
+      const current = new URL(location.href);
+      for (const key of ['page', 'poste', 'liste']) {
+        const value = current.searchParams.get(key);
+        if (value) url.searchParams.set(key, value);
+      }
+      url.hash = current.hash;
+    }
+    return url.href;
+  }
+
   function applyLanguage(code) {
     const selected = choices.find(choice => choice.hreflang === code) ?? choices[0];
     language = selected.hreflang;
     document.documentElement.lang = language;
     const share = shareContent[language];
-    shareButton.textContent = share.button;
-    shareInput.value = share.url;
+    shareButton.textContent = subpage
+      ? ({fr: 'Partager cette page', ht: 'Pataje paj sa a', en: 'Share this page', es: 'Compartir esta página'})[language]
+      : share.button;
+    shareInput.value = currentShareUrl();
     shareInput.setAttribute('aria-label', share.copy);
     shareInput.hidden = true;
     shareStatus.textContent = '';
-    shareTitle.forEach(meta => { meta.content = share.title; });
+    const pageTitle = subpage ? translate(subpageTitle) + ' | Fòs Chanjman Nasyonal' : share.title;
+    shareTitle.forEach(meta => { meta.content = pageTitle; });
     shareDescription.forEach(meta => { meta.content = share.description; });
-    shareUrl.content = share.url;
+    shareUrl.content = shareInput.value;
     entries.forEach(update => update());
-    if (subpage) document.title = translate(subpageTitle) + ' | Fòs Chanjman Nasyonal';
+    if (subpage) document.title = pageTitle;
     for (const link of localLinks) link.href = withLanguage(link.href, language);
     summary.textContent = language.toUpperCase();
     summary.setAttribute('aria-label', selected.dataset.languageLabel);
@@ -5657,8 +5673,9 @@ const fcnTranslate = (() => {
   shareButton.hidden = false;
   shareButton.addEventListener('click', async () => {
     const share = shareContent[language];
+    shareInput.value = currentShareUrl();
     try {
-      await navigator.clipboard.writeText(share.url);
+      await navigator.clipboard.writeText(shareInput.value);
       shareStatus.textContent = share.copied;
     } catch {
       shareInput.hidden = false;
