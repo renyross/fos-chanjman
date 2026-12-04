@@ -307,6 +307,11 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-sub[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .fcn-subpanel{position:absolute;top:100%;left:0;min-width:215px;width:max-content;max-width:275px;padding:8px;background:#fff;border:1px solid #e9ddeb;border-radius:12px;box-shadow:0 14px 35px #35114423}
 .fcn-language .fcn-subpanel{left:auto;right:0;min-width:130px}
+.fcn-language-share{display:block;width:100%;padding:9px 12px;border:0;border-top:1px solid #e8dceb;background:none;color:#432052;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.fcn-language-share:hover,.fcn-language-share:focus-visible{background:#f4eaf8}
+.fcn-language-share-url{display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:4px;padding:6px;color:#432052;font-size:14px}
+.fcn-language-share[hidden],.fcn-language-share-url[hidden],.fcn-language-share-status:empty{display:none}
+.fcn-language-share-status{display:block;padding:4px 12px;color:#432052;font-size:13px}
 .fcn-subpanel a{display:block;padding:9px 12px;color:#432052;font-size:14px;border-radius:6px}
 .fcn-subpanel a:hover,.fcn-subpanel a:focus-visible{background:#f4eaf8}
 .fcn-button{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:46px;padding:10px 17px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:800;line-height:1.2}
@@ -1419,6 +1424,9 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           <a href="?lang=ht" lang="ht" hreflang="ht" data-language-label="Lang : kreyòl">Kreyòl</a>
           <a href="?lang=en" lang="en" hreflang="en" data-language-label="Language: English">English</a>
           <a href="?lang=es" lang="es" hreflang="es" data-language-label="Idioma: español">Español</a>
+          <button type="button" class="fcn-language-share" hidden>Partager le site</button>
+          <input class="fcn-language-share-url" type="url" readonly hidden>
+          <span class="fcn-language-share-status" role="status"></span>
         </div>
       </details>
       <a class="fcn-button fcn-donate" href="https://www.foschanjman.com/fr/don">Faire un don <span class="fcn-donate-arrow" aria-hidden="true">→</span></a>
@@ -5135,6 +5143,46 @@ const fcnTranslate = (() => {
   }));
   const languageMenu = document.querySelector('.fcn-language');
   const summary = languageMenu.querySelector('summary');
+  const shareButton = languageMenu.querySelector('.fcn-language-share');
+  const shareInput = languageMenu.querySelector('.fcn-language-share-url');
+  const shareStatus = languageMenu.querySelector('.fcn-language-share-status');
+  const shareContent = {
+  "fr": {
+    "url": "https://renyross.github.io/fos-chanjman/francais/",
+    "title": "Fòs Chanjman Nasyonal — Accueil",
+    "description": "Fòs Chanjman Nasyonal place le peuple au cœur de sa vision. Découvrez le site en français.",
+    "button": "Partager le site",
+    "copied": "Lien copié",
+    "copy": "Copier le lien"
+  },
+  "ht": {
+    "url": "https://renyross.github.io/fos-chanjman/kreyol/",
+    "title": "Fòs Chanjman Nasyonal — Akèy",
+    "description": "Fòs Chanjman Nasyonal mete pèp la nan kè vizyon li. Dekouvri sit la an kreyòl ayisyen.",
+    "button": "Pataje sit la",
+    "copied": "Lyen an kopye",
+    "copy": "Kopye lyen an"
+  },
+  "en": {
+    "url": "https://renyross.github.io/fos-chanjman/english/",
+    "title": "Fòs Chanjman Nasyonal — Home",
+    "description": "Fòs Chanjman Nasyonal puts people at the heart of its vision. Explore the site in English.",
+    "button": "Share the site",
+    "copied": "Link copied",
+    "copy": "Copy the link"
+  },
+  "es": {
+    "url": "https://renyross.github.io/fos-chanjman/espanol/",
+    "title": "Fòs Chanjman Nasyonal — Inicio",
+    "description": "Fòs Chanjman Nasyonal pone al pueblo en el centro de su visión. Descubre el sitio en español.",
+    "button": "Compartir el sitio",
+    "copied": "Enlace copiado",
+    "copy": "Copiar el enlace"
+  }
+};
+  const shareTitle = document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]');
+  const shareDescription = document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"], meta[name="description"]');
+  const shareUrl = document.querySelector('meta[property="og:url"]');
   const choices = [...languageMenu.querySelectorAll('a[hreflang]')];
   const languages = ['ht', 'en', 'es'];
   const subpage = document.querySelector('#fcn-subpage main');
@@ -5183,6 +5231,15 @@ const fcnTranslate = (() => {
     const selected = choices.find(choice => choice.hreflang === code) ?? choices[0];
     language = selected.hreflang;
     document.documentElement.lang = language;
+    const share = shareContent[language];
+    shareButton.textContent = share.button;
+    shareInput.value = share.url;
+    shareInput.setAttribute('aria-label', share.copy);
+    shareInput.hidden = true;
+    shareStatus.textContent = '';
+    shareTitle.forEach(meta => { meta.content = share.title; });
+    shareDescription.forEach(meta => { meta.content = share.description; });
+    shareUrl.content = share.url;
     entries.forEach(update => update());
     if (subpage) document.title = translate(subpageTitle) + ' | Fòs Chanjman Nasyonal';
     for (const link of localLinks) link.href = withLanguage(link.href, language);
@@ -5226,6 +5283,19 @@ const fcnTranslate = (() => {
       }
     });
   }
+
+  shareButton.hidden = false;
+  shareButton.addEventListener('click', async () => {
+    const share = shareContent[language];
+    try {
+      await navigator.clipboard.writeText(share.url);
+      shareStatus.textContent = share.copied;
+    } catch {
+      shareInput.hidden = false;
+      shareInput.focus();
+      shareInput.select();
+    }
+  });
 
   applyLanguage(new URLSearchParams(location.search).get('lang'));
   return translate;
