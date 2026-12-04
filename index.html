@@ -5026,19 +5026,19 @@ const fcnTranslate = (() => {
   const publicHosts = ['www.foschanjman.com', 'foschanjman.com'];
   const embeddedOnPublicSite = window.top !== window && document.referrer
     && publicHosts.includes(new URL(document.referrer).hostname);
-  const languageUrl = new URL(location.href);
-  if (embeddedOnPublicSite) {
-    languageUrl.hostname = 'www.foschanjman.com';
-    languageUrl.pathname = '/fr/';
-  }
-
   for (const choice of choices) {
-    choice.href = withLanguage(languageUrl, choice.hreflang);
+    const url = new URL(location.href);
     if (embeddedOnPublicSite) {
-      // Update the visible, shareable address outside the Brizy iframe.
+      // The public language path also supplies the localized social preview.
+      const publicUrl = new URL(shareContent[choice.hreflang].url);
+      url.hostname = publicUrl.hostname;
+      url.pathname = publicUrl.pathname;
+      url.searchParams.delete('lang');
+      choice.href = url.href;
       choice.target = '_top';
       continue;
     }
+    choice.href = withLanguage(url, choice.hreflang);
     choice.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
