@@ -879,6 +879,9 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-candidates-table tbody tr{border-top:1px solid #e8dceb}
 .fcn-candidates-table tbody th{color:#341544}
 .fcn-candidates-pagination{margin-top:32px}
+.fcn-candidates-menu{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.fcn-candidates-menu a{padding:8px 14px;border:1px solid #e8dceb;border-radius:8px;color:#652b87;font-weight:750}
+.fcn-candidates-menu a[aria-current="page"]{background:#652b87;border-color:#652b87;color:#fff}
 .fcn-project-page .fcn-project-button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 14px;border-radius:6px;background:#ffda24;color:#341544;text-decoration:none}
 .fcn-project-page .fcn-project-button:hover{background:#ffe982}
 .fcn-project-tinted{background:#f3ebf7}
@@ -3857,8 +3860,9 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   <section class="fcn-about-shell fcn-team" aria-labelledby="fcn-candidats-list">
     <div class="fcn-team-header">
       <h2 id="fcn-candidats-list">Les candidatures</h2>
-      <p>Les candidatures sont classées par ordre alphabétique du nom de famille.</p>
+      <p>Les candidatures sont regroupées par poste. Choisissez un poste pour filtrer le tableau.</p>
     </div>
+    <nav class="fcn-candidates-menu" aria-label="Filtrer les candidatures par poste"></nav>
     <div class="fcn-candidates-table-wrap" role="region" aria-label="Tableau des candidatures" tabindex="0">
       <table class="fcn-candidates-table" aria-labelledby="fcn-candidats-list">
         <thead>
@@ -5170,7 +5174,30 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     const content = template.content.cloneNode(true);
     if (target === 'candidats') {
       const table = content.querySelector('.fcn-candidates-table');
-      const records = [...table.tBodies[0].rows];
+      const body = table.tBodies[0];
+      const originalRows = [...body.rows];
+      const offices = new Map([
+        ['senateur', 'Sénateur'], ['depute', 'Député'], ['maire', 'Maire'],
+        ['casec', 'CASEC'], ['asec', 'ASEC']
+      ]);
+      const requestedOffice = current.searchParams.get('poste');
+      const office = offices.has(requestedOffice) ? requestedOffice : '';
+      const menu = content.querySelector('.fcn-candidates-menu');
+      for (const [value, label] of [['', 'Tous les postes'], ...offices]) {
+        const url = new URL(current);
+        url.searchParams.delete('liste');
+        if (value) url.searchParams.set('poste', value);
+        else url.searchParams.delete('poste');
+        url.hash = 'fcn-candidats-list';
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.textContent = label;
+        link.setAttribute('data-fcn-external', '');
+        if (value === office) link.setAttribute('aria-current', 'page');
+        menu.append(link);
+      }
+      const labels = office ? [offices.get(office)] : [...offices.values()];
+      const records = labels.flatMap(label => originalRows.filter(row => row.cells[2].textContent === label));
       const pageSize = 10;
       const totalPages = Math.ceil(records.length / pageSize);
       const requestedPage = Number(current.searchParams.get('liste'));
@@ -5179,7 +5206,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
         : 1;
       const first = (page - 1) * pageSize;
       const last = Math.min(first + pageSize, records.length);
-      [...records.slice(0, first), ...records.slice(last)].forEach(card => card.remove());
+      body.replaceChildren(...records.slice(first, last));
 
       const pagination = document.createElement('nav');
       pagination.className = 'fcn-project-actions fcn-candidates-pagination';
@@ -5242,7 +5269,10 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     const slug = localSlug ?? (match?.[1] === 'editorial' ? 'blog' : match?.[1]);
     if (slug && !routes.has(slug)) continue;
     const destination = new URL(current);
-    if (target === 'candidats') destination.searchParams.delete('liste');
+    if (target === 'candidats') {
+      destination.searchParams.delete('liste');
+      destination.searchParams.delete('poste');
+    }
     if (slug) destination.searchParams.set('page', slug);
     else destination.searchParams.delete('page');
     destination.hash = href.hash;
