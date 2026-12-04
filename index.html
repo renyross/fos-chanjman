@@ -620,7 +620,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-home-main h2{font-weight:750;letter-spacing:-.043em}
 .fcn-home-main .fcn-content-section+.fcn-content-section{margin-top:clamp(38px,7vw,90px)}
 .fcn-home-main .fcn-engagement{box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2vw,26px);width:100%;margin:0;padding:clamp(26px,4.2vw,60px) max(24px,calc((100% - 1220px)/2));background:#f7f5f8}
-.fcn-engagement article{display:grid;grid-template-columns:.9fr 1.1fr;min-width:0;min-height:clamp(285px,30vw,370px);background:#341544;color:#fff}
+.fcn-engagement article{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;min-width:0;min-height:clamp(285px,30vw,370px);background:#341544;color:#fff}
 .fcn-engagement article:last-child{background:#eee3f3;color:#341544}
 .fcn-engagement img{display:block;width:100%;height:100%;object-fit:cover}
 .fcn-engagement article>div{display:grid;grid-template-rows:auto auto 1fr auto;align-content:start;gap:clamp(10px,1.55vw,20px);min-width:0;padding:clamp(13px,2.4vw,30px)}
@@ -630,6 +630,8 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-engagement article:last-child .fcn-engagement-label{color:#652b87}
 .fcn-engagement article:last-child .fcn-engagement-description{color:#543d5e}
 .fcn-engagement a{display:flex;align-items:center;justify-content:space-between;gap:7px;padding-top:10px;border-top:1px solid #ffffff50;color:inherit;font-size:clamp(13px,1.15vw,16px);font-weight:750}
+.fcn-engagement article a::after{content:"";position:absolute;inset:0;z-index:1}
+.fcn-engagement article a:focus-visible::after{box-shadow:inset 0 0 0 3px #8f53af;border-radius:inherit}
 .fcn-nav .fcn-donate,.fcn-engagement article a.fcn-donate{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:fit-content;max-width:100%;min-height:44px;padding:5px 6px 5px 15px;border:1px solid #e8bb16;border-radius:999px;background:#ffda24;color:#341544;font-size:15px;font-weight:800;line-height:1.2;text-decoration:none}
 .fcn-donate .fcn-donate-arrow{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:#341544;color:#fff;font-size:17px}
 .fcn-nav .fcn-donate:hover,.fcn-engagement article a.fcn-donate:hover{background:#ffe982;color:#341544}
