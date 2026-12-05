@@ -5989,14 +5989,17 @@ function fcnPublicPageUrl(source = location.href) {
 
 function fcnSyncEmbeddedPage() {
   if (window.parent === window) return;
-  const parentOrigin = document.referrer ? new URL(document.referrer).origin : 'https://www.foschanjman.com';
-  if (!['https://www.foschanjman.com', 'https://foschanjman.com'].includes(parentOrigin)) return;
   const page = fcnCurrentPageUrl();
-  window.parent.postMessage({
+  const address = {
     type: 'fcn-page-address',
     search: page.search,
     hash: page.hash
-  }, parentOrigin);
+  };
+  // Preview redirects can replace the referrer with a GitHub Pages URL.
+  const allowedParents = new Set([location.origin, 'https://www.foschanjman.com', 'https://foschanjman.com']);
+  for (const origin of allowedParents) {
+    if (origin !== 'null') window.parent.postMessage(address, origin);
+  }
 }
 
 window.addEventListener('hashchange', fcnSyncEmbeddedPage);
