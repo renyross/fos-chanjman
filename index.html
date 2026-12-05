@@ -5945,11 +5945,21 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 function fcnPublicPageUrl(source = location.href) {
   const page = new URL(source);
   const localHosts = ['localhost', '127.0.0.1', '[::1]'];
-  if (['http:', 'https:'].includes(page.protocol) && !localHosts.includes(page.hostname)) return page.href;
-  const published = new URL('https://renyross.github.io/fos-chanjman/');
-  published.search = page.search;
-  published.hash = page.hash;
-  return published.href;
+  const hosted = ['http:', 'https:'].includes(page.protocol) && !localHosts.includes(page.hostname);
+  const publicPage = hosted ? new URL(page) : new URL('https://renyross.github.io/fos-chanjman/');
+  publicPage.search = page.search;
+  publicPage.hash = page.hash;
+
+  const route = page.searchParams.get('page');
+  if (!route || !document.getElementById(`fcn-subpage-${route}`)) return publicPage.href;
+  const candidate = route === 'candidat' ? document.documentElement.dataset.fcnCandidateSlug : '';
+  const slug = candidate ? `${route}/${candidate}` : route;
+  const share = new URL(`partage/${slug}/`, publicPage);
+  share.search = publicPage.search;
+  share.searchParams.delete('page');
+  share.searchParams.delete('candidat');
+  share.hash = publicPage.hash;
+  return share.href;
 }
 </script>
 <script id="fcn-index-subpage-script">
@@ -6575,6 +6585,7 @@ function fcnPublicPageUrl(source = location.href) {
       const requestedSlug = current.searchParams.get('candidat');
       const candidate = candidates.find(item => item.slug === requestedSlug) ?? candidates[0];
       if (candidate) {
+        document.documentElement.dataset.fcnCandidateSlug = candidate.slug;
         const isFemale = candidate.sex === 'F';
         const roleLabel = isFemale ? 'Candidate' : 'Candidat';
         const localityText = [candidate.place, candidate.commune && candidate.department].filter(Boolean).join(', ') || 'Haïti';
