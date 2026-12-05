@@ -5975,6 +5975,21 @@ function fcnPublicPageUrl(source = location.href) {
   return share.href;
 }
 
+function fcnSyncEmbeddedPage() {
+  if (window.parent === window) return;
+  const parentOrigin = document.referrer ? new URL(document.referrer).origin : 'https://www.foschanjman.com';
+  if (!['https://www.foschanjman.com', 'https://foschanjman.com'].includes(parentOrigin)) return;
+  const page = fcnCurrentPageUrl();
+  window.parent.postMessage({
+    type: 'fcn-page-address',
+    search: page.search,
+    hash: page.hash
+  }, parentOrigin);
+}
+
+window.addEventListener('hashchange', fcnSyncEmbeddedPage);
+window.addEventListener('pageshow', fcnSyncEmbeddedPage);
+
 function fcnShowPageAddress() {
   const current = fcnCurrentPageUrl();
   const share = new URL(fcnPublicPageUrl(current));
@@ -6102,6 +6117,7 @@ function fcnShowPageAddress() {
           const address = new URL(location.href);
           address.searchParams.set('vue', view);
           history.replaceState(history.state, '', address.href);
+          fcnSyncEmbeddedPage();
         });
       }
       const filterDrawer = directory.querySelector('.fcn-candidates-filter-drawer');
@@ -7342,6 +7358,7 @@ const fcnTranslate = (() => {
     const play = document.querySelector('.fcn-podcast-play');
     if (play) play.setAttribute('aria-label', translate(play.firstElementChild.textContent === 'Ⅱ' ? 'Mettre en pause' : 'Lire'));
     document.dispatchEvent(new CustomEvent('fcn-language-change', { detail: { translate } }));
+    queueMicrotask(fcnSyncEmbeddedPage);
   }
 
   for (const choice of choices) {
