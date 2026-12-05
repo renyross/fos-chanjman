@@ -15,7 +15,14 @@
   <meta name="twitter:description" content="Fòs Chanjman Nasyonal place le peuple au cœur de sa vision. Découvrez le site en français.">
   <link rel="canonical" href="https://renyross.github.io/fos-chanjman/francais/">
   <script>
-    location.replace("https://www.foschanjman.com/fr/");
+    const current = new URL(location.href);
+    const destination = current.searchParams.has('page')
+      ? new URL('../', current)
+      : new URL("https://www.foschanjman.com/fr/");
+    for (const [key, value] of current.searchParams) destination.searchParams.set(key, value);
+    if (!destination.searchParams.has('lang') && 'fr' !== 'fr') destination.searchParams.set('lang', 'fr');
+    destination.hash = current.hash;
+    location.replace(destination.href);
   </script>
 </head>
 <body>

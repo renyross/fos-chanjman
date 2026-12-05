@@ -15,7 +15,14 @@
   <meta name="twitter:description" content="Fòs Chanjman Nasyonal mete pèp la nan kè vizyon li. Dekouvri sit la an kreyòl ayisyen.">
   <link rel="canonical" href="https://renyross.github.io/fos-chanjman/kreyol/">
   <script>
-    location.replace("https://www.foschanjman.com/fr/?lang=ht");
+    const current = new URL(location.href);
+    const destination = current.searchParams.has('page')
+      ? new URL('../', current)
+      : new URL("https://www.foschanjman.com/fr/?lang=ht");
+    for (const [key, value] of current.searchParams) destination.searchParams.set(key, value);
+    if (!destination.searchParams.has('lang') && 'ht' !== 'fr') destination.searchParams.set('lang', 'ht');
+    destination.hash = current.hash;
+    location.replace(destination.href);
   </script>
 </head>
 <body>

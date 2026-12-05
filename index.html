@@ -874,46 +874,248 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-project-kicker{margin:0 0 14px;color:#652b87;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .fcn-project-feature img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .fcn-project-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
-.fcn-candidates-directory{padding-block:clamp(28px,5vw,68px);background:#f6f1f8}
-.fcn-candidates-menu{display:flex;flex-wrap:wrap;gap:4px;padding:7px;margin:18px 0 24px;border:1px solid #e8dceb;border-radius:16px;background:#fff}
-.fcn-candidates-menu a{padding:9px 14px;border-radius:10px;color:#543d5e;font-weight:750}
-.fcn-candidates-menu a:hover{background:#f3ebf7}
-.fcn-candidates-menu a[aria-current="page"]{background:#341544;color:#fff}
-.fcn-candidates-map{margin-bottom:26px;padding:clamp(12px,2.2vw,24px);border:1px solid #e8dceb;border-radius:16px;background:#fff}
-.fcn-candidates-map-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}
-.fcn-candidates-map-header h3{margin:0;color:#341544}
-.fcn-candidates-map-header p,.fcn-map-source{margin:4px 0 0;color:#543d5e;font-size:14px}
-.fcn-map-overview,.fcn-map-departments a{display:inline-flex;padding:7px 12px;border:1px solid #d9c4e3;border-radius:8px;color:#652b87;font-weight:750}
-.fcn-map-viewport{position:relative;overflow:hidden;border:1px solid #e8dceb;border-radius:12px;background:#f3eef8}
-.fcn-haiti-map{display:block;width:100%;height:auto;max-height:520px}
-.fcn-map-region path{fill:#c7acd7;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;fill-rule:evenodd}
-.fcn-map-region:hover path,.fcn-map-region:focus-visible path,.fcn-map-region[aria-current="true"] path{fill:#805193}
-.fcn-map-label rect{fill:#fff;stroke:#ddcbe5;stroke-width:1}
-.fcn-map-label text{fill:#341544;font-size:13px;font-weight:800;pointer-events:none}
-.fcn-map-label:hover rect,.fcn-map-label[data-selected] rect{fill:#ffda24}
-.fcn-map-controls{position:absolute;top:10px;right:10px;display:grid;gap:4px}
-.fcn-map-controls button{width:44px;height:44px;border:1px solid #d9c4e3;border-radius:8px;background:#fff;color:#341544;font:inherit;font-size:22px;font-weight:700;line-height:1;cursor:pointer}
+.fcn-candidates-directory h2{margin:0;color:#341544;font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.2}
+.fcn-candidates-directory #fcn-candidats-list{margin-bottom:20px;scroll-margin-top:100px}
+.fcn-candidates-directory{padding-block:clamp(24px,4vw,54px);border-top:1px solid #e8dceb;background:#f6f1f8;color:#341544}
+.fcn-candidates-layout{display:grid;grid-template-columns:clamp(190px,19%,230px) minmax(0,1fr);align-items:start;gap:clamp(16px,2vw,24px)}
+.fcn-candidates-filters{display:grid;gap:14px;padding:clamp(14px,1.8vw,20px);border:1px solid #e8dceb;border-radius:10px;background:#fff}
+.fcn-candidates-filters h3,.fcn-candidates-map-header h3{margin:0;color:#341544;font-size:1rem}
+.fcn-filter-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding-bottom:10px;border-bottom:1px solid #e8dceb}
+.fcn-filter-reset{display:inline-flex;align-items:center;min-height:32px;color:#652b87;font-size:.8rem;text-underline-offset:.2em}
+.fcn-filter-field{position:relative;display:grid;align-content:end;gap:5px;min-width:0;color:#341544;font-size:.875rem;font-weight:750;line-height:1.35}
+.fcn-filter-field::after{content:"";position:absolute;right:13px;bottom:20px;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.fcn-filter-field:has(select:disabled)::after{color:#6f5879}
+.fcn-candidates-filters select{appearance:none;display:block;width:100%;min-width:0;height:46px;padding:0 30px 0 10px;border:1px solid #d5bcdf;border-radius:6px;background:#faf7fc;color:#341544;font:inherit;font-weight:500;cursor:pointer}
+.fcn-candidates-filters select:hover:not(:disabled){border-color:#652b87;background:#fff}
+.fcn-candidates-filters select:disabled{opacity:1;border-color:#e8dceb;background:#f6f1f8;color:#6f5879;cursor:default}
+.fcn-candidates-filters select:focus-visible,.fcn-map-controls button:focus-visible,.fcn-map-actions>*:focus-visible,.fcn-candidates-tabs a:focus-visible,.fcn-candidates-sort select:focus-visible,.fcn-filter-submit:focus-visible{outline:2px solid #652b87;outline-offset:2px}
+@media(forced-colors:active){
+  .fcn-candidates-filters select{appearance:auto;padding-inline-end:10px}
+  .fcn-filter-field::after{display:none}
+}
+.fcn-candidates-results{min-width:0}
+.fcn-candidates-results-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px}
+.fcn-candidates-summary{margin:4px 0 0;color:#543d5e;font-size:.925rem}
+.fcn-candidates-empty{margin:0;padding:16px 18px;border:1px solid #e8dceb;border-radius:12px;background:#fff;color:#543d5e}
+.fcn-candidates-active{display:flex;flex-wrap:wrap;gap:8px}
+.fcn-candidates-active:empty{display:none}
+.fcn-candidates-active a,.fcn-map-departments a{display:inline-flex;padding:7px 12px;border:1px solid #652b87;border-radius:4px;background:#f3eef8;color:#652b87}
+.fcn-candidates-active a{border-radius:6px;text-decoration:none}
+.fcn-candidates-map{font-size:14px;margin:0 0 clamp(16px,2.4vw,26px);scroll-margin-top:100px;border:1px solid #e8dceb;border-radius:6px;background:#fff}
+.fcn-map-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;padding:10px 12px}
+.fcn-map-source{margin:0}
+.fcn-map-viewport{position:relative;overflow:hidden;border-bottom:1px solid #e8dceb;border-radius:5px 5px 0 0;background:#f3eef8}
+.fcn-candidates-map-header{position:absolute;z-index:1;top:14px;left:14px;max-width:calc(100% - 76px);padding:10px 14px;border-radius:3px;background:#fff;pointer-events:none}
+.fcn-candidates-map-header[data-department-info]{width:min(235px,calc(100% - 76px));padding:12px 16px;border:1px solid #e8dceb;border-radius:5px;box-shadow:0 6px 20px #34154418}
+.fcn-candidates-map-header[data-department-info] p{color:#341544}
+.fcn-candidates-map .fcn-candidates-map-header h3{font-size:inherit;text-transform:uppercase}
+.fcn-candidates-map-header p,.fcn-map-source{margin:4px 0 0;color:#543d5e;font-size:inherit}
+.fcn-haiti-map{display:block;width:100%;height:clamp(260px,38vw,460px)}
+.fcn-map-region path{fill:#c7acd7;stroke:#fff;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;fill-rule:evenodd}
+.fcn-map-region:hover path,.fcn-map-region:focus-visible path{fill:#996bb1}
+.fcn-map-region[data-preview] path{fill:#805193;stroke:#341544;stroke-width:2.5}
+.fcn-map-label rect{fill:#fff;stroke:#e8dceb}
+.fcn-map-label text{fill:#341544;font-size:var(--fcn-map-label-size,14px);font-weight:800;dominant-baseline:central;text-transform:uppercase;pointer-events:none}
+.fcn-map-label:hover rect{fill:#f3ebf7}
+.fcn-map-label[data-preview] rect{fill:#ffda24;stroke:#fff;stroke-width:2}
+.fcn-map-label[data-preview] text{fill:#341544}
+.fcn-map-controls{position:absolute;top:10px;right:10px;display:grid;gap:2px}
+.fcn-map-actions{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}
+.fcn-map-controls button,.fcn-map-actions>*{display:inline-grid;place-items:center;min-height:40px;padding:6px 10px;border:1px solid #e8dceb;border-radius:4px;background:#fff;color:#341544;font:inherit;cursor:pointer}
+.fcn-map-actions>[hidden]{display:none}
+.fcn-map-controls button{width:40px;font-weight:750}
 .fcn-map-controls button:disabled{opacity:.55;cursor:default}
-.fcn-map-departments{display:none;flex-wrap:wrap;gap:6px;margin-top:12px}
-.fcn-map-departments a[aria-current="true"]{background:#341544;color:#fff}
-@media(max-width:680px){.fcn-map-departments{display:flex}.fcn-map-label{display:none}}
-.fcn-candidates-layout{display:grid;grid-template-columns:clamp(190px,22%,260px) minmax(0,1fr);align-items:start;gap:clamp(16px,2.4vw,30px)}
-.fcn-candidates-filters{display:grid;gap:14px;padding:20px;border:1px solid #e8dceb;border-radius:16px;background:#fff}
-.fcn-candidates-filters h3,.fcn-candidate-card h3{margin:0;color:#341544}
-.fcn-candidates-filters label{display:grid;gap:5px;font-weight:700;color:#543d5e}
-.fcn-candidates-filters select{width:100%;min-height:44px;padding:8px 10px;border:1px solid #ccb5d6;border-radius:8px;background:#faf7fc;color:#341544;font:inherit;font-weight:500}
-.fcn-candidates-filters button{min-height:44px;justify-content:center;cursor:pointer}
-.fcn-candidates-summary{margin:0 0 14px;color:#543d5e;font-weight:700}
-.fcn-candidates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px}
-.fcn-candidate-card{min-width:0;display:grid;grid-template-rows:auto 1fr;overflow:hidden;border:1px solid #e8dceb;border-radius:14px;background:#fff}
-.fcn-candidate-monogram{display:grid;place-items:center;min-height:112px;background:#eaddf0;color:#652b87}
-.fcn-candidate-monogram span{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#faf4fc;font-size:21px;font-weight:800}
-.fcn-candidate-copy{display:grid;align-content:start;gap:9px;padding:14px}
-.fcn-candidate-card h3{font-size:16px;line-height:1.3;overflow-wrap:anywhere}
-.fcn-candidate-copy p{margin:0;color:#543d5e;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
-.fcn-candidate-copy .fcn-candidate-office{justify-self:start;padding:3px 8px;border-radius:6px;background:#f3ebf7;color:#652b87;font-weight:750}
-.fcn-candidates-pagination{margin-top:24px}
-@media(max-width:680px){.fcn-candidates-layout{grid-template-columns:1fr}}
+.fcn-map-departments{display:none;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid #e8dceb}
+.fcn-candidates-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px;margin-bottom:12px;border:1px solid #e8dceb;border-radius:10px;background:#fff}
+.fcn-candidates-tabs a{display:inline-flex;align-items:center;min-height:42px;padding:6px 13px;border-radius:6px;color:#543d5e;font-size:.9rem;font-weight:750}
+.fcn-candidates-tabs a:hover{background:#f3eef8}
+.fcn-candidates-tabs a[aria-current="page"]{background:#341544;color:#fff}
+.fcn-candidates-view{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:10px 14px;margin-bottom:20px;border:1px solid #e8dceb;border-radius:10px;background:#fff;color:#543d5e;font-size:.9rem}
+.fcn-candidates-view p{margin:0}
+.fcn-candidates-view strong,.fcn-candidates-view a{color:#652b87;font-weight:750}
+.fcn-candidates-view>a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:6px;background:#f3eef8;text-decoration:none}
+.fcn-candidates-view>a:hover,.fcn-candidates-active a:hover{background:#eaddf0}
+.fcn-candidates-sort select{min-height:42px;padding:6px 12px;border:1px solid #e8dceb;border-radius:6px;background:#fff;color:#341544;font:inherit}
+.fcn-filter-submit{min-height:44px;margin-top:2px;border:0;border-radius:6px;background:#652b87;color:#fff;font:inherit;font-weight:750;cursor:pointer;grid-column:1/-1}
+.fcn-filter-submit:hover{background:#50216c}
+.fcn-candidates-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fcn-candidates-grid[hidden]{display:none}
+.fcn-candidate-card{position:relative;min-width:0;display:grid;grid-template-rows:auto 1fr;overflow:hidden;border:1px solid #e8dceb;border-radius:10px;background:#fff;color:#341544;transition:border-color .18s ease}
+.fcn-candidate-card:has(.fcn-candidate-card-link:hover){border-color:#b78fd0}
+.fcn-candidate-card:has(.fcn-candidate-card-link:focus-visible){outline:3px solid #652b87;outline-offset:-3px}
+.fcn-candidate-card-link{color:inherit;text-decoration:none}
+.fcn-candidate-card-link::after{content:"";position:absolute;inset:0}
+.fcn-candidate-card-link:focus-visible{outline:none}
+.fcn-candidate-monogram{position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:#eaddf0}
+.fcn-candidate-monogram span{position:absolute;bottom:0;width:48%;height:28%;border-radius:999px 999px 0 0;background:#b78fd0}
+.fcn-candidate-monogram span::before{content:"";position:absolute;bottom:calc(100% + 15%);left:25%;width:50%;aspect-ratio:1;border-radius:50%;background:#b78fd0}
+.fcn-candidate-monogram img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.fcn-candidate-copy{display:flex;flex-direction:column;gap:10px;padding:clamp(12px,1.55vw,20px);background:#f3eef8}
+.fcn-candidate-card h3{margin:0;color:#341544;font-size:clamp(1.05rem,1.65vw,1.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.22;overflow-wrap:anywhere}
+.fcn-candidate-copy p{margin:0;overflow-wrap:anywhere}
+.fcn-candidate-copy .fcn-candidate-location{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;gap:6px;color:#543d5e;font-size:.875rem;line-height:1.35}
+.fcn-candidate-location-text{display:grid;gap:2px}
+.fcn-candidate-location-text>span:first-child{color:#341544;font-weight:700}
+.fcn-candidate-location-section{font-size:.8rem}
+.fcn-candidate-copy .fcn-candidate-position{color:#652b87;font-size:.875rem;font-weight:700;line-height:1.35}
+.fcn-candidate-card-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.fcn-candidate-office,.fcn-candidate-party{padding:3px 7px;border-radius:6px;font-size:.8rem;font-weight:750}
+.fcn-candidate-office{background:#f3ebf7;color:#652b87}
+.fcn-candidate-party{border:1px solid #e8dceb;background:#faf7fc;color:#341544}
+.fcn-candidate-copy .fcn-candidate-more{margin-top:auto;padding-top:6px;border-top:1px solid #e8dceb;color:#652b87;font-size:.85rem;font-weight:750}
+#fcn-candidates-results-title{scroll-margin-top:100px}
+.fcn-candidate-location-icon{position:relative;width:12px;height:12px;margin:3px 0 0 2px;border:1.5px solid currentColor;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.fcn-candidate-location-icon::after{content:"";position:absolute;inset:2px;border:1px solid currentColor;border-radius:50%}
+.fcn-candidates-pagination{justify-content:flex-end;gap:6px;margin-top:16px;color:#543d5e;font-size:.875rem}
+.fcn-candidates-pagination a{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:4px 10px;border:1px solid #e8dceb;border-radius:8px;background:#fff;color:#652b87;font-weight:750}
+.fcn-candidates-pagination a:hover{border-color:#652b87}
+.fcn-candidates-pagination a[aria-current="page"]{border-color:#652b87;background:#652b87;color:#fff}
+.fcn-candidates-pagination[hidden]{display:none}
+@media(max-width:960px){.fcn-candidates-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.fcn-map-departments{display:flex}.fcn-map-label{visibility:hidden}}
+.fcn-candidates-mobile,.fcn-candidates-mobile-filter-details,.fcn-candidates-filter-drawer,.fcn-map-zoom-chip{display:none}
+.fcn-map-zoom-chip:not([hidden]){display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px;padding:6px 12px;border:1px solid #652b87;border-radius:6px;background:#f3eef8;color:#652b87;font:inherit;font-size:.875rem;cursor:pointer}
+@media(max-width:680px){
+  .fcn-candidates-layout{grid-template-columns:minmax(0,1fr)}
+  .fcn-candidates-mobile{display:grid;gap:12px;margin-bottom:12px}
+  .fcn-candidates-mobile-search{display:flex;gap:6px;min-width:0}
+  .fcn-candidates-mobile-search input{flex:1;min-width:0;height:44px;padding:8px 10px;border:1px solid #d5bcdf;border-radius:6px;background:#fff;color:#341544;font:inherit;font-size:.875rem}
+  .fcn-candidates-mobile button{min-height:44px;padding:6px 9px;border:1px solid #d5bcdf;border-radius:6px;background:#fff;color:#341544;font:inherit;font-size:.875rem;cursor:pointer}
+  .fcn-candidates-mobile button:is([aria-pressed="true"],[aria-expanded="true"]){border-color:#341544;background:#341544;color:#fff}
+  .fcn-candidates-mobile-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding-inline:clamp(7px,2vw,13px);font-weight:650}
+  .fcn-candidates-mobile-share{width:44px}
+  .fcn-toolbar-icon{position:relative;display:inline-block;width:16px;height:16px;flex:none;color:inherit}
+  .fcn-toolbar-icon--filters{background:linear-gradient(currentColor,currentColor) center 3px/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center 8px/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center 13px/100% 1px no-repeat}
+  .fcn-toolbar-icon--filters::after{content:"";position:absolute;top:2px;left:4px;width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:6px 5px,0 10px}
+  .fcn-toolbar-icon--map::before,.fcn-toolbar-icon--map::after{content:"";position:absolute;top:2px;width:8px;height:12px;border:1px solid currentColor}
+  .fcn-toolbar-icon--map::before{left:1px;transform:skewY(-16deg)}
+  .fcn-toolbar-icon--map::after{right:1px;transform:skewY(16deg)}
+  .fcn-toolbar-icon--list::after{content:"";position:absolute;top:1px;left:1px;width:5px;height:5px;border-radius:1px;background:currentColor;box-shadow:8px 0,0 8px,8px 8px}
+  .fcn-toolbar-icon--link{transform:rotate(-40deg)}
+  .fcn-toolbar-icon--link::before,.fcn-toolbar-icon--link::after{content:"";position:absolute;top:4px;width:9px;height:7px;border:1.5px solid currentColor;border-radius:5px}
+  .fcn-toolbar-icon--link::before{left:0;border-right-color:transparent}
+  .fcn-toolbar-icon--link::after{right:0;border-left-color:transparent}
+  .fcn-candidates-mobile-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .fcn-candidates-mobile-views{display:flex;margin-inline-start:auto}
+  .fcn-candidates-mobile-views button:first-child{border-radius:6px 0 0 6px}
+  .fcn-candidates-mobile-views button:last-child{border-radius:0 6px 6px 0}
+  .fcn-candidates-mobile-count{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#543d5e;font-size:.8rem}
+  .fcn-candidates-mobile-count strong{color:#341544;font-size:1.2rem}
+  .fcn-candidates-mobile-status{margin:0;color:#652b87;font-size:.8rem;overflow-wrap:anywhere}
+  .fcn-candidates-mobile-status:empty{display:none}
+  .fcn-candidates-filter-drawer[open]{position:fixed;inset:0 0 0 auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(92vw,430px);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-left:1px solid #e8dceb;background:#fff;color:#341544}
+  .fcn-candidates-filter-drawer::backdrop{background:#34154455}
+  html:has(.fcn-candidates-filter-drawer[open]){overflow:hidden}
+  .fcn-filter-drawer-header,.fcn-filter-drawer-footer{padding:14px 18px;background:#fff}
+  .fcn-filter-drawer-header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e8dceb}
+  .fcn-filter-drawer-header button{min-width:44px;min-height:44px;border:1px solid #e8dceb;border-radius:6px;background:#f3eef8;color:#341544;font:inherit;font-size:1.35rem;cursor:pointer}
+  .fcn-filter-drawer-body{overflow-y:auto;overscroll-behavior:contain}
+  .fcn-filter-drawer-footer{padding-bottom:max(14px,env(safe-area-inset-bottom));border-top:1px solid #e8dceb}
+  .fcn-filter-drawer-footer .fcn-filter-submit{width:100%;min-height:48px;margin:0}
+  .fcn-candidates-filter-drawer .fcn-candidates-filters{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px;border:0;border-radius:0}
+  .fcn-candidates-filter-drawer .fcn-filter-heading{justify-content:flex-start;align-items:flex-start;flex-direction:column}
+  .fcn-candidates-filter-drawer .fcn-filter-field select{height:48px}
+  .fcn-candidates-mobile-filter-details{display:grid;grid-column:1/-1;min-width:0;gap:8px}
+  .fcn-candidates-mobile-filter-details .fcn-candidates-tabs{margin:0}
+  .fcn-candidates-mobile-filter-details .fcn-candidates-view{justify-content:flex-start;gap:8px;padding:8px 10px;margin:0}
+  .fcn-candidates-mobile-filter-details .fcn-candidates-view>a{display:none}
+  .fcn-candidates-mobile-filter-details .fcn-map-departments{padding:0;border-bottom:0}
+  .fcn-candidates-mobile-filter-details .fcn-map-departments a[aria-current="true"]{background:#652b87;color:#fff}
+  .fcn-candidates-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fcn-filter-heading{grid-column:1/-1}
+  .fcn-candidates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fcn-candidates-directory[data-mobile-view="liste"] :is(.fcn-candidates-map,.fcn-candidates-mobile-count,.fcn-map-zoom-chip){display:none}
+}
+@media(max-width:360px){.fcn-candidates-filters,.fcn-candidates-grid{grid-template-columns:minmax(0,1fr)}}
+.fcn-candidate-profile{padding-block:clamp(28px,4.5vw,56px) clamp(48px,7vw,92px);background:#fff;color:#341544}
+.fcn-candidate-shell{width:min(100% - 40px,1040px);margin-inline:auto}
+.fcn-candidate-topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:clamp(24px,4vw,40px)}
+.fcn-candidate-back{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:#652b87;font-size:14px;font-weight:750;text-decoration:none}
+.fcn-candidate-back:hover{text-decoration:underline;text-underline-offset:4px}
+.fcn-candidate-back:focus-visible,.fcn-candidate-share-btn:focus-visible,.fcn-candidate-cta-link:focus-visible,.fcn-candidate-btn-primary:focus-visible,.fcn-candidate-btn-secondary:focus-visible{outline:2px solid #652b87;outline-offset:3px}
+.fcn-candidate-source-label{color:#6f5879;font-size:13px;font-weight:600}
+.fcn-candidate-hero{display:grid;grid-template-columns:minmax(140px,188px) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,44px);padding-bottom:clamp(26px,4vw,42px);border-bottom:1px solid #ece3f0}
+.fcn-candidate-portrait-card{position:relative;display:grid;place-items:center;aspect-ratio:4/5;border:1px solid #e8dceb;border-radius:14px;background:#f8f4fb;overflow:hidden}
+.fcn-candidate-portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.fcn-candidate-portrait[hidden],.fcn-candidate-portrait-placeholder[hidden]{display:none}
+.fcn-candidate-portrait-placeholder{display:grid;justify-items:center;gap:10px;padding:16px;text-align:center}
+.fcn-candidate-portrait-initials{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ece0f3;color:#652b87;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.fcn-candidate-photo-status{color:#6f5879;font-size:12px;font-weight:650}
+.fcn-candidate-hero-info{display:grid;gap:12px;min-width:0}
+.fcn-candidate-kicker{margin:0;color:#652b87;font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.fcn-candidate-hero-info h1{margin:0;color:#341544;font-size:clamp(30px,4.4vw,52px);font-weight:800;letter-spacing:-.045em;line-height:1.04;overflow-wrap:anywhere}
+.fcn-candidate-meta-strip{display:flex;flex-wrap:wrap;gap:14px 28px;margin:4px 0 0;padding:14px 0 0;border-top:1px solid #f2eaf6}
+.fcn-candidate-meta-item{display:grid;gap:2px;min-width:0}
+.fcn-candidate-meta-item dt{color:#6f5879;font-size:12px;font-weight:650}
+.fcn-candidate-meta-item dd{margin:0;color:#341544;font-size:15px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.fcn-candidate-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.fcn-candidate-cta-link{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 18px;border-radius:8px;background:#ffda24;color:#341544;font-size:14px;font-weight:800;text-decoration:none}
+.fcn-candidate-cta-link:hover{background:#ffe982}
+.fcn-candidate-share-btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 14px;border:1px solid #dfd0e6;border-radius:8px;background:#fff;color:#341544;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.fcn-candidate-share-btn:hover{background:#faf7fc;border-color:#c8b0d4}
+.fcn-candidate-share-status{color:#652b87;font-size:13px;font-weight:750}
+.fcn-candidate-share-status:empty{display:none}
+.fcn-candidate-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);align-items:start;gap:clamp(28px,5vw,64px);margin-top:clamp(28px,4vw,44px)}
+.fcn-candidate-main{min-width:0;overflow-wrap:anywhere}
+.fcn-candidate-tablist{display:flex;flex-wrap:nowrap;gap:22px;overflow-x:auto;margin:0 0 24px;border-bottom:1px solid #ece3f0;scrollbar-width:none}
+.fcn-candidate-tablist::-webkit-scrollbar{display:none}
+.fcn-candidate-tablist [role="tab"]{flex:none;position:relative;min-height:44px;padding:10px 0 12px;border:0;background:transparent;color:#6f5879;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+.fcn-candidate-tablist [role="tab"]:hover{color:#341544}
+.fcn-candidate-tablist [role="tab"][aria-selected="true"]{color:#341544;font-weight:800}
+.fcn-candidate-tablist [role="tab"][aria-selected="true"]::after{content:"";position:absolute;inset:auto 0 -1px;border-block-end:2px solid #652b87}
+.fcn-candidate-tablist [role="tab"]:focus-visible{outline:2px solid #652b87;outline-offset:3px}
+.fcn-candidate-tab-inner{display:grid;gap:16px}
+.fcn-candidate-tab-inner h2{margin:0;color:#341544;font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.fcn-candidate-tab-inner p{margin:0;max-width:60ch;color:#543d5e;font-size:15px;line-height:1.7}
+.fcn-candidate-note-muted{color:#6f5879;font-size:14px}
+.fcn-candidate-editorial-note{display:grid;gap:8px;padding:16px 0;border-top:1px solid #f0e8f4;border-bottom:1px solid #f0e8f4}
+.fcn-candidate-facts{display:grid;gap:0;margin:0;border-top:1px solid #ece3f0}
+.fcn-candidate-facts div{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:8px 16px;padding:12px 0;border-bottom:1px solid #f0e8f4}
+.fcn-candidate-facts dt{color:#6f5879;font-size:13px;font-weight:650}
+.fcn-candidate-facts dd{margin:0;color:#341544;font-size:14px;font-weight:750;overflow-wrap:anywhere}
+.fcn-candidate-inline-link{display:inline-flex;align-items:center;gap:6px;width:fit-content;color:#652b87;font-size:14px;font-weight:800;text-decoration:none}
+.fcn-candidate-inline-link:hover{text-decoration:underline;text-underline-offset:4px}
+.fcn-candidate-sidebar{display:grid;gap:28px;min-width:0}
+.fcn-candidate-side-section{display:grid;gap:10px;padding-top:18px;border-top:1px solid #ece3f0}
+.fcn-candidate-side-section:first-child{padding-top:0;border-top:0}
+.fcn-candidate-side-section h2{margin:0;color:#341544;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.fcn-candidate-side-section p{margin:0;color:#543d5e;font-size:14px;line-height:1.6}
+.fcn-candidate-side-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fcn-candidate-side-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.fcn-candidate-btn-primary,.fcn-candidate-btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 15px;border-radius:8px;font-size:13px;font-weight:800;text-decoration:none}
+.fcn-candidate-btn-primary{background:#341544;color:#fff}
+.fcn-candidate-btn-primary:hover{background:#4d2164}
+.fcn-candidate-btn-secondary{border:1px solid #dfd0e6;background:#fff;color:#341544}
+.fcn-candidate-btn-secondary:hover{background:#faf7fc}
+.fcn-candidate-others-list{list-style:none;margin:0;padding:0;display:grid}
+.fcn-candidate-others-list li+li{border-top:1px solid #f2eaf6}
+.fcn-candidate-other-link{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 4px;color:#341544;text-decoration:none;transition:background-color .15s ease}
+.fcn-candidate-other-link:hover{background:#faf7fc}
+.fcn-candidate-other-link:focus-visible{outline:2px solid #652b87;outline-offset:2px}
+.fcn-candidate-other-avatar{display:grid;place-items:center;width:36px;height:36px;overflow:hidden;border-radius:50%;background:#f2eaf6;color:#652b87;font-size:12px;font-weight:800}
+.fcn-candidate-other-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.fcn-candidate-other-info{display:grid;gap:2px;min-width:0}
+.fcn-candidate-other-info strong{font-size:14px;font-weight:750;line-height:1.25;overflow-wrap:anywhere}
+.fcn-candidate-other-info span{color:#6f5879;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.fcn-candidate-other-arrow{color:#652b87;font-size:14px;font-weight:700}
+@media(max-width:820px){.fcn-candidate-body{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .fcn-candidate-hero{grid-template-columns:clamp(100px,28vw,165px) minmax(0,1fr);align-items:start;gap:clamp(14px,4vw,24px)}
+  .fcn-candidate-portrait-card{min-width:0;border-radius:10px}
+  .fcn-candidate-hero-info{gap:9px}
+  .fcn-candidate-hero-info h1{font-size:clamp(1.35rem,5vw,2rem);line-height:1.12}
+  .fcn-candidate-kicker{font-size:11px;letter-spacing:.07em}
+  .fcn-candidate-meta-strip{gap:8px 14px;margin-top:2px;padding-top:9px}
+  .fcn-candidate-meta-item dd{font-size:14px}
+  .fcn-candidate-hero-actions{gap:6px;margin-top:2px}
+  .fcn-candidate-hero-actions :is(.fcn-candidate-cta-link,.fcn-candidate-share-btn){min-height:44px;padding-inline:10px;font-size:13px}
+  .fcn-candidate-facts div{grid-template-columns:1fr;gap:3px}
+}
+@media(max-width:360px){
+  .fcn-candidate-hero{grid-template-columns:minmax(0,1fr)}
+  .fcn-candidate-portrait-card{width:min(140px,50%)}
+}
+@media(prefers-reduced-motion:reduce){.fcn-candidate-card,.fcn-candidate-other-link{transition:none}}
 .fcn-project-page .fcn-project-button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 14px;border-radius:6px;background:#ffda24;color:#341544;text-decoration:none}
 .fcn-project-page .fcn-project-button:hover{background:#ffe982}
 .fcn-project-tinted{background:#f3ebf7}
@@ -3884,7 +4086,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   <section class="fcn-about-shell fcn-subpage-intro" aria-labelledby="fcn-candidats-title">
     <nav class="fcn-subpage-crumb" aria-label="Fil d’Ariane"><a href="?page=accueil" data-fcn-home-link>Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Les candidats du FCN</span></nav>
     <h1 id="fcn-candidats-title">Les candidats du FCN</h1>
-    <p>Découvrez les <strong>candidats de Fòs Chanjman Nasyonal</strong>, les postes auxquels ils se présentent et les localités qu’ils souhaitent représenter.</p>
+    <p>Découvrez les candidats de <strong>Fòs Chanjman Nasyonal</strong>, leurs postes et les territoires qu’ils souhaitent représenter.</p>
     <div class="fcn-project-actions">
       <a class="fcn-project-button" href="#fcn-candidats-list">Découvrir les candidats <span aria-hidden="true">↓</span></a>
       <a href="https://www.foschanjman.com/fr/conseil-administratif">Découvrir le Conseil administratif <span aria-hidden="true">↗</span></a>
@@ -3893,17 +4095,61 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   <section class="fcn-candidates-directory" aria-labelledby="fcn-candidats-list">
     <div class="fcn-about-shell">
       <h2 id="fcn-candidats-list">Les candidatures</h2>
-      <nav class="fcn-candidates-menu" aria-label="Filtrer les candidatures par poste"></nav>
-      <section class="fcn-candidates-map" aria-labelledby="fcn-candidates-map-title">
-        <div class="fcn-candidates-map-header">
-          <div>
-            <h3 id="fcn-candidates-map-title">Candidatures par département</h3>
-            <p class="fcn-map-summary"></p>
+      <div class="fcn-candidates-mobile">
+        <form class="fcn-candidates-mobile-search" role="search">
+          <input type="search" name="nom" aria-label="Rechercher un nom ou un prénom" placeholder="Rechercher un nom ou un prénom…">
+          <button type="submit" aria-label="Rechercher">⌕</button>
+        </form>
+        <div class="fcn-candidates-mobile-actions">
+          <button type="button" class="fcn-candidates-mobile-filter" aria-controls="fcn-candidates-filter-drawer" aria-haspopup="dialog" aria-expanded="false"><span class="fcn-toolbar-icon fcn-toolbar-icon--filters" aria-hidden="true"></span><span class="fcn-candidates-mobile-filter-label">Filtres</span></button>
+          <div class="fcn-candidates-mobile-views" role="group" aria-label="Vue des candidatures">
+            <button type="button" data-mobile-view="carte" aria-pressed="true"><span class="fcn-toolbar-icon fcn-toolbar-icon--map" aria-hidden="true"></span>Carte</button>
+            <button type="button" data-mobile-view="liste" aria-pressed="false"><span class="fcn-toolbar-icon fcn-toolbar-icon--list" aria-hidden="true"></span>Liste</button>
           </div>
-          <a class="fcn-map-overview" href="?page=candidats">Tout Haïti</a>
+          <button type="button" class="fcn-candidates-mobile-share" aria-label="Copier le lien" title="Copier le lien"><span class="fcn-toolbar-icon fcn-toolbar-icon--link" aria-hidden="true"></span></button>
         </div>
-        <div class="fcn-map-viewport">
+        <p class="fcn-candidates-mobile-status" role="status"></p>
+        <div class="fcn-candidates-mobile-count"><strong></strong><span></span></div>
+      </div>
+      <nav id="fcn-candidates-tabs" class="fcn-candidates-tabs" aria-label="Candidatures par poste"></nav>
+      <div class="fcn-candidates-view">
+        <p><strong>Vous consultez</strong> <span class="fcn-candidates-scope"></span></p>
+        <div class="fcn-candidates-active" role="group" aria-label="Filtres actifs"></div>
+        <a href="#fcn-candidats-map">Voir la carte ↓</a>
+      </div>
+      <dialog id="fcn-candidates-filter-drawer" class="fcn-candidates-filter-drawer" aria-labelledby="fcn-filter-drawer-title">
+        <header class="fcn-filter-drawer-header">
+          <h2 id="fcn-filter-drawer-title">Filtrer le répertoire</h2>
+          <button type="button" class="fcn-filter-drawer-close" aria-label="Fermer les filtres" autofocus>×</button>
+        </header>
+        <div class="fcn-filter-drawer-body"></div>
+        <footer class="fcn-filter-drawer-footer"></footer>
+      </dialog>
+      <div class="fcn-candidates-layout">
+        <form id="fcn-candidates-filters" class="fcn-candidates-filters" aria-labelledby="fcn-candidates-filter-title">
+          <div class="fcn-filter-heading">
+            <h3 id="fcn-candidates-filter-title">Affiner la recherche</h3>
+            <a class="fcn-filter-reset" href="?page=candidats">Réinitialiser</a>
+          </div>
+          <label class="fcn-filter-field"><span>Poste électif</span><select name="poste"><option value="">Tous les postes</option></select></label>
+          <label class="fcn-filter-field"><span>Département</span><select name="departement"><option value="">Tous les départements</option></select></label>
+          <label class="fcn-filter-field"><span>Commune / circonscription</span><select name="commune"><option value="">Toutes les communes</option></select></label>
+          <label class="fcn-filter-field"><span>Section / localité</span><select name="section"><option value="">Toutes les sections</option></select></label>
+          <div class="fcn-candidates-mobile-filter-details"></div>
+          <button type="submit" form="fcn-candidates-filters" class="fcn-filter-submit">Appliquer les filtres</button>
+        </form>
+        <div class="fcn-candidates-results">
+          <button type="button" class="fcn-map-zoom-chip" aria-controls="fcn-candidats-map" hidden>
+            <span class="fcn-map-zoom-chip-name"></span><span aria-hidden="true">×</span>
+          </button>
+          <section id="fcn-candidats-map" class="fcn-candidates-map" aria-labelledby="fcn-candidates-map-title">
+            <div class="fcn-map-viewport">
+              <div class="fcn-candidates-map-header">
+                <h3 id="fcn-candidates-map-title">Tout Haïti</h3>
+                <p class="fcn-map-summary"></p>
+              </div>
           <svg class="fcn-haiti-map" viewBox="0 0 760 540" xmlns="http://www.w3.org/2000/svg" aria-label="Carte interactive des départements d’Haïti">
+          <g class="fcn-map-territory">
           <a data-map-department="Ouest" href="?page=candidats" class="fcn-map-region"><path d="M380.1,410.9L379.2,413L379.8,414L380.6,414.6L381.5,416.5L380.7,417L379.9,417L379.4,417.5L380,418.1L380.3,419.4L379.4,421L379.1,422.3L378.3,422.7L378,423.4L377.3,426.4L375.2,427.3L375.5,428.8L376.9,429.2L379.5,429L380.3,429.4L380.4,429L383.9,428.1L386.2,428.4L387.3,429.4L385.8,431.4L386.1,431.9L388.2,433.2L389.1,434.7L388.4,436.7L387.3,437L387,437.6L387.2,438.2L388.6,440.5L391.4,442.2L392.3,443.4L392.9,442.7L394.2,444.1L394.5,446.5L395,447L395.1,448L395.6,448.9L396.6,449.4L396.5,450.7L397.1,452L399.4,454.5L400.3,454.5L400.9,454.2L402.1,450.6L404.3,450.4L404.8,451.3L406.1,450.8L406.6,452L407.3,452.2L408.7,451.5L409.5,451.8L410.9,451.3L414,451.1L416.2,450.3L416.1,450.9L414.8,452L415.9,453.2L417.7,453.5L417.5,454.7L423,458.8L424.4,459L425,458.3L423.8,455.4L423.7,453.5L427,453.1L429.3,453.3L430.2,451.6L431.3,452.1L434.4,452.2L437.5,454.9L441.1,455.8L443.7,457L445,456.5L445,455.4L444.5,454.8L444.6,454.1L446.7,451.4L447.6,451.4L448.9,452.1L449.4,451.5L449.7,449L449.4,446.8L449.7,446.1L448.9,443.5L450.3,443.8L452.8,446.5L453.2,447.7L453.9,448.2L455,448.4L456,450.2L458,449L458,447.3L458.9,447L459.4,446.4L459.8,444.6L460.3,444.1L462.4,443.9L462.7,443.1L465.5,442L466.5,442.4L467,443.1L468.7,443.5L469.7,443.5L471.4,442.5L471.7,441.8L471.7,438.3L476.1,438.6L477.3,439.9L478.6,442.8L479.3,443.7L480.8,443.4L481.2,441.2L482,439.2L484,436.8L485.6,436.6L489.1,437.9L489.4,437.4L489.3,436.1L490.1,436.1L491,436.8L491.7,436.8L491.5,436.3L492.3,435.2L492.1,433.7L495.8,432.3L496.5,429.5L498.5,428.1L499.1,426.6L501.9,425.7L502.9,424L503.9,424.1L505.4,424.9L507.5,425.4L515.8,426.2L516.4,425.6L520.7,425.1L521,426L519.7,426.6L517.8,430.2L518.1,431.7L519.1,431L519.9,431.6L521.7,431.3L523.7,430.4L525,429.2L526.8,428.7L527.3,427.3L528.4,427.4L529.6,428.3L529.7,430.1L530.5,430.3L532.5,429.8L533.3,430.6L532.7,433.3L533.4,435.5L534,436L533.8,436.5L534.2,436.4L536.6,437.5L539.5,437.7L542.3,439.4L543.7,439.3L545,439.6L546.5,439.6L547.4,439.1L550.3,439.3L551.3,438.7L552.7,436.2L553.7,436.4L555.5,435.6L557.9,435.3L560.7,436.3L564.4,436.8L566.7,437.6L568.2,437L573,436.5L575.4,438.1L579.8,437.6L582.6,438.3L584.8,439.8L587,440.5L589.6,440.3L591.8,440.7L595.3,440.2L596.7,440.9L598.6,443.3L600.5,444.3L601.1,444.4L603.1,442.8L604.8,443.1L605.3,444.2L606.2,444.2L606.7,443.6L606.8,442.6L608.2,444.4L611.9,444.7L612.7,445.1L614.7,444.8L615.1,446.3L618.7,445.6L621.3,446L623.2,445.2L626.2,445L630.4,447.4L631.9,446.4L637.1,444.8L637.7,444.7L639.4,445L641.6,444L644.3,443.4L646.5,444.5L646.1,445.5L646.2,446.4L645.4,447.8L645.9,450.6L645.3,451.9L644.8,452.1L644.6,452.5L645.2,453.3L644.7,455.4L645.8,454.7L646.8,454.4L648,455L650,454.9L651.9,453.2L652.4,453.1L653,453.7L654,454.1L655.3,453.9L655.9,454.1L657,453.1L658.1,453L659,452.3L662.9,452.3L663.5,453L664.8,453.1L668.2,451.7L670.1,451.5L671.5,450.9L673.9,451.4L677.2,450.9L683.8,439.4L661.4,430.4L659.1,427.8L659.6,427.2L656.5,425.9L653.7,425.6L652.1,421.2L650.5,418.4L645.7,416.2L643.3,414.5L636.9,411.8L634.9,405.2L642.3,404L642.3,400.8L625.6,382.9L623.4,377.2L622.8,376.7L621,376.7L619.6,375.3L618.6,373.5L615.5,373.8L613.7,372.1L614.7,371.3L615.4,371.5L616.1,370.6L619.5,369.4L620.2,368.7L621,366.7L623.1,364.6L624,365.3L625.6,366L626,365.7L628,366.6L628.7,367.6L632.2,369.7L633.1,369.2L635,366.5L636.1,366.4L637.5,366.7L641.5,369.3L642.3,371.6L643.9,371.4L645,369.1L648.7,369.5L650.4,371L652.3,371L654.2,370.1L656.9,370.7L657.7,369.9L658.8,369.6L658.8,367.3L658.4,365.8L658.2,363.4L659.7,361.4L660,358.9L659.4,357.8L658.2,357.1L653.9,353.2L651,351.9L648.4,349.8L644.7,350L643.4,349.7L642,350L640.8,349.6L639.4,349.7L637.8,349.1L635.5,347.3L634.4,347.3L633.3,346.9L632.7,345.5L632.2,345.1L629.7,344.9L628.5,345.1L624.3,344.6L622,343.2L620.5,346.2L618.1,345.4L617.4,346.2L614.4,347.2L614.2,346L613.4,345.5L612.4,346.7L611.7,348.6L610.6,348L609.4,347.9L607.7,348.6L607.2,349.3L605.7,349.7L602.8,349.9L600.3,349.4L599.7,346.7L599.1,345.6L596.7,347.9L596.1,351.1L595,351.8L593.6,351.6L591,352.3L589.7,353.5L588,353.4L587.1,352.8L582.6,355.6L582.1,355.4L578.2,353.7L571.4,346.7L570.5,344.4L571.4,343.7L572.1,342.1L570.8,340.4L570,341L569.2,340.6L568.5,338.9L566.8,336.8L565.2,337.1L565,336.2L564.2,335.8L562.4,336L560.5,335.2L559.4,334.6L557.9,333.2L556.8,333.2L556.3,332.6L553,331.2L554.1,330.6L554.5,329.7L554,328.8L553.1,328.5L552.4,326.7L547.7,326.3L546.3,326.7L545.2,327.6L544,327.8L543.1,326.9L542.9,325.3L540.8,322.8L540.3,321.5L536.9,318.4L534.8,317.4L534.2,316.6L534.5,315.4L533.9,315L532.8,314.4L531.6,312.8L530.1,311.8L528.8,310.4L527.7,308.5L526.7,308.3L525.1,306.5L524.6,306.6L522.6,306.1L521.4,303.9L520.7,304.1L519.7,303.4L519.6,302.8L517.6,302.1L518,301.4L516.3,301.2L513.6,302.2L513.2,302L512.6,300.5L512,300.4L511.5,301L510.9,300.8L504.5,292.9L502.7,293.2L501.5,292.8L500.7,293.2L500.3,293.8L499.5,293.7L498.8,293.1L497.9,293.2L496.6,292.8L495.4,293.3L494.3,292.3L491.3,292.3L490.4,291.5L488.7,291.5L487.2,290.5L485.5,290.7L484.3,290.4L483.1,289.5L482.3,289.4L481.5,290L480.8,289.8L480.9,289.6L480.4,289.1L479.3,289.3L477.5,288.8L476.9,289.1L477,289.7L476.6,290.1L475.9,290.1L475.9,289.6L475.1,289.8L474.8,288.6L474,289.6L473.6,288.9L473.2,288.9L473.3,289.5L472.6,290.1L470.8,289.7L469.9,289.8L469.5,290.1L469.1,290.1L468.2,290.9L467.4,290.8L466.7,289.8L465.3,290.7L463.5,290.7L463.9,290L463.5,289.4L462.9,289.6L462.2,290.9L461,291.2L460.6,292.1L458.2,293.7L457.4,295.3L456.9,295.5L456.5,296.9L458,297.3L459.6,296.8L460.9,297.1L462,298.1L463.9,298.8L465.1,299.8L466.8,300.2L469.2,302.1L470.2,302.4L471.5,304.6L472.2,305.2L473.3,305.4L473.4,306.4L474.1,306.5L474.5,307.8L475.5,308.6L475.7,309.4L476.8,309.9L476.9,310.7L477.4,311.1L477.4,313.5L478.7,316.5L480.6,316.2L481.5,316.9L482.6,319.3L484.4,321.1L485.9,321.8L486.4,322.4L487.2,325.4L489.1,328.7L490,331.5L491.6,332L492.9,333.1L494.1,336.2L498.6,338.3L502.9,338.4L504.2,338.8L504.5,339.2L505.2,338.1L505.7,338.3L506.2,338L508.6,340L509.9,340L511,340.5L511.8,341.3L512.4,343L513,343.1L513.1,345.6L512.6,346.1L512.8,346.6L514.1,346.9L514.7,349.6L519.9,351.1L520.7,350.9L521.9,351.2L523,351L523,350.8L523,351L524.3,351.4L524.7,351.1L525.8,351.5L526.6,350.8L527.1,350.9L528.4,351.4L529.7,353L530.6,353.4L530.6,354.1L532.9,354.7L534.1,355.3L535.6,356.6L536.4,356.6L536.7,357.4L536.8,356.8L537.2,357.2L539.1,357.5L540.8,358.5L542.3,358.5L543.4,359L543.4,359.8L544.3,360.9L544.6,362.7L544.2,364.1L541.9,365L540.4,366.4L538.8,370.3L537.8,371.5L536.3,371.5L535.7,370.9L535.3,371L535.1,371.4L537,372.5L536.7,374.5L537.2,374.6L538.4,376.4L538,378.3L539.7,379.6L539.7,381.4L539,382.6L539.7,383.9L538.7,384.4L538.5,384.3L538.3,383.8L538.1,383.6L538.3,383.8L537.9,384.4L537.2,384.3L537.4,384.6L536.7,385.1L536.4,385.9L536.5,386.4L537.5,386.3L537.3,387.5L537.9,387.7L537.3,387.5L536.7,387.9L536.7,388.2L537.6,388.5L537.4,388.8L536.8,388.6L537.6,389.1L537.1,390L537.1,390.5L537.4,390.2L537.1,391.3L535.6,392.3L535.6,391.9L535.3,392.2L535.3,392.8L534.5,393.2L534.1,393L533.9,393.7L533.2,393.2L532.8,393.7L532,393.8L531.8,393.5L531.4,393.8L531.1,393.5L530.4,393.7L529.9,392.6L529,392.8L528.4,391.8L528.8,391.4L528.6,390.8L528.4,391.4L527.8,391.5L527.2,390.9L527.2,390.1L526.5,390.2L525.8,389.5L523.1,388.9L522.7,388.4L521.5,388.7L520.6,390.1L519,391.7L518.5,391.4L515.8,391.4L514,391.1L513.1,390.6L511.7,390.7L510.5,390.3L509.7,390.2L507.9,391.1L504.5,390.6L503.4,391.1L502.7,390.7L502.4,390.8L502.1,390.2L500.9,390.4L500.6,390.1L499.6,390.9L499.2,390.6L497.8,390.5L494.6,391.2L493.2,389.8L492.2,389.4L491.5,387.4L490.4,387.3L489.5,386.6L488.3,387L488.1,386.5L487.3,386.8L485.4,386.3L481.6,387.5L478.4,388L475.1,389.6L470.3,395.5L469.3,396L469,398.7L465.4,408.9L464.2,410.3L464.2,411.2L463.4,412.9L461.9,413.9L461.2,414.5L461.2,415.2L460,416.1L459,416.5L457.6,416.5L457.1,417.3L455.9,417.4L455.4,418L455.1,417.9L452.8,419.2L449.2,419.1L448.1,418.7L447.6,418.2L446.9,418.6L445.4,418.7L444.8,417.4L444.1,417.3L440.2,417.6L438.2,418.3L435.1,416.1L432.6,415.1L427.8,415.3L425.3,414.9L423.3,415.4L422,416.9L421.1,417.4L419.4,419.5L416.1,419.3L415.7,419.5L414.5,418.2L414.1,416.5L413.3,415.7L413.5,415.1L413.9,415.1L414.9,415.4L415,415.1L415.6,415.6L415.9,415.4L415.2,415.1L415.1,414.2L412.7,413.7L411.5,413.8L410.5,413L407,411.6L406.3,412L401.7,410.8L399.8,410L397.8,409.6L395.6,409.8L394.3,409.3L391.2,410.2L389.4,409.7L386.7,409.9L384.1,410.6L382.5,410L382,410.1L381.6,410.9L380.1,410.9ZM325.9,297.6L324.6,298.9L324.7,299.5L324.4,300.4L324.1,300.5L324.5,302.2L324.2,303.1L324.3,304.1L326,305.9L328.1,307.1L328.2,307.7L332.2,310.2L334.4,313.3L335,314.5L335.8,315.2L338.2,318.7L339,319.1L340.2,318.9L340.7,319.2L343.1,321.7L342.7,321.8L342.9,322.2L343.7,322L344.9,322.4L347.7,321.7L350.4,322.3L354.3,324.4L355.2,324.4L358.9,325.4L360.9,325.3L361.3,325.7L363.7,326L365.6,327.8L366.3,327.8L366.7,328.6L368.5,329.5L369,330.3L371.7,331L372.8,330.8L374.6,331.4L375.7,332.6L375.8,333.7L377.6,334.5L379.5,337.3L381.2,338.1L383.1,339.7L383.3,340.3L384.8,340.5L390.9,343L395.5,343.8L401.3,343.8L402.6,344.2L403,343.8L405.4,344L406.6,344.6L407.7,344L408.4,344L409.3,344.4L409.5,344.9L411.3,345.3L411.6,345.8L414.2,346.2L415.4,347.1L417.4,347.8L419.9,348.2L420.6,347.8L421.8,348L422.7,349.1L424.5,349.1L424.8,349.4L427.6,348.6L428.1,349.5L427.7,351L428.1,351.4L428.1,352.5L428.6,353.6L429.2,353.5L429.7,354.4L430.7,353.5L430.4,354.7L429.8,354.3L430.4,355.2L431.2,355.7L432.2,355.6L431.9,354.7L432.3,353.6L433,353.9L433.2,354.3L434.4,353L434.6,353.1L434.8,352.8L434.4,351.8L432.7,350.6L432,349.6L432.5,348L432.4,347.8L433.3,346.9L436.9,346.1L437.7,345.6L437.1,343.9L435.2,341.6L435.3,340.4L434.8,340L434.5,338.3L434.8,336.2L434.2,334.2L432.1,331.5L431.2,329.5L429.4,327L424.7,323.2L423.7,323.3L424,323.2L423.9,322.5L424.1,322.9L425.8,322.8L425.7,322L423.5,322L421.7,321.3L421.3,320.8L418.2,320.3L417.7,319.7L415,318.9L413.5,317.8L412.8,318.1L412.1,318L411.9,318.5L411.8,318.1L411,318.4L408.4,317.9L407.8,317.1L406.3,316.7L405.3,316.9L403.7,315.5L401.9,315.1L401,314.3L397.8,313.2L397.5,313.3L396.6,312.5L393.3,311.1L392.7,310.5L392.2,309L391.6,308.4L389.4,307.6L386.4,305.5L385.6,305.7L383.8,304.6L382.5,304.6L381.4,303.6L381.2,302.8L378.5,301L376,301.2L373.3,299.9L367.5,299.7L361.4,298L358.1,295.8L355.7,295L351.2,291.9L347.4,290.6L344.2,290.4L338.3,291.4L335,291.3L328.6,295L326.9,297L325.9,297.6Z"/></a>
           <a data-map-department="Grand’Anse" href="?page=candidats" class="fcn-map-region"><path d="M227.6,390L227,389.8L225.9,390.6L225.7,390.5L225.6,390.8L225.3,390.4L224.4,390.8L224.2,391.3L223.1,390.9L222.7,391.7L221.7,391.1L221,391.6L220.7,392.5L220.1,391.3L218.6,391.8L218.4,392.7L218.2,392.2L217.9,392.6L217.7,392.5L217.9,391.8L217.7,391.8L217.2,392.4L217.6,392.8L217.6,393.2L216.9,393.4L216.9,392.4L216.3,392.6L216,392.2L214.9,392.6L214.3,393.4L214.2,393.1L214.8,392.2L214.1,391.5L214,390.8L213.1,390.9L213.7,390.2L212.7,390.8L213,390L212.3,389.9L211.9,389.4L211.4,390L211.5,389.1L210.9,388.5L210.5,388.7L210.2,388.1L209.7,388.5L209.7,388L209,388.4L209.4,387.6L209.1,387.3L208.4,388.3L208.6,387.8L208.3,387.4L207.7,388L207.6,387.4L207.2,387.5L207.4,386.9L206.9,387.3L206.9,387.6L206.4,387L205.9,387.2L205.8,386.7L205.4,387L205.1,386.3L204.5,386.9L204.7,385.9L203.9,386L204.1,385.4L203.4,386L203.2,385.2L202.9,385.2L202.6,384.8L202.2,385.2L201.7,385.2L201.9,384.6L201.3,385.1L201.3,385.7L200.8,386.1L200.7,385.8L200.4,386.1L200.7,385.3L200.5,384.6L200,385L199.9,384.6L199.5,385.4L199,385.4L198.6,384.9L198.1,385.2L197.7,384.7L196.6,385.4L196.4,385L196,385.2L196,384.6L195.1,385.2L193.9,385L193,385.1L192.6,385.5L189.6,385.4L189.2,386L188.8,385.6L189.1,384.5L188.7,384.1L188.8,383.5L188.5,383.4L188.1,384.5L186.9,384L187.1,383.1L186.3,382.9L186.1,383.2L185.7,382.5L186.8,382.2L186.5,381.1L186.4,380.8L186.1,381.1L186.1,380.5L185,380.1L184.5,380.3L184.1,379.9L184.3,379.7L183.7,379.3L182.2,379.6L181.9,380.6L180.3,380.8L178.5,378.9L177.2,378.7L176.3,377.8L175.2,377.9L175.2,378.2L174.1,377.6L172.7,377.9L172.4,378.3L172.2,377.7L170.9,378.1L170.8,377.6L169.7,377.8L169.1,377.5L166.5,378.2L165.6,377.7L165,378L164.8,377.7L164.1,377.8L163.4,377.6L163.2,377.8L163,377.5L156.8,376.6L151.4,375L148.6,373.6L147.5,372L143.1,369.3L142.4,368.1L142.6,367.9L142.4,367.2L142.9,367.1L141.8,366.1L140.8,365.9L140.7,365.2L139,365.3L138.3,364.1L136,362.9L134.9,363.8L132.5,362.2L129.1,361.3L124.4,360.8L123.9,360.6L124,360.2L123.6,360.1L117,360.7L112.7,361.6L112.1,362.6L111.6,362.3L111.3,361.6L109.3,361.4L108.4,362.3L108.3,363.4L107.3,363.7L107.1,364.7L106,365.3L105.6,366.3L104.8,366.7L102.9,365.6L102.8,364.4L102.4,364.3L102.3,363.8L100.9,363.5L98.6,364L98.9,365.5L98,366.4L97.5,365.4L96.8,365.2L93.6,364.9L93.1,366L91.8,366.8L91.7,366.4L90.5,365.8L90.2,366.9L89.7,366.5L89.5,366.8L89.2,366.6L88.6,367.8L86.9,368.7L86,368.5L85.6,369.4L85.1,369.7L84.6,369.2L83,369.5L82.2,368.7L81.7,368.6L81.5,367.9L81,367.6L80.1,368.3L80.5,369.4L79.7,370.2L79.1,370.3L79,371.6L78.6,371.8L78.6,371.3L77.9,370.8L76.5,371.1L76.2,370.9L75.6,372.5L72.3,374.1L72.1,374.5L72.4,375L72.1,375.7L72.2,376.1L71.3,376.7L71.7,377.3L71.7,377.9L73.1,379.1L74.1,379.3L74.6,380.6L74.4,382.1L73.4,384.1L73.4,385.3L72.3,387.6L70.7,389.3L70.6,389.9L69.7,390.1L70.2,391.2L69.9,392.7L68.7,392.9L67.7,394L68.1,395.1L67.9,395.6L68.2,395.8L68.4,397.9L65.8,401L64.5,402L64.8,402.2L64.8,402.7L64.2,403.7L63.7,403.8L65.7,404.6L66,405L65.8,405.8L66,406.3L65.6,407.4L66,407.7L65.8,408.7L64.1,409.8L64.4,410.7L63.2,411.4L63.3,412.8L62.5,413.6L62,413.6L62.3,414.2L61.8,414.5L62.2,414.6L62.2,415.1L61.9,415.6L61.2,415.8L61.2,416.5L61.7,416.8L61.5,417.3L59.8,418.6L59.9,418.9L61,418.9L61.3,419.9L61,420.2L61.5,420.6L61.1,421.2L59.8,421.7L60.8,422.1L62,421.8L63.7,422.5L65.9,424.5L66.8,426.1L67,427.4L66.1,430.1L66.2,431L67.4,432.6L66.8,435.3L68.6,435.6L69.8,434.7L69.6,433.4L70.6,434.1L70.6,435.1L71,434.9L72.7,435.5L74.2,434.9L75.5,434.7L77.9,435.5L80.2,434.8L80.6,434.2L81.8,434.7L84.5,434.8L85.6,434.2L87.7,434.8L90.6,433.9L91.3,434.4L92.4,434.2L93.7,434.6L94.7,433.8L96.3,433.9L98.3,433.2L99.8,432L101.1,430.4L101.4,428.8L101.1,427.3L101.6,426.6L103.2,427.8L104.1,428.8L104.8,429L105.4,429.8L108.1,429.8L109.1,431L111.5,431.4L114.7,430.9L115.8,430.1L117.5,430.1L118,429.3L117.4,428.2L118.7,427.3L118.8,424.9L119.3,424.5L120.2,424.9L121.2,425.8L123.5,425.9L126.9,427.3L128.1,426.8L129,427L132.6,426.4L137.9,425.1L139.7,426.3L141,426.1L143.6,424.6L144.9,424.7L149.1,423.6L150.6,424.2L153.1,424.3L153.8,424.6L156.9,427.9L159.5,428.4L160.3,429.2L164,429.7L166.8,429.3L171.1,431.6L172.3,431.7L172.5,432.2L172.8,431.8L173.4,432.4L174.2,432.3L175.5,432.8L180.3,432.4L182.9,433.6L184,433.3L184.7,433.9L185.6,433.7L186.4,434.1L187.5,434L188.4,434.4L190.6,434.2L191.1,434L191.4,431.2L190.3,430.8L188.5,427.9L188.6,425.6L189.1,425.2L194.7,423.6L195.4,424.1L196.9,423.7L198.2,423.9L202,423.5L202.7,423.8L204.3,422.9L207.5,422.3L213.5,420.6L215.5,419.7L216.7,419.7L217,415.6L217.7,415.4L217.9,412.6L218.4,411.9L219.8,411.3L220,409.9L225.2,407L226.2,405.5L226,405L225.2,404.2L223.9,404.1L220.9,403.1L219.6,402.5L219.3,401.9L220,400.3L221.8,398.9L222.6,397.6L225,396.2L226.3,393.1L227.6,392.1L227.6,391.5L226.7,390.8L227.6,390ZM208.6,376.5L209.1,376.7L209.6,376.4L209.7,376.9L210.3,376.6L210.5,376.9L211.6,375.7L211.8,375L211.2,374.5L209.8,374.1L209.8,374.7L208.8,375.7L208.6,376.5ZM212.8,377.3L214.4,378.7L216.6,379.3L217.6,379.1L217.9,379.4L217.7,379.8L218,379.7L218.1,380.3L219.4,379.6L221.4,379.8L224,381L224.5,382.1L227.2,381.7L231.2,379.6L232.8,378.1L234.3,376.3L234.8,374.9L234.9,373.1L234.4,371.9L233.2,371L231.7,370.5L228.3,370L225.1,368.6L224.8,368L221.5,367.6L219.4,368.1L215,371.6L213.8,372L213,373.3L213.2,376.3L212.8,377.3Z"/></a>
           <a data-map-department="Nippes" href="?page=candidats" class="fcn-map-region"><path d="M380.1,410.9L378.8,410.9L377.5,411.9L377.1,411.6L376,411.8L375.3,412.3L375.7,412.7L375.6,412.3L376.3,412.1L376,412.6L376.6,412.9L376.8,412.4L376.2,414.2L376,413.3L375.3,413.1L374.9,414.3L373.7,413.9L373.6,414.2L373,414.2L372.8,414.7L372.9,414.2L372.5,413.7L372,414.3L371.3,414.3L371,415.2L369.5,415L369.1,414.6L368.8,414.9L368.6,414.4L368,414.5L367.5,413.8L367.2,412.9L368.1,413.2L367.4,412.5L367.6,412.1L366.8,412.2L366.7,412.8L365.5,412L365.8,411L365,410.9L365,411.2L364.6,410.8L364.2,411.1L363.9,410.7L363.2,410.9L364.4,409.8L363.9,409.2L363.4,409.7L363.2,409L363.3,407.8L362,407.6L360.7,406.9L358.3,406.7L356.9,406L356.4,406.2L355.6,405.1L349.3,404.1L346.6,404.6L344,406.2L339,406.9L338,407.3L336.4,407.2L331.1,405.5L328.5,405.8L327.5,405.7L327.3,405.4L325.8,405.5L318.1,401.2L314.3,400.4L314,400.4L313.9,401L313.3,400.1L311.5,399.4L303.5,398.3L300.5,396.9L298,397.1L294.6,396.2L292.2,395.9L289,394.9L286.1,396.4L284,395.7L278.2,395.2L277.8,394.9L276.9,395L276.6,395.6L274.8,394.8L273.7,395.6L273.7,397.2L273.2,397.5L272.3,396.8L272.7,396.3L270.7,396.3L271.4,396.6L270.7,397L269.8,396.4L268.3,397.6L267.3,397.8L267.2,398.5L266.3,399.4L265.2,399.4L265.1,399.8L264.4,399.5L263.8,400.4L261.9,400.3L261.6,400.8L261.5,400.4L260.8,400.4L260.1,400.7L259.8,401.4L258.7,400.7L258.3,401.3L257.6,401.5L257.3,400.8L257,401.1L256.4,400.9L256.3,401.2L255.3,401.4L255.4,400.9L254.9,400.9L254.3,402.8L253.2,401.3L252.7,401.9L251.9,402L251,401.2L250.3,401.1L250.3,400.6L249.7,400.9L248.9,400.2L248.4,400.7L246.5,401.1L246.5,401.5L243.2,402L242.6,401.1L242.5,400.5L242.8,400.3L242.1,400.4L241.6,399.9L240.7,400L241.3,398L240.9,397.7L241.4,397.6L241.4,396.6L241.8,396.4L242,395.7L242.7,395.9L242.3,395L243.6,393.9L243.6,393.4L242.8,393.4L243.2,392.8L242.9,391.9L242.3,392L242,391.7L241.6,392.3L241.5,391.8L241.1,391.8L240.4,392.3L240,391.6L239.7,391.9L239.3,391.1L238.9,391.3L238.8,392.8L238.3,393.3L237.9,392.8L238.3,391.2L237,391.2L237.2,391.8L236.5,392.1L235.4,393.5L235,393.4L235.1,392.3L235.9,392.3L236,391.1L235,391.5L234.7,391.9L234.4,391.4L233,393.1L233.1,392.1L233.7,391.7L232.9,391.9L232.2,391.4L232,391.6L232.5,392L231.6,392L231.6,391.6L229.1,393L228.9,392.4L228.6,393.3L227.6,392.5L227.7,392L229,392L229.1,390.9L230.7,389.6L233.4,390.3L234.7,389.8L234.7,388.9L235.6,389L235.3,389.2L235.5,389.7L236.4,389.6L236.4,389L237.5,389.3L237.9,388.8L238.6,388.9L239,388.1L239,387.4L235.3,386.7L235.3,386.4L237.3,386.1L240.3,386.4L242.3,388.1L243,387.4L243.3,387.5L243.3,388L242.7,388.3L242.3,389.1L246.5,388.8L246,387.3L247,387L248.1,387.3L248.5,387.7L249.5,387.4L252.9,388.3L253.3,388.9L254.1,388.5L256.2,389.1L258.9,389.2L260.3,388.7L262.1,387.2L265.1,382.6L265,381.9L264.1,381.2L262.3,380.8L251.5,381.8L249.3,382.4L244.6,384.6L241.2,384.3L240.6,383.9L237.3,383.3L233.1,383.7L230.9,384.8L230.5,384.7L230.3,386.3L229.5,385.9L229.1,386.6L229,387.2L229.6,387.1L229.7,387.8L230.3,387.8L230.3,388.2L230.8,388.4L230.3,388.3L229.9,389.4L228.7,389.9L227.8,389.6L227.9,390.4L227.6,390L226.7,390.8L227.6,391.5L227.6,392.1L226.3,393.1L225,396.2L222.6,397.6L221.8,398.9L220,400.3L219.3,401.9L219.6,402.5L220.9,403.1L223.9,404.1L225.2,404.2L226,405L226.2,405.5L225.2,407L220,409.9L219.8,411.3L218.4,411.9L217.9,412.6L217.7,415.4L217,415.6L216.7,419.7L217.3,420.4L218.8,421.2L221.4,419.8L224.9,420.5L226.2,421.6L229.9,421.9L233.1,420.4L234.2,420.6L235.2,422L238.7,425.4L239.9,425.9L241,424.7L240.9,418.1L241.4,418.2L241.8,417.5L245.1,419.3L246.3,418.3L247.3,418.2L248.4,419.5L250,420.2L251.2,419.3L254.9,419L256.7,420.6L257.9,420.5L259,420.9L260.4,420.4L262,420.5L261.7,421.5L261.8,423.7L262.9,425.1L265.5,425.1L266.2,425.5L266.3,427.5L267.7,427.7L268.6,428.4L269.1,427.9L269.7,428.7L270.8,429L270.1,431.6L269.9,431.1L269.1,431.2L267.2,432.5L266.7,435.3L266.9,437.3L265.1,438.1L265.1,438.6L265.7,437.9L267.3,440.5L270.6,440.3L276,440.6L278.5,440.4L281,440.1L281.9,439.4L283.5,439.1L284.2,439.4L285.8,439.5L286.1,440.2L288.7,440.1L295.3,438.5L297.8,439.3L299.1,439.1L300.9,437.8L301.6,438.2L304.1,438.2L305.1,437.9L310.2,438.4L311.9,439L312.9,438.3L316.2,432.8L316.7,432.8L316.8,432.5L317.3,432.8L317.5,432.3L317.9,433L318.5,432.7L319.3,433.8L320.1,434.2L322.9,433.5L323.2,433.2L323.9,433.3L324.2,432.8L323.7,432.5L323.9,432.4L325.3,433.5L325.6,433.4L325.4,433L327.2,433L329.4,434.6L331,435.2L331.7,434.9L332.7,436.3L333.4,436.6L336.1,436.2L340.4,436.7L342.7,434.3L345.7,434.4L347.8,433.9L349.7,434.2L351.3,435.7L352.7,435.8L354.7,437.1L356.4,437.2L359.8,433.8L361.5,434L363.5,435.1L364.2,434.4L364.5,434.5L364.9,434.2L365.8,434.8L366.8,434.4L367.3,435.2L369,436.5L369.8,438.5L371.7,439.5L372.2,440.5L373.5,441L373.7,442.2L374.8,442.7L375.2,442.6L375.1,441.9L375.7,441.8L376,442.7L375.4,443.7L376.2,443.6L376.7,444.9L376.5,445.3L377.2,445.7L377.2,446.4L378,447.2L378.2,448.4L378.7,448.4L379,449L379.8,448.5L380.2,449.2L381,448.6L381.2,449L382,449L381,450L381.8,450.3L379.8,452.2L380.3,452.5L380.7,453.8L382.1,454.6L382.4,455.7L381.9,455.9L381.9,456.2L383,456.3L382.6,457L382.9,457.9L382.2,458.6L383.5,458.6L383.2,459.5L384.2,459.8L384.1,460.7L384.8,460.5L385,461.6L384.4,462.8L384.8,463.4L386.4,463.4L387.1,464.1L387.8,464.1L386.9,465L387.4,465.6L386.5,466.4L386.5,466.9L387.1,467L388.2,466.2L388.3,466.7L387.7,467L387.8,467.6L389,467.4L388.6,466.4L389.3,465.4L389.5,463.2L389.1,462.7L388.8,461.5L389.5,460.4L388.5,459.6L388,458.3L388.6,457L388.6,454.2L389.2,451.9L391.9,449.4L392.6,447.7L392.3,443.4L391.4,442.2L388.6,440.5L387.2,438.2L387,437.6L387.3,437L388.4,436.7L389.1,434.7L388.2,433.2L386.1,431.9L385.8,431.4L387.3,429.4L386.2,428.4L383.9,428.1L380.4,429L380.3,429.4L379.5,429L376.9,429.2L375.5,428.8L375.2,427.3L377.3,426.4L378,423.4L378.3,422.7L379.1,422.3L379.4,421L380.3,419.4L380,418.1L379.4,417.5L379.9,417L380.7,417L381.5,416.5L380.6,414.6L379.8,414L379.2,413L380.1,410.9ZM243,397L242.8,398.5L243.7,398.3L244,397.9L244.6,398.1L244.9,397.5L245.5,397.9L245.9,396.7L246.4,396.9L246.5,396.6L245.8,395.7L245.9,396.6L245,396.2L244.5,396.7L244.3,396.1L243.8,396.9L243.4,396.7L243,397Z"/></a>
@@ -3914,6 +4160,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           <a data-map-department="Centre" href="?page=candidats" class="fcn-map-region"><path d="M659.4,357.8L660.9,356.2L661.5,356.4L661.7,356.9L662.9,356.8L663.5,356.2L664,352.8L665.9,351.8L666.4,351.9L674.3,349L677.8,329.6L677.8,324.5L678.1,322.8L677.1,321.3L677.2,319.5L676.8,317.6L677.1,312.7L677.8,312L677,311.9L676.7,312.3L674.4,312.1L674.6,310.4L674,308.9L673,308.6L669.3,305.5L667.5,305.3L666.4,301.4L664.5,296.7L664.2,295.5L664.6,293.9L663,293.6L662.5,293.2L662,293.5L661.6,294.4L661.2,294.1L661.1,293.4L659.7,294L659.3,292.9L657.6,292.7L657.4,291.7L656.9,291.6L656.4,292.1L654.6,291.7L655.5,290.9L655.4,290.6L654.4,290.7L653.1,292L652.2,290.2L651.6,290.5L651.4,291.2L650.8,291.2L650.5,292L651.5,293.1L650.6,293.4L650,292L649.4,291.9L649.4,292.5L648.1,293.9L648.1,293.1L647.2,291.9L646.7,291.9L646.9,292.8L646.5,293L646.4,293.8L646.9,295.5L645.3,296L643.4,295.4L643.5,296L642.5,297L641.8,296.9L641.5,295.5L641.7,294.7L641,292.8L641.5,292.7L642.2,293.4L643.5,293.2L643.9,291.7L643.2,290.2L645.4,289L645.1,287.6L646.2,287.1L646.3,288.3L647.2,288.8L647.7,288.6L648,288.3L647.8,287.5L648.9,286.3L648.7,285L650.4,285.3L651,283.4L652.6,283L652.9,281.9L653.6,282.1L654.2,284.7L656.1,284L657.2,284.1L659.3,283.4L659.3,282.4L660.6,282L661.2,282.6L660.8,284.2L663,284.8L663.4,283.9L662.4,283L662.5,281.3L663.8,280.3L664.5,280.7L665.8,280.2L665.5,279.4L664.6,279.4L664.3,279L666.8,275.9L667.6,275.7L668.2,277L668.9,276.9L669.3,276.2L668.6,274.8L670.6,273.4L671.2,272.2L672,272.1L673.8,272.9L674.3,272.5L674.4,271.4L677.3,270.7L677.7,270.4L678.2,269.1L679,269.3L679.1,268.3L678.2,268L678.2,267.6L679.1,266.5L680.4,266.6L680.6,267.3L682.3,266.1L682.3,265.3L680.1,264.6L680,264L680.5,263L682.4,263.1L683.5,262.4L682.9,260.5L682,260.3L681.3,259.7L682.2,258.1L683.5,257.5L686.2,258.8L686.8,257.7L686.6,257.5L687.4,257.3L687.1,256.3L686.7,256.1L686.7,255.4L687.3,255.7L687.8,255.4L688,256L688.8,256.5L689.4,255.4L691,256.4L692.7,255.4L693,255.8L694.9,251.1L693.4,250.3L692.5,249.2L694,249.3L694.3,248.9L695.6,248.8L696.1,248.4L694.7,247L694.6,246.8L695.4,246.7L694.9,246L695.7,246L695.4,245L695,244.9L695.1,244.4L694.5,244.3L695.1,243.9L694.8,243.2L695.5,243.7L695.9,243.3L696.8,243.8L697.1,243.7L697,243.2L697.6,243.2L696.2,241.8L694.6,241.3L695.4,241.2L695.2,240.5L696.7,240.9L697.2,239.8L697.6,240.1L698.1,239.8L698.4,240.2L699,240.1L698.8,239.7L699.2,239.1L698.5,238.9L698.3,238.3L697.7,238.6L696.9,238.3L696.8,237.7L696.3,237.5L696.8,237.2L696.4,236.5L696.8,235.7L696.6,235.5L697.2,235.4L698.1,234.4L699,234.4L699.6,235.1L699.8,234.4L700.2,234.4L700.1,234L699.3,234L699.2,233.6L697.8,234.1L697.6,233.9L698.8,233.2L697.6,231.9L696.9,230.1L697.2,229.9L696.1,230L696,229.6L696.6,229.2L696.3,228.8L694.7,229.1L693.4,228.7L690.6,228.9L690.1,228.5L690.3,227.8L689.6,227.7L689.5,228L689.2,227.4L688.1,227.3L687.9,227.9L687.5,228.1L687.1,227.1L686.2,227.2L686,226.6L685,226.7L684.4,225.9L683.4,226.2L683.2,225.4L681.8,224.5L681.4,223.7L681,223.7L680.8,223.3L681.1,222.2L680.8,221.7L679.2,220.5L679,219.9L678.3,220.1L677.4,219.8L677.9,219.1L677.1,217.3L676.6,217.5L676.6,218L675.6,220.1L675.7,221.1L674.2,219.5L673.9,218.3L674.1,217.2L673.8,217.6L673.1,217.6L672.2,218.3L671.9,217.3L670.9,216.9L670,217.3L669.5,217.9L668.2,217.7L667.1,218.7L666.6,219.8L665.7,219.9L666.3,221.3L666,221.7L663.9,221.2L660.7,221.5L658.3,220.5L654,220.6L650,220.1L648.3,219.3L645.7,216.9L644.1,217.8L642.6,218.1L641.8,218.2L640.7,217.6L639.5,218.1L637.8,217.9L637.9,217.4L637.3,215.9L636.4,214.8L635.9,214.8L635.8,214.3L636.4,213.5L634.9,211.9L634.8,210.8L628.6,210.2L624.5,209.1L619.5,204.2L618.5,203.9L618,204.3L617.4,204.3L615.9,206L615.1,206L614.7,206.5L613.6,205.6L610.6,206.3L610.3,207.5L610.6,208.3L608.8,210.3L608,210.9L605.8,211.1L604.7,212.1L602.9,212.7L601.4,214.4L599.9,215L599.7,215.6L597.5,216.6L597.3,217.4L596.4,217.7L595.4,219.3L594.5,219.5L594.4,220L591.4,220.1L590.2,220.5L589,220.4L587.6,220.9L585.3,222.8L583.7,222.1L582.1,222.4L580.9,221.9L580.9,220.6L581.3,219.5L580,217.1L579.9,216.2L578.4,216.4L576.6,215.5L574.6,213.6L571.9,212.4L570,212L570,212.5L566.7,215.2L566.1,216.6L564.8,218.1L563.8,218L562.2,219.2L561.3,220.5L561.3,221.2L562,223.5L561.4,228.2L559.8,228.4L558.2,229.3L557,231.4L556,232L557.9,234.2L557.8,235.3L556.6,236.9L556.3,237.8L557.1,238.7L557.2,241.3L558.6,243.7L558.4,245L561.2,246.2L563.8,249.6L566.4,252.2L566.1,253.1L561.9,255.3L561.6,255.8L562.1,257.3L561.8,258.5L562.1,259.5L565.9,263.4L565.9,264.2L564.8,266L564.3,268.3L563.5,270L561.8,271.4L561.5,272.9L562.1,274.5L560.6,275.4L559.9,276.8L560,277.8L560.8,279.1L560.8,280.7L562.3,282.7L562.5,284.9L561.7,285.9L561.6,286.7L562.2,290.2L562.5,291.1L565.2,293.5L564.7,295.5L562.3,297.9L562.3,299.2L561.2,301.1L560.9,302.6L561.6,303L559.6,304.8L561,307L560,311.5L560.3,313.6L559.3,316.3L558.8,316.9L558,317L556.3,315.9L553.1,316.4L550.8,315.5L547.2,315.5L545.9,316.6L544.9,316.9L542.7,315.7L541.1,315.6L539.9,314.9L539,314.6L538.4,314.9L535.7,314L534.9,314.2L533.9,315L534.5,315.4L534.2,316.6L534.8,317.4L536.9,318.4L540.3,321.5L540.8,322.8L542.9,325.3L543.1,326.9L544,327.8L545.2,327.6L546.3,326.7L547.7,326.3L552.4,326.7L553.1,328.5L554,328.8L554.5,329.7L554.1,330.6L553,331.2L556.3,332.6L556.8,333.2L557.9,333.2L559.4,334.6L560.5,335.2L562.4,336L564.2,335.8L565,336.2L565.2,337.1L566.8,336.8L568.5,338.9L569.2,340.6L570,341L570.8,340.4L572.1,342.1L571.4,343.7L570.5,344.4L571.4,346.7L578.2,353.7L582.1,355.4L582.6,355.6L587.1,352.8L588,353.4L589.7,353.5L591,352.3L593.6,351.6L595,351.8L596.1,351.1L596.7,347.9L599.1,345.6L599.7,346.7L600.3,349.4L602.8,349.9L605.7,349.7L607.2,349.3L607.7,348.6L609.4,347.9L610.6,348L611.7,348.6L612.4,346.7L613.4,345.5L614.2,346L614.4,347.2L617.4,346.2L618.1,345.4L620.5,346.2L622,343.2L624.3,344.6L628.5,345.1L629.7,344.9L632.2,345.1L632.7,345.5L633.3,346.9L634.4,347.3L635.5,347.3L637.8,349.1L639.4,349.7L640.8,349.6L642,350L643.4,349.7L644.7,350L648.4,349.8L651,351.9L653.9,353.2L658.2,357.1L659.4,357.8Z"/></a>
           <a data-map-department="Artibonite" href="?page=candidats" class="fcn-map-region"><path d="M533.9,315L534.9,314.2L535.7,314L538.4,314.9L539,314.6L539.9,314.9L541.1,315.6L542.7,315.7L544.9,316.9L545.9,316.6L547.2,315.5L550.8,315.5L553.1,316.4L556.3,315.9L558,317L558.8,316.9L559.3,316.3L560.3,313.6L560,311.5L561,307L559.6,304.8L561.6,303L560.9,302.6L561.2,301.1L562.3,299.2L562.3,297.9L564.7,295.5L565.2,293.5L562.5,291.1L562.2,290.2L561.6,286.7L561.7,285.9L562.5,284.9L562.3,282.7L560.8,280.7L560.8,279.1L560,277.8L559.9,276.8L560.6,275.4L562.1,274.5L561.5,272.9L561.8,271.4L563.5,270L564.3,268.3L564.8,266L565.9,264.2L565.9,263.4L562.1,259.5L561.8,258.5L562.1,257.3L561.6,255.8L561.9,255.3L566.1,253.1L566.4,252.2L563.8,249.6L561.2,246.2L558.4,245L558.6,243.7L557.2,241.3L557.1,238.7L556.3,237.8L556.6,236.9L557.8,235.3L557.9,234.2L556,232L557,231.4L558.2,229.3L559.8,228.4L561.4,228.2L562,223.5L561.3,221.2L561.3,220.5L562.2,219.2L563.8,218L564.8,218.1L566.1,216.6L566.7,215.2L570,212.5L570,212L570.6,209.4L569.4,208.5L568.9,207.6L565.4,206.2L565,205.6L565.3,203L563.9,201.8L564.5,201.7L563.9,199.3L563.3,198.3L564,197L563.5,195.8L562.6,194.8L561.5,194.4L559.9,192.1L560.8,191.6L561.2,191.8L561.3,191.4L561.7,191.3L564.3,192.2L563.7,190.4L564.2,188.4L563.7,186.7L563.9,185.8L563.8,184.4L565.6,184.7L565.3,184.2L565.6,183.9L564.1,182.2L564.1,181.3L564.6,181L564.7,180.6L564.4,180.2L563.6,180.3L562.1,179L559.5,177.9L559.1,175.8L558,175.1L558,173.8L558.5,173.4L558.7,171.4L559.7,170.2L557.1,170.5L556.1,171.7L554.4,171.9L553.8,173.3L552.4,172.5L551,172.4L549,172.9L546.8,172.9L543.8,174.3L541.9,173.5L541.8,173L543.2,170L543.7,168.1L544.2,167.8L542.7,167.2L542.5,164.6L541.3,163.4L542.3,162.3L543.4,162.1L542.6,158.4L542.1,158.2L541.4,157L542.7,155.4L542.7,154.5L543.2,154.1L543.2,151.9L544.1,150.8L543.3,150.2L542.8,148.1L542.1,147.7L540.5,148L537.8,147.2L535.1,147.5L533.8,149.2L533.4,149.1L533.8,147L533.5,146.6L534.5,146.2L535.1,145.4L535.1,144.5L534.3,143.9L533.7,143L531.6,143.4L531,143.8L530.7,144.5L530.2,144.5L528.2,147.2L527.9,148L528.1,149.1L527.5,150L526.3,149.4L525.9,149.6L525.1,148.3L524.1,148.7L523.9,147.9L523.3,147.8L520.8,149.3L520.4,150.8L522.6,154.1L520.4,157.7L518.5,158.7L517,158.1L516.5,159.3L515.4,159.7L513.6,159.4L512,158.5L506.2,153.6L505,151.5L503.4,150.4L501.9,150L498.8,147.9L498.4,147.2L500.1,145.3L498.8,145.4L497.8,146.2L496.9,145.6L495.5,145.2L494,143.7L494.2,141.3L488.9,134.8L488,133L487.4,128.6L486.5,127.5L487,123.7L486.2,123.2L484.9,123.3L483.5,122.1L482.2,122.1L481.5,121.7L479,119.4L477.8,118.7L477.6,117.9L478.5,117L478.9,117.2L481.3,113.9L481.7,113.9L481.6,111.6L479.2,105.1L477.9,103.9L475.9,103.8L475.4,104.9L475.6,105.9L474.7,107.3L474.2,107.5L472.6,106.8L470.7,106.6L470.3,102.8L470.6,102.1L471.9,101.3L472.1,100.4L472.8,99.9L472.5,98.9L471.5,97.1L468.5,97L469.2,99.2L465.8,99.3L464.6,98.7L462.9,92.8L463,91.4L461.1,91.6L458.9,89.9L456,90.9L454.3,90.8L452.7,91.9L452.2,93.8L451.1,95.1L449.9,95.8L449.9,97L449.4,97.4L447.8,97.7L446,97L445.5,96.4L444.1,96.4L441.8,98.2L439.9,100.4L436.9,102.1L434.8,103.8L434,105L433.7,106.5L433.9,108L433.6,108.3L432.2,109.1L430.8,109.2L429.9,109.9L428.4,109.8L427.7,110.3L427.9,112.4L427.3,113.5L425.9,114.2L423.3,114.3L419,115.2L415.1,114.9L414.6,114L408.3,113.2L408.4,111.2L407.8,110.4L405.5,111.2L403.5,111.1L402,111.5L400.2,110.6L398.9,110.6L396.3,112L395.3,111.7L393.3,112L389.7,110.8L389.1,110L385.5,109.5L384.2,108.3L383.1,108L381,107.4L378.7,107.7L376.7,108.8L375.8,109.9L375,109.5L373.6,109.9L372,113.9L368.4,116L367.8,116.7L368.7,117.5L368.3,118.2L367.5,118.1L365.5,116.6L364.5,116.9L364.1,119.1L365,119.8L365.1,120.3L364.8,121L365.2,121.8L365,122.9L362.6,127.6L362.2,129L361,130.7L361,131.5L362.1,132L362.8,133.1L364.2,133.5L365.3,131.8L365.4,132.1L366.9,131.2L369.2,131L379.5,133.8L381.8,135.7L385.3,137.6L386.2,138.5L387.1,138.9L388.4,138.8L388.4,139.6L390.9,139.9L391.5,139.3L391.5,138.4L392.9,137.7L393.5,138.3L392,140.5L393.5,142L394.7,142.1L394.9,143L395.4,142.9L395.5,143.3L395.9,143.3L395.7,142.7L396.3,141.8L396.7,142.3L396.6,142.6L396.2,142.8L396.6,144.2L397.1,144.5L397.1,143.9L397.5,143.7L397.3,143.9L397.7,144.1L397.3,144.4L397.5,144.8L398.4,145.2L398.4,145.6L399.3,145.9L399.4,145.7L400.2,146.9L400.9,146.7L401.2,147.2L402.3,147.5L403,148L408.1,149.6L412.1,151.5L415.5,153.5L415.9,154.2L416.6,154L416.6,154.9L421.1,155.3L423.6,156.9L425.5,157.4L428.9,160.9L431.9,161.7L435.5,164.8L440.2,170.3L443,175.7L444.9,176L445.4,176.6L447,177.5L448.7,177.7L449.7,177.2L451.4,177.2L451.8,176.6L451.5,176.1L451.7,175.8L452.8,175.3L453,174.8L453.8,174.7L454.7,175.3L455.1,176.7L455.2,176.3L455.5,176.7L455.3,176.3L456.2,176.1L456.6,175.6L455.4,176.1L455.6,175.5L458.3,174.3L458.9,174.8L459.4,174.5L459.6,175.3L458,175.4L459.7,176.2L459.3,176.6L459.4,177.3L459.1,177.5L459.4,178.3L458.7,178.6L458.6,181.9L459.3,181.8L459.8,182.3L460.2,182L460,182.6L461.2,183.6L461.1,184.4L461.9,184.5L462.7,185.5L462.4,187.3L461.9,187.9L460.5,188.3L459.2,189.5L458,190L456.3,188L456.5,187.5L457.6,186.8L457.7,186.1L455.2,185.3L454.8,184.8L455.6,182.8L454.8,181L454.5,181.1L453.4,182L452.8,183.6L452.8,184.9L452.1,187.7L454.2,189L455.1,189.4L455.2,189.2L456,190L455.7,190.6L456.1,191.8L455.6,192L455.1,193.3L454.5,193.5L453.4,195.3L453.4,195.9L452.9,195.8L451.4,196.8L451.3,197.2L450.7,196.8L450.1,197.1L448,194.4L445.9,194.2L444.2,195.1L444.1,195.5L443.5,195.9L442.8,198.1L442.3,201.4L442.9,202L444.3,202.4L444.8,201.7L445.3,201.7L445,205.1L446,204.9L446.3,205.2L445.7,205.5L446.4,206.2L448,206.2L447.5,206.5L448.1,207L448.7,206.1L452.4,205.9L452.5,206.6L453.1,207L452.8,207.1L453,207.9L451.5,209.5L454.4,210.6L454.4,210.9L452.5,211L451.2,210.4L451.8,211.3L451.5,212L451.8,212.3L451.5,212.7L451.9,212.6L452.1,211.9L452.8,211.8L452.7,211.5L452.3,211.6L452.5,211.3L453.8,211.4L455.3,212.9L455,214.2L454.5,215.2L453.1,216.1L452.3,216L451.6,215.1L451.6,213.8L450.6,213.7L449.9,214.5L450.2,214.9L449.6,216.3L448.2,217.4L443.1,215.8L442.1,216.2L442.3,217.7L442.6,216.9L442.9,216.9L443.7,217.7L443.8,218.5L443.1,220L442.4,219.9L442.1,218.2L441.8,225.4L441,226.8L439.8,227.1L439.5,227.9L441.6,229.5L441.7,228.8L442.2,228.5L442.1,227.9L443.3,225.5L443.3,226.2L444.4,225.8L444.4,225.6L444.8,226.2L446,226.5L446.3,227.3L447,228L445.8,228.4L443.5,228.3L442.9,228.7L442.2,230.2L441.3,230.6L440.9,231.2L440.8,229.9L440,231.1L439.3,231.3L438.5,231.3L437.3,230.3L436.4,230.7L437.9,232.3L437.7,233.3L438.5,233.5L438.5,234.2L439.5,234.3L440.3,235.3L440.4,235.9L441.3,236.3L441.5,237.6L442.6,238.9L444.8,244.2L445.7,244.7L449.3,248.2L451.6,249.4L453.5,249.8L455.5,250.9L456.1,251L458.7,252.8L459,253.5L458.4,256.8L457.2,259.4L455.8,260.5L454.7,260.9L454.1,260.8L452,262.2L450.3,261.9L447.3,262.2L445.6,261.2L442.9,261.1L434.6,264.3L432.3,266.1L431.3,267.7L431,269.4L431.4,272.3L433.6,275.6L435,276.3L437.1,276.5L438.6,277.5L443.5,279.6L444.5,279.8L445.5,281.4L448.7,284.3L449.9,285L450.2,285.5L450.4,287.1L451.3,288L452.2,289.9L452.1,291.5L452.6,294.2L455.4,295.2L456.5,296.9L456.9,295.5L457.4,295.3L458.2,293.7L460.6,292.1L461,291.2L462.2,290.9L462.9,289.6L463.5,289.4L463.9,290L463.5,290.7L465.3,290.7L466.7,289.8L467.4,290.8L468.2,290.9L469.1,290.1L469.5,290.1L469.9,289.8L470.8,289.7L472.6,290.1L473.3,289.5L473.2,288.9L473.6,288.9L474,289.6L474.8,288.6L475.1,289.8L475.9,289.6L475.9,290.1L476.6,290.1L477,289.7L476.9,289.1L477.5,288.8L479.3,289.3L480.4,289.1L480.9,289.6L480.8,289.8L481.5,290L482.3,289.4L483.1,289.5L484.3,290.4L485.5,290.7L487.2,290.5L488.7,291.5L490.4,291.5L491.3,292.3L494.3,292.3L495.4,293.3L496.6,292.8L497.9,293.2L498.8,293.1L499.5,293.7L500.3,293.8L500.7,293.2L501.5,292.8L502.7,293.2L504.5,292.9L510.9,300.8L511.5,301L512,300.4L512.6,300.5L513.2,302L513.6,302.2L516.3,301.2L518,301.4L517.6,302.1L519.6,302.8L519.7,303.4L520.7,304.1L521.4,303.9L522.6,306.1L524.6,306.6L525.1,306.5L526.7,308.3L527.7,308.5L528.8,310.4L530.1,311.8L531.6,312.8L532.8,314.4L533.9,315Z"/></a>
           <a data-map-department="Sud" href="?page=candidats" class="fcn-map-region"><path d="M232.8,495.4L233,495.8L232.8,496.4L234.1,497.5L234.1,497.9L233.4,498.3L234.6,499.2L236.5,499.8L237.6,500.6L237.4,501.7L238.1,502.4L238.5,503.3L239.8,504.4L240.3,506L241.4,505.8L243.8,506.6L245.5,505.8L250.6,506.5L252,506.2L253.4,506.8L256.3,507L258.8,506.5L259.9,507L262.4,505.9L263.5,503.9L263.2,502.9L262.2,502.2L261.6,500.5L260.8,499.4L259.9,499.1L257.5,496.9L256.3,496.4L255.6,496.5L255.3,497L254.7,497L254.7,496.8L254.1,497.6L250,500.2L248.2,500.6L246,500.3L243.9,499.2L243.2,499.1L241,496.6L240.4,497.4L239.9,497.4L239,495.6L238.5,496.5L238.9,496.2L239,496.7L238.3,497L238.5,496.7L237.4,495.8L238,495.6L237.8,495.1L236.9,495.1L236.4,494.7L236,495.6L236.2,495.4L236.5,495.8L235.3,496L234.9,495.4L234.7,494.4L233.3,494.2L232.8,495.4ZM66.8,435.3L66.6,436L67.1,436.6L67.1,437.3L67.7,437.8L68.8,438L69.1,438.5L70.9,439.3L75.3,440.1L77.6,441.3L78.3,443.1L77.9,444.1L77.4,444.5L78.4,445.4L81.3,445.7L81.5,446.5L83,447.7L83.8,449L85,450L87,449.9L87.7,450.4L91.1,451.1L93.3,452L97.8,452.6L100.1,452L101.5,450.9L109.7,446.3L111.1,446.6L112.5,446.3L116.1,446.5L117.7,447.4L118.4,449L119.4,449.1L121,449.9L124.9,449.8L126.5,451.1L126.9,451.7L128.2,452.4L128.8,453.4L129.8,453.8L130.3,455.5L131.3,455.6L131.7,456.2L132.6,456.5L133.5,456.4L135.5,456.8L136.3,457.7L138.2,457.6L139.4,458.9L141.7,459.1L143.7,460.8L147,461.6L147.7,462.4L147.6,463.4L148,463.5L148.4,464.4L153.2,466.2L153.8,467.7L155.4,468.5L155.3,469.9L155.7,470.4L157.9,471.3L158.7,472.5L159.7,473L160,473.7L162.2,474.1L162.9,474.6L163.2,475.7L166.5,477.6L166.5,478.8L167,479.5L167.2,480.9L170.8,481.1L172,481.5L171.8,482.1L172.2,482.7L171.8,483.3L173.1,485.6L174.1,486.1L176.1,488.5L178.1,488.7L179,489.5L180.2,492L180.3,492.9L179.9,493.4L179.9,493.9L181.1,495.8L180.9,496.6L183.8,498.6L183.9,499.2L185,500.1L185.6,501.3L185.8,501.7L185.1,502.6L185.9,505L186.9,505.8L187.1,507L187.6,507.3L188.2,508.1L188.5,509.3L189.1,509.8L188.9,510.4L189.2,511.1L188.7,511.9L189,512.7L190.9,513.1L192.1,514.3L192.9,514.5L193.3,514.3L194.9,514.9L196,515L197.4,514.6L197.6,514.3L199.2,514.1L203.7,514.3L205.6,514.3L206,513.9L206.5,514.3L210.1,514.9L211.5,514.6L211.8,514L212.2,514.1L212,514.5L212.6,514.6L212.9,513.6L214,514L214.6,513.6L215,512.5L214.4,511.9L214.3,511L215.2,510.2L216.2,510.4L216.6,509.5L216.4,508.7L214.6,506.3L213.8,505.9L214.4,506.7L213.9,506.7L213.9,507L212.1,505.5L211.9,504.6L211.4,504.7L210.6,504.2L210.1,503.3L210.4,502.5L209.3,501.5L209.2,500.9L207.5,499.3L205.6,498.4L204.1,496.8L204,496.1L203.2,495.9L203.1,495.1L202.5,494.3L203.1,492.5L202.6,491.5L203.6,489.5L206.7,485.3L207.8,484.3L208.6,484.3L210.3,482.6L211.5,482.7L213.9,480.4L218.6,477.8L219.9,477.4L221.7,477.5L222.3,476.5L223.2,476L223.5,475.2L225.4,474.4L226.1,474.6L226.8,473.3L227.9,472.9L227.7,472.1L228.8,471.9L229.5,472.3L230,471.6L230,470.8L230.4,470.4L234.4,469.8L234.3,469.4L234.8,469.2L234.1,468L234.7,467.2L234.5,466.3L234.8,465.5L235.4,465.2L235.3,464.3L236.4,463.7L239.6,463.8L239.2,463.7L239.2,463.4L240.4,464.2L240.4,465L241.1,464.5L240.8,463.9L241.2,464.4L240.5,465.1L241.5,465.3L243.1,464.4L244,464.2L244.2,463.9L243.8,464.2L243.7,464L244,463.7L244.8,463.6L245.9,460.4L246.5,460L247.8,462L247,463.2L246.3,463.5L245.8,466.2L245,466.5L244,466.1L244.3,467L243.4,466.1L243.8,467.6L243.1,467.5L243.5,468.4L242.7,469L242.7,469.8L243.1,470.4L244.3,470.4L245.6,469.1L246.9,469.4L248.2,468.7L248.6,467.7L249.7,467.2L249.5,464.9L250,464.3L249.4,464L249.7,463.2L249.2,462.6L249.8,462L249.6,461.6L249.8,460.8L251.1,461.5L251.6,461.2L252.2,461.3L252,460.8L252.7,460.7L252.7,460.3L253.5,460.2L254,460.7L254.9,459.3L257,461.1L256.4,461.4L257.1,462.6L256.4,462.7L256.3,463.2L255.2,462.9L255,463.2L255.3,463.6L255,463.7L255.2,464.2L254.3,463.9L254.6,464.2L253.3,465.1L254,465.5L253.4,466.3L253.8,467.1L252.6,468.1L252.7,468.7L254.5,469.4L254.8,469.8L257,469.9L257.3,469.7L257.2,469.3L258,469.3L258.5,468.7L260,468L260.5,466.8L259.5,465L260.2,464.4L260.5,464.5L259.9,464.9L261.4,466.1L261.7,467.4L261.4,467.9L261.8,468.6L262.4,468.9L264.4,469L264.9,468.5L265,467.7L265.7,467.7L266.1,467.3L266.3,466.2L265.1,464L264.3,463.5L262.6,461.4L263.3,460L265.2,458.8L266.5,459.3L266.9,458.5L267.8,458.8L268.8,458.3L269.7,458.7L270,459.7L271.1,460.5L271.1,461.3L271.9,462.7L271.6,463.3L272.1,463.6L272.5,465.1L274.3,464.9L275,464.2L275.5,464.8L276.7,464.5L277.8,465.1L279.3,464.7L279.6,464L280.1,463.9L280.7,463.2L278.9,462.9L278.7,462.4L277.9,462.5L277.8,462L279.3,461.7L280,460.8L281,460.5L281.5,459.3L282.9,459.8L283.7,459.2L284.2,459.6L284.3,460.9L285,461L284.6,459.8L285,459.2L288.5,458.1L290.4,459.7L289.7,458L289.9,457.1L290.4,457L291,457L292.1,458.8L291.9,457.7L292.3,457.3L293.1,457.8L293.6,457.3L294.6,457.4L295,457.8L295.3,458.8L294.9,459.7L295.1,459.8L295.3,459.6L296.9,459.4L299.6,460.2L299.8,460.9L300.2,461L301,459.4L299.9,459.5L299.7,458.3L300.3,458L300.6,458.6L301.3,458.3L300.7,457.9L301,457.1L301.4,457L301.4,457.5L301.9,457.6L302.1,456.8L302.1,457.4L302.4,457.7L302.6,456.9L303.3,456.9L302.7,456.6L302.9,456.3L303.5,456.2L303.4,456.7L303.8,457.1L303.3,457.8L303.4,458.7L304,458.3L304.1,457L303.6,454.1L304.3,453.8L304.7,454.1L305,456L305.7,456.5L305.6,455.5L306.7,456.6L308,456.9L308.6,457.4L308.6,457.8L309.7,458.7L311.9,459.4L312.6,460L312.5,459.5L313,459L312.6,458.4L313.5,459.2L313.4,460.3L311.6,461.4L311.5,462.9L310.3,463L309.4,464.3L309.2,465L309.5,465.1L308.5,467.4L308.4,468.2L308.7,468.8L310,468.4L310.2,468.9L310.9,468.9L311.6,468.5L311.6,467.7L312.1,467.2L313.5,467.1L313.6,468L313.9,467.8L314.5,468.1L314.8,467.8L315.6,467.9L316.7,467.5L316.7,468L317.3,467.9L317.5,467.4L318.5,467.1L318.8,467.5L319.2,467.1L319.4,467.3L321.7,465.8L325.7,465.1L328,465L329.2,465.2L330.4,465.9L331.2,467L331,468.6L331.7,469.2L334.1,468.9L334.6,469.3L337.5,468.9L338,469.6L338.7,470L339.6,469.7L340.5,470L341.3,469.8L341.7,470.1L344,469.6L345.1,470.4L345.9,470.1L346.7,470.4L349.8,470.1L351.6,470.6L352.1,470.2L353,470.1L353.9,470.5L354.6,471.4L357.4,471.9L360,473.5L361.1,473.5L364.5,474.7L366.3,474.8L366.9,475.2L372.5,476.2L373.8,476.3L374.7,475.9L375.7,476.2L376.4,475.7L379.1,477L381.2,476.8L382.3,477.1L384.2,476.9L386.9,477.1L388.1,476.2L389.5,475.8L390.6,476.2L390.5,475.6L389.9,475.5L389.3,474.6L390.7,472.9L389.5,471.8L389.4,471.2L391,471.3L391.2,471L389,470.6L389.8,469.9L389.6,468.8L390.1,468.2L389.3,468L389.5,467.1L389,467.4L387.8,467.6L387.7,467L388.3,466.7L388.2,466.2L387.1,467L386.5,466.9L386.5,466.4L387.4,465.6L386.9,465L387.8,464.1L387.1,464.1L386.4,463.4L384.8,463.4L384.4,462.8L385,461.6L384.8,460.5L384.1,460.7L384.2,459.8L383.2,459.5L383.5,458.6L382.2,458.6L382.9,457.9L382.6,457L383,456.3L381.9,456.2L381.9,455.9L382.4,455.7L382.1,454.6L380.7,453.8L380.3,452.5L379.8,452.2L381.8,450.3L381,450L382,449L381.2,449L381,448.6L380.2,449.2L379.8,448.5L379,449L378.7,448.4L378.2,448.4L378,447.2L377.2,446.4L377.2,445.7L376.5,445.3L376.7,444.9L376.2,443.6L375.4,443.7L376,442.7L375.7,441.8L375.1,441.9L375.2,442.6L374.8,442.7L373.7,442.2L373.5,441L372.2,440.5L371.7,439.5L369.8,438.5L369,436.5L367.3,435.2L366.8,434.4L365.8,434.8L364.9,434.2L364.5,434.5L364.2,434.4L363.5,435.1L361.5,434L359.8,433.8L356.4,437.2L354.7,437.1L352.7,435.8L351.3,435.7L349.7,434.2L347.8,433.9L345.7,434.4L342.7,434.3L340.4,436.7L336.1,436.2L333.4,436.6L332.7,436.3L331.7,434.9L331,435.2L329.4,434.6L327.2,433L325.4,433L325.6,433.4L325.3,433.5L323.9,432.4L323.7,432.5L324.2,432.8L323.9,433.3L323.2,433.2L322.9,433.5L320.1,434.2L319.3,433.8L318.5,432.7L317.9,433L317.5,432.3L317.3,432.8L316.8,432.5L316.7,432.8L316.2,432.8L312.9,438.3L311.9,439L310.2,438.4L305.1,437.9L304.1,438.2L301.6,438.2L300.9,437.8L299.1,439.1L297.8,439.3L295.3,438.5L288.7,440.1L286.1,440.2L285.8,439.5L284.2,439.4L283.5,439.1L281.9,439.4L281,440.1L278.5,440.4L276,440.6L270.6,440.3L267.3,440.5L265.7,437.9L265.1,438.6L265.1,438.1L266.9,437.3L266.7,435.3L267.2,432.5L269.1,431.2L269.9,431.1L270.1,431.6L270.8,429L269.7,428.7L269.1,427.9L268.6,428.4L267.7,427.7L266.3,427.5L266.2,425.5L265.5,425.1L262.9,425.1L261.8,423.7L261.7,421.5L262,420.5L260.4,420.4L259,420.9L257.9,420.5L256.7,420.6L254.9,419L251.2,419.3L250,420.2L248.4,419.5L247.3,418.2L246.3,418.3L245.1,419.3L241.8,417.5L241.4,418.2L240.9,418.1L241,424.7L239.9,425.9L238.7,425.4L235.2,422L234.2,420.6L233.1,420.4L229.9,421.9L226.2,421.6L224.9,420.5L221.4,419.8L218.8,421.2L217.3,420.4L216.7,419.7L215.5,419.7L213.5,420.6L207.5,422.3L204.3,422.9L202.7,423.8L202,423.5L198.2,423.9L196.9,423.7L195.4,424.1L194.7,423.6L189.1,425.2L188.6,425.6L188.5,427.9L190.3,430.8L191.4,431.2L191.1,434L190.6,434.2L188.4,434.4L187.5,434L186.4,434.1L185.6,433.7L184.7,433.9L184,433.3L182.9,433.6L180.3,432.4L175.5,432.8L174.2,432.3L173.4,432.4L172.8,431.8L172.5,432.2L172.3,431.7L171.1,431.6L166.8,429.3L164,429.7L160.3,429.2L159.5,428.4L156.9,427.9L153.8,424.6L153.1,424.3L150.6,424.2L149.1,423.6L144.9,424.7L143.6,424.6L141,426.1L139.7,426.3L137.9,425.1L132.6,426.4L129,427L128.1,426.8L126.9,427.3L123.5,425.9L121.2,425.8L120.2,424.9L119.3,424.5L118.8,424.9L118.7,427.3L117.4,428.2L118,429.3L117.5,430.1L115.8,430.1L114.7,430.9L111.5,431.4L109.1,431L108.1,429.8L105.4,429.8L104.8,429L104.1,428.8L103.2,427.8L101.6,426.6L101.1,427.3L101.4,428.8L101.1,430.4L99.8,432L98.3,433.2L96.3,433.9L94.7,433.8L93.7,434.6L92.4,434.2L91.3,434.4L90.6,433.9L87.7,434.8L85.6,434.2L84.5,434.8L81.8,434.7L80.6,434.2L80.2,434.8L77.9,435.5L75.5,434.7L74.2,434.9L72.7,435.5L71,434.9L70.6,435.1L70.6,434.1L69.6,433.4L69.8,434.7L68.6,435.6L66.8,435.3Z"/></a>
+          </g>
           <a data-map-label="Ouest" href="?page=candidats" tabindex="-1" aria-hidden="true" class="fcn-map-label" transform="translate(561.8 389.8)"><rect x="-37.5" y="-14" width="75" height="28" rx="7"/><text y="5" text-anchor="middle">Ouest</text></a>
           <a data-map-label="Grand’Anse" href="?page=candidats" tabindex="-1" aria-hidden="true" class="fcn-map-label" transform="translate(120.4 389.8)"><rect x="-57.5" y="-14" width="115" height="28" rx="7"/><text y="5" text-anchor="middle">Grand’Anse</text></a>
           <a data-map-label="Nippes" href="?page=candidats" tabindex="-1" aria-hidden="true" class="fcn-map-label" transform="translate(295.2 420.6)"><rect x="-41.5" y="-14" width="83" height="28" rx="7"/><text y="5" text-anchor="middle">Nippes</text></a>
@@ -3924,26 +4171,36 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           <a data-map-label="Centre" href="?page=candidats" tabindex="-1" aria-hidden="true" class="fcn-map-label" transform="translate(629 271.3)"><rect x="-41.5" y="-14" width="83" height="28" rx="7"/><text y="5" text-anchor="middle">Centre</text></a>
           <a data-map-label="Artibonite" href="?page=candidats" tabindex="-1" aria-hidden="true" class="fcn-map-label" transform="translate(478.9 202.6)"><rect x="-57.5" y="-14" width="115" height="28" rx="7"/><text y="5" text-anchor="middle">Artibonite</text></a>
           <a data-map-label="Sud" href="?page=candidats" tabindex="-1" aria-hidden="true" class="fcn-map-label" transform="translate(201.1 477.5)"><rect x="-37" y="-14" width="74" height="28" rx="7"/><text y="5" text-anchor="middle">Sud</text></a>
-          </svg>
-          <div class="fcn-map-controls" role="group" aria-label="Zoom de la carte">
-            <button type="button" data-map-zoom="in" aria-label="Agrandir la carte">+</button>
-            <button type="button" data-map-zoom="out" aria-label="Réduire la carte">−</button>
+              </svg>
+              <div class="fcn-map-controls" role="group" aria-label="Zoom de la carte">
+                <button type="button" data-map-zoom="in" aria-label="Agrandir la carte">+</button>
+                <button type="button" data-map-zoom="out" aria-label="Réduire la carte">−</button>
+              </div>
+              <div class="fcn-map-actions">
+                <button type="button" class="fcn-map-overview">↶ Vue d’ensemble</button>
+                <a class="fcn-map-clear" href="?page=candidats" hidden>× Effacer la sélection</a>
+              </div>
+            </div>
+            <div class="fcn-map-departments" aria-label="Candidatures par département"></div>
+            <div class="fcn-map-footer">
+              <p class="fcn-map-source">Limites administratives · <a href="https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/gbOpen/HTI/ADM1" target="_blank" rel="noopener noreferrer">geoBoundaries</a></p>
+            </div>
+          </section>
+          <div class="fcn-candidates-results-header">
+            <div>
+              <h2 id="fcn-candidates-results-title">Candidats</h2>
+              <p class="fcn-candidates-summary"></p>
+            </div>
+            <label class="fcn-candidates-sort">
+              Trier
+              <select aria-label="Trier par nom">
+                <option value="az">A–Z</option>
+                <option value="za">Z–A</option>
+              </select>
+            </label>
           </div>
-        </div>
-        <div class="fcn-map-departments" aria-label="Candidatures par département"></div>
-        <p class="fcn-map-source">Limites administratives · <a href="https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/gbOpen/HTI/ADM1" target="_blank" rel="noopener noreferrer">geoBoundaries</a></p>
-      </section>
-      <div class="fcn-candidates-layout">
-        <form class="fcn-candidates-filters">
-          <h3>Filtrer les candidats</h3>
-          <label>Poste <select name="poste"><option value="">Tous les postes</option></select></label>
-          <label>Département <select name="departement"><option value="">Tous les départements</option></select></label>
-          <label>Commune <select name="commune"><option value="">Toutes les communes</option></select></label>
-          <button type="submit" class="fcn-project-button">Appliquer les filtres</button>
-        </form>
-        <div>
-          <p class="fcn-candidates-summary"></p>
-          <div class="fcn-candidates-grid"></div>
+          <p class="fcn-candidates-empty" hidden>Aucune candidature ne correspond à ces filtres.</p>
+          <div id="fcn-candidate-cards" class="fcn-candidates-grid" role="region" aria-labelledby="fcn-candidates-results-title"></div>
           <nav class="fcn-project-actions fcn-candidates-pagination" aria-label="Pages des candidatures"></nav>
         </div>
       </div>
@@ -3952,10 +4209,17 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
       <article class="fcn-candidate-card">
         <div class="fcn-candidate-monogram" aria-hidden="true"><span></span></div>
         <div class="fcn-candidate-copy">
-          <h3></h3>
-          <p class="fcn-candidate-office"></p>
+          <h3><a class="fcn-candidate-card-link" href="?page=candidat" data-fcn-external data-fcn-local-route></a></h3>
+          <p class="fcn-candidate-location">
+            <span class="fcn-candidate-location-icon" aria-hidden="true"></span>
+            <span class="fcn-candidate-location-text"></span>
+          </p>
           <p class="fcn-candidate-position"></p>
-          <p class="fcn-candidate-location"></p>
+          <div class="fcn-candidate-card-meta">
+            <span class="fcn-candidate-office"></span>
+            <span class="fcn-candidate-party" aria-label="Numéro de parti 83">#83</span>
+          </div>
+          <p class="fcn-candidate-more" aria-hidden="true">Voir le profil →</p>
         </div>
       </article>
     </template>
@@ -4245,77 +4509,16 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           <tr><th scope="row">Jean Frantz EUSTACHE</th><td>M</td><td>CASEC</td><td>Titulaire</td><td>Abricots, Grand’Anse<br>3ème Section Danglise</td></tr>
           <tr><th scope="row">Audate EUGENE</th><td>M</td><td>ASEC</td><td>Titulaire</td><td>Arcahaie, Ouest<br>1ère Section Boucassin</td></tr>
           <tr><th scope="row">Jean Thony EXANT</th><td>M</td><td>ASEC</td><td>3ème Adjoint</td><td>Anse d’Hainault, Grand’Anse<br>4ème Section Mandou</td></tr>
-          <tr><th scope="row">Deslene EXANTUS</th><td>F</td><td>CASEC</td><td>1er Adjoint</td><td>Saint-Marc, Artibonite<br>5ème Section Charrette</td></tr>
-          <tr><th scope="row">Mersuis EXANY</th><td>M</td><td>ASEC</td><td>2ème Adjoint</td><td>Kenscoff, Ouest<br>4ème Section Belle Fontaine</td></tr>
-          <tr><th scope="row">Michelet EXCELLENT</th><td>M</td><td>ASEC</td><td>Titulaire</td><td>Gressier, Ouest<br>1ère Section Morne à Bateau</td></tr>
-          <tr><th scope="row">Sergo EXCELLENT</th><td>M</td><td>CASEC</td><td>Titulaire</td><td>Gressier, Ouest<br>1ère Section Morne à Bateau</td></tr>
-          <tr><th scope="row">Maxo EXELIS</th><td>M</td><td>Maire</td><td>Titulaire</td><td>Belle-Anse, Sud-Est</td></tr>
-          <tr><th scope="row">Saintilnord FAUSTIN</th><td>M</td><td>CASEC</td><td>Titulaire</td><td>Fond-des-Nègres, Nippes<br>2ème Section Fonds des Nègres ou Morne Brice</td></tr>
-          <tr><th scope="row">Joseph Rodney FERDINAND</th><td>M</td><td>Député</td><td>Titulaire</td><td>Cabaret, Ouest</td></tr>
-          <tr><th scope="row">Yolande FIEFIE</th><td>F</td><td>Maire</td><td>2ème Adjoint</td><td>Jacmel, Sud-Est</td></tr>
-          <tr><th scope="row">Desir FIGARO</th><td>M</td><td>Maire</td><td>Titulaire</td><td>Beaumont, Grand’Anse</td></tr>
-          <tr><th scope="row">Bastien FILS-AIME</th><td>M</td><td>ASEC</td><td>4ème Adjoint</td><td>Saint-Michel-de-l’Attalaye, Artibonite<br>4ème Section Lalomas</td></tr>
-          <tr><th scope="row">Edson Marc FILS-AIME</th><td>M</td><td>Maire</td><td>Titulaire</td><td>Montrouis, Artibonite</td></tr>
-          <tr><th scope="row">Venia FLERANVIL</th><td>F</td><td>Maire</td><td>1er Adjoint</td><td>Belladère, Centre</td></tr>
-          <tr><th scope="row">Francois FLERISMAT</th><td>M</td><td>ASEC</td><td>2ème Adjoint</td><td>Saint-Michel-de-l’Attalaye, Artibonite<br>6ème Section Lacedras</td></tr>
-          <tr><th scope="row">Darline FLEURIMOND</th><td>F</td><td>Député</td><td>Titulaire</td><td>Carrefour, Ouest</td></tr>
-          <tr><th scope="row">Abacuc FERNELUS</th><td>M</td><td>CASEC</td><td>2ème Adjoint</td><td>Boucan-Carré, Centre<br>2ème Section Boucan Carré</td></tr>
-          <tr><th scope="row">Beendy FLEURY</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Aquin, Sud<br>3ème Section Brodequin</td></tr>
-          <tr><th scope="row">Gabriel FLEURY</th><td>M</td><td>Député</td><td>Titulaire</td><td>Belladère, Centre</td></tr>
-          <tr><th scope="row">Dieulifaite FLORIAN</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Grand-Goâve, Ouest<br>1ère Section Tête-à-Boeuf</td></tr>
-          <tr><th scope="row">Burel FONTILUS</th><td>M</td><td>Sénateur</td><td>Titulaire</td><td>Sud-Est</td></tr>
-          <tr><th scope="row">Esnick FORESTAL</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Chambellan, Grand’Anse<br>1ère Section Déjean</td></tr>
-          <tr><th scope="row">Marie Jose Gabrielle FLEURIVAL</th><td>F</td><td>ASEC</td><td>3ème Adjoint</td><td>Arcahaie, Ouest<br>1ère Section Boucassin</td></tr>
-          <tr><th scope="row">Jacquy FORESTAL</th><td>M</td><td>ASEC</td><td>Titulaire</td><td>Dame Marie, Grand’Anse<br>1ère Section Bariadelle</td></tr>
-          <tr><th scope="row">Jean Gardy FORGE</th><td>M</td><td>Sénateur</td><td>Titulaire</td><td>Sud</td></tr>
-          <tr><th scope="row">Florence FORTIUS</th><td>F</td><td>ASEC</td><td>1er Adjoint</td><td>Paillant, Nippes<br>2ème Section Bézin II</td></tr>
-          <tr><th scope="row">Lejean FORTUNE</th><td>M</td><td>ASEC</td><td>Titulaire</td><td>Arcahaie, Ouest<br>5ème Section Matheux</td></tr>
-          <tr><th scope="row">Lisiano FORTUNE</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Petit-Goâve, Ouest<br>12ème Section Des Fourques</td></tr>
-          <tr><th scope="row">Esther FRANCIQUE</th><td>F</td><td>Maire</td><td>2ème Adjoint</td><td>Carrefour, Ouest</td></tr>
-          <tr><th scope="row">Carlens FRANCOIS</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Delmas, Ouest<br>1ère Section St-Martin</td></tr>
-          <tr><th scope="row">Jamesley FRANCOIS</th><td>M</td><td>Maire</td><td>Titulaire</td><td>Grand-Goâve, Ouest</td></tr>
-          <tr><th scope="row">Lonide FRANCOIS</th><td>F</td><td>ASEC</td><td>3ème Adjoint</td><td>Dame Marie, Grand’Anse<br>1ère Section Bariadelle</td></tr>
-          <tr><th scope="row">Luckens FRANCOIS</th><td>M</td><td>Maire</td><td>Titulaire</td><td>Belladère, Centre</td></tr>
-          <tr><th scope="row">Oligene FRANCOIS</th><td>M</td><td>CASEC</td><td>Titulaire</td><td>Port-de-Paix, Nord-Ouest<br>1ère Section Baudin</td></tr>
-          <tr><th scope="row">Steevenson FRANCOIS</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Léogâne, Ouest<br>5ème Section Palmiste à Vin</td></tr>
-          <tr><th scope="row">Pierre Enso FRANÇOIS</th><td>M</td><td>CASEC</td><td>2ème Adjoint</td><td>Cayes, Sud<br>5ème Section Mercy</td></tr>
-          <tr><th scope="row">Monique FRAYNELD</th><td>F</td><td>CASEC</td><td>2ème Adjoint</td><td>Marfranc, Grand’Anse<br>3ème Section Iles Blanches</td></tr>
-          <tr><th scope="row">Watson FRAZIER</th><td>M</td><td>ASEC</td><td>4ème Adjoint</td><td>Léogâne, Ouest<br>3ème Section Grande Rivière</td></tr>
-          <tr><th scope="row">Prucienne FREDERIC</th><td>F</td><td>ASEC</td><td>Titulaire</td><td>Dame Marie, Grand’Anse<br>5ème Section Baliverne</td></tr>
-          <tr><th scope="row">Kethly GABRIEL</th><td>F</td><td>ASEC</td><td>4ème Adjoint</td><td>Marfranc, Grand’Anse<br>2ème Section Ravine à Charles</td></tr>
-          <tr><th scope="row">Ericner GEDELIEN</th><td>M</td><td>Sénateur</td><td>Titulaire</td><td>Nord-Ouest</td></tr>
-          <tr><th scope="row">Celimene GEORGES</th><td>F</td><td>ASEC</td><td>3ème Adjoint</td><td>Pointe-à-Raquette, Ouest<br>4ème Section Pointe à Raquette</td></tr>
-          <tr><th scope="row">Kerrun GEORGES</th><td>F</td><td>CASEC</td><td>1er Adjoint</td><td>Montrouis, Artibonite<br>2ème Section Délugé</td></tr>
-          <tr><th scope="row">Linda GEORGES</th><td>F</td><td>ASEC</td><td>3ème Adjoint</td><td>Léogâne, Ouest<br>3ème Section Grande Rivière</td></tr>
-          <tr><th scope="row">Fetchina GERARD</th><td>F</td><td>ASEC</td><td>5ème Adjoint</td><td>Torbeck, Sud<br>1ère Section Boury</td></tr>
-          <tr><th scope="row">Marckinzy GERARD</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Dame Marie, Grand’Anse<br>1ère Section Bariadelle</td></tr>
-          <tr><th scope="row">Lucianie GERMAIN</th><td>F</td><td>ASEC</td><td>4ème Adjoint</td><td>Anse d’Hainault, Grand’Anse<br>4ème Section Mandou</td></tr>
-          <tr><th scope="row">Clautaire GERMEIL</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Torbeck, Sud<br>2ème Section Bérault</td></tr>
-          <tr><th scope="row">Jean Gardy GERMEILLE</th><td>M</td><td>Maire</td><td>2ème Adjoint</td><td>Cayes, Sud</td></tr>
-          <tr><th scope="row">Jerry GERVAIS</th><td>M</td><td>Maire</td><td>Titulaire</td><td>Croix-des-Bouquets, Ouest</td></tr>
-          <tr><th scope="row">Jean Kénold GILET</th><td>M</td><td>Député</td><td>Titulaire</td><td>Arniquet/Saint-Jean-du-Sud, Sud</td></tr>
-          <tr><th scope="row">Antonio GILLES</th><td>M</td><td>ASEC</td><td>1er Adjoint</td><td>Saint-Michel-de-l’Attalaye, Artibonite<br>4ème Section Lalomas</td></tr>
-          <tr><th scope="row">Fedna GOUDET</th><td>F</td><td>Maire</td><td>2ème Adjoint</td><td>Cabaret, Ouest</td></tr>
-          <tr><th scope="row">Jean Ernso GRACIA</th><td>M</td><td>ASEC</td><td>4ème Adjoint</td><td>Torbeck, Sud<br>1ère Section Boury</td></tr>
-          <tr><th scope="row">Frantz GUERRIER</th><td>M</td><td>Maire</td><td>Titulaire</td><td>Petit-Trou-de-Nippes, Nippes</td></tr>
-          <tr><th scope="row">Ilesne GUERRIER</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Anse d’Hainault, Grand’Anse<br>1ère Section Grandoit</td></tr>
-          <tr><th scope="row">Marie-Jhyslaine GUILLAUME</th><td>F</td><td>CASEC</td><td>1er Adjoint</td><td>Marfranc, Grand’Anse<br>2ème Section Ravine à Charles</td></tr>
-          <tr><th scope="row">Dumene GUIRAND</th><td>F</td><td>ASEC</td><td>3ème Adjoint</td><td>Port-au-Prince, Ouest<br>1ère Section Turgeau</td></tr>
-          <tr><th scope="row">Patrick GUSTAVE</th><td>M</td><td>Député</td><td>Titulaire</td><td>Port-de-Paix/Lapointe, Nord-Ouest</td></tr>
-          <tr><th scope="row">Richardson GUSTAVE</th><td>M</td><td>Maire</td><td>2ème Adjoint</td><td>Port-de-Paix, Nord-Ouest</td></tr>
-          <tr><th scope="row">Garbens HECTOR</th><td>M</td><td>ASEC</td><td>1er Adjoint</td><td>Léogâne, Ouest<br>3ème Section Grande Rivière</td></tr>
-          <tr><th scope="row">Marie Lenise HERARD</th><td>F</td><td>CASEC</td><td>1er Adjoint</td><td>Abricots, Grand’Anse<br>3ème Section Danglise</td></tr>
-          <tr><th scope="row">Gerald Junior HERCULE</th><td>M</td><td>ASEC</td><td>8ème Adjoint</td><td>Delmas, Ouest<br>1ère Section St-Martin</td></tr>
-          <tr><th scope="row">Mylene HERCULES</th><td>F</td><td>CASEC</td><td>2ème Adjoint</td><td>Cayes, Sud<br>4ème Section Laurent</td></tr>
-          <tr><th scope="row">Jefferson HUBERT</th><td>M</td><td>Député</td><td>Titulaire</td><td>Anse-à-Veau/Arnaud, Nippes</td></tr>
-          <tr><th scope="row">Guerlan HYPPOLITE</th><td>M</td><td>Maire</td><td>Titulaire</td><td>Chantal, Sud</td></tr>
-          <tr><th scope="row">Roudelyne HYPPOLITE</th><td>F</td><td>ASEC</td><td>4ème Adjoint</td><td>Saint-Michel-de-l’Attalaye, Artibonite<br>3ème Section Bas de Sault</td></tr>
-          <tr><th scope="row">Edelaine JACINTHE</th><td>F</td><td>Maire</td><td>2ème Adjoint</td><td>Jérémie, Grand’Anse</td></tr>
-          <tr><th scope="row">Makson JACINTHE</th><td>M</td><td>CASEC</td><td>Titulaire</td><td>Jérémie, Grand’Anse<br>2ème Section Haute Voldrogue</td></tr>
-          <tr><th scope="row">Michelin JACINTHE</th><td>M</td><td>Maire</td><td>Titulaire</td><td>Moron, Grand’Anse</td></tr>
-          <tr><th scope="row">Nadeige JACQUES</th><td>F</td><td>Maire</td><td>2ème Adjoint</td><td>Port-Salut, Sud</td></tr>
-          <tr><th scope="row">Micheline JACQUET</th><td>F</td><td>CASEC</td><td>Titulaire</td><td>L’Asile, Nippes<br>4ème Section Morisseau</td></tr>
-          <tr><th scope="row">Samuel JACQUET</th><td>M</td><td>Maire</td><td>1er Adjoint</td><td>Anse-à-Veau, Nippes</td></tr>
+          <tr><th scope="row">Ricaldo JASON</th><td>M</td><td>CASEC</td><td>Titulaire</td><td>Torbeck, Sud<br>2ème Section Bérault</td></tr>
+          <tr><th scope="row">Acdolove JEAN</th><td>M</td><td>ASEC</td><td>2ème Adjoint</td><td>Dame Marie, Grand’Anse<br>1ère Section Bariadelle</td></tr>
+          <tr><th scope="row">Louisson JEAN</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Petit-Goâve, Ouest<br>7ème Section Des Platons</td></tr>
+          <tr><th scope="row">Markel JEAN</th><td>M</td><td>Maire</td><td>Titulaire</td><td>Anse d’Hainault, Grand’Anse</td></tr>
+          <tr><th scope="row">Pierre Nixon JEAN</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Cabaret, Ouest<br>1ère Section Boucassin</td></tr>
+          <tr><th scope="row">Reginal JEAN</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Pétion-Ville, Ouest<br>5ème Section Bellevue Chardonnière</td></tr>
+          <tr><th scope="row">Reynaud JEAN</th><td>M</td><td>CASEC</td><td>Titulaire</td><td>Port-Salut, Sud<br>2ème Section Dumont</td></tr>
+          <tr><th scope="row">Rezius JEAN</th><td>M</td><td>Sénateur</td><td>Titulaire</td><td>Nord-Est</td></tr>
+          <tr><th scope="row">Rochenel JEAN</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Ouanaminthe, Nord-Est<br>3ème Section Savane Longue</td></tr>
+          <tr><th scope="row">Ronel JEAN</th><td>M</td><td>Sénateur</td><td>Titulaire</td><td>Nord-Ouest</td></tr>
           <tr><th scope="row">Ricaldo JASON</th><td>M</td><td>CASEC</td><td>Titulaire</td><td>Torbeck, Sud<br>2ème Section Bérault</td></tr>
           <tr><th scope="row">Acdolove JEAN</th><td>M</td><td>ASEC</td><td>2ème Adjoint</td><td>Dame Marie, Grand’Anse<br>1ère Section Bariadelle</td></tr>
           <tr><th scope="row">Louisson JEAN</th><td>M</td><td>CASEC</td><td>1er Adjoint</td><td>Petit-Goâve, Ouest<br>7ème Section Des Platons</td></tr>
@@ -4756,6 +4959,111 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           <tr><th scope="row">Joseph Wilson ZEUS</th><td>M</td><td>CASEC</td><td>2ème Adjoint</td><td>Arniquet, Sud<br>3ème Section d’Arniquet</td></tr>
         </tbody>
     </table>
+  </section>
+</main>
+</template>
+<template id="fcn-subpage-candidat" data-title="Profil du candidat">
+<main id="fcn-subpage-content" class="fcn-about fcn-subpage">
+  <section class="fcn-candidate-profile" aria-labelledby="fcn-candidate-name">
+    <div class="fcn-candidate-shell">
+      <div class="fcn-candidate-topbar">
+        <a class="fcn-candidate-back" href="?page=candidats" data-fcn-external data-fcn-local-route><span aria-hidden="true">←</span><span>Candidats</span></a>
+        <span class="fcn-candidate-source-label">Fòs Chanjman Nasyonal</span>
+      </div>
+
+      <header class="fcn-candidate-hero">
+        <div class="fcn-candidate-portrait-card">
+          <img class="fcn-candidate-portrait" alt="" hidden>
+          <div class="fcn-candidate-portrait-placeholder">
+            <span class="fcn-candidate-portrait-initials" aria-hidden="true"></span>
+            <small class="fcn-candidate-photo-status">Photo à venir</small>
+          </div>
+        </div>
+        <div class="fcn-candidate-hero-info">
+          <p class="fcn-candidate-kicker"></p>
+          <h1 id="fcn-candidate-name"></h1>
+          <dl class="fcn-candidate-meta-strip">
+            <div class="fcn-candidate-meta-item">
+              <dt>Poste</dt>
+              <dd class="fcn-candidate-meta-office"></dd>
+            </div>
+            <div class="fcn-candidate-meta-item">
+              <dt>Parti</dt>
+              <dd class="fcn-candidate-meta-party">FCN</dd>
+            </div>
+            <div class="fcn-candidate-meta-item">
+              <dt>Localité</dt>
+              <dd class="fcn-candidate-meta-locality"></dd>
+            </div>
+          </dl>
+          <div class="fcn-candidate-hero-actions">
+            <a class="fcn-candidate-cta-link" href="#fcn-candidate-support"><span>Soutenir le candidat</span><span aria-hidden="true">→</span></a>
+            <button type="button" class="fcn-candidate-share-btn"><span>Partager</span></button>
+            <span class="fcn-candidate-share-status" role="status"></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="fcn-candidate-body">
+        <div class="fcn-candidate-main">
+          <div class="fcn-candidate-tablist" role="tablist" aria-label="Détails de la candidature">
+            <button type="button" role="tab" id="fcn-candidate-tab-bio" aria-selected="true" tabindex="0">Biographie</button>
+            <button type="button" role="tab" id="fcn-candidate-tab-program" aria-selected="false" tabindex="-1">Programme politique</button>
+            <button type="button" role="tab" id="fcn-candidate-tab-contact" aria-selected="false" tabindex="-1">Localité &amp; Équipe</button>
+          </div>
+          <div class="fcn-candidate-tabpanel" role="tabpanel" aria-labelledby="fcn-candidate-tab-bio" tabindex="0">
+            <div class="fcn-candidate-tab-inner">
+              <h2>À propos du candidat</h2>
+              <p class="fcn-candidate-bio-lead"></p>
+              <div class="fcn-candidate-editorial-note" hidden>
+                <p>Un article détaillé consacré à cette candidature est disponible dans le Journal du FCN.</p>
+                <a class="fcn-candidate-inline-link" href="?page=un-cep-face-a-la-candidature-de-jean-ernest-muscadin"><span>Lire l’article dans le Journal</span><span aria-hidden="true">→</span></a>
+              </div>
+              <p class="fcn-candidate-note-muted">La biographie complète apparaîtra ici dès sa publication par Fòs Chanjman Nasyonal et les sources officielles.</p>
+            </div>
+          </div>
+          <div class="fcn-candidate-tabpanel" role="tabpanel" aria-labelledby="fcn-candidate-tab-program" hidden="until-found">
+            <div class="fcn-candidate-tab-inner">
+              <h2>Engagements et valeurs</h2>
+              <p>Fòs Chanjman Nasyonal porte un programme fondé sur l’équité, la transparence, la justice sociale et l’inclusion pour toute la population haïtienne.</p>
+              <p>Nos priorités couvrent l’éducation et la sensibilisation, le développement communautaire local et la préservation du patrimoine national.</p>
+              <a class="fcn-candidate-inline-link" href="?page=nos-valeurs"><span>Découvrir nos 15 valeurs</span><span aria-hidden="true">→</span></a>
+              <a class="fcn-candidate-inline-link" href="?page=projets"><span>Voir les projets du FCN</span><span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="fcn-candidate-tabpanel" role="tabpanel" aria-labelledby="fcn-candidate-tab-contact" hidden="until-found">
+            <div class="fcn-candidate-tab-inner">
+              <h2>Informations de candidature</h2>
+              <dl class="fcn-candidate-facts"></dl>
+              <a class="fcn-candidate-inline-link" href="?page=contact"><span>Contacter Fòs Chanjman Nasyonal</span><span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="fcn-candidate-sidebar">
+          <section class="fcn-candidate-side-section" id="fcn-candidate-support">
+            <h2>Soutenir cette candidature</h2>
+            <p class="fcn-candidate-support-summary"></p>
+            <div class="fcn-candidate-side-actions">
+              <a class="fcn-candidate-btn-primary" href="?page=devenir-membre">Adhérer au parti</a>
+              <a class="fcn-candidate-btn-secondary" href="?page=don">Faire un don</a>
+            </div>
+          </section>
+          <section class="fcn-candidate-side-section">
+            <h2>Source</h2>
+            <p>Liste officielle des candidatures de Fòs Chanjman Nasyonal.</p>
+            <a class="fcn-candidate-inline-link" href="?page=candidats"><span>Consulter toute la liste</span><span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="fcn-candidate-side-section">
+            <div class="fcn-candidate-side-head">
+              <h2>Autres candidats</h2>
+              <a class="fcn-candidate-inline-link fcn-candidate-see-all" href="?page=candidats">Tout voir</a>
+            </div>
+            <ul class="fcn-candidate-others-list" role="list"></ul>
+          </section>
+        </aside>
+      </div>
+    </div>
   </section>
 </main>
 </template>
@@ -5633,6 +5941,17 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   </section>
 </main>
 </template>
+<script id="fcn-share-url-script">
+function fcnPublicPageUrl(source = location.href) {
+  const page = new URL(source);
+  const localHosts = ['localhost', '127.0.0.1', '[::1]'];
+  if (['http:', 'https:'].includes(page.protocol) && !localHosts.includes(page.hostname)) return page.href;
+  const published = new URL('https://renyross.github.io/fos-chanjman/');
+  published.search = page.search;
+  published.hash = page.hash;
+  return published.href;
+}
+</script>
 <script id="fcn-index-subpage-script">
 (() => {
   const subpages = [...document.querySelectorAll('template[data-title]')];
@@ -5652,18 +5971,40 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     document.querySelector('.fcn-home-main').hidden = true;
     const container = document.getElementById('fcn-subpage');
     const content = template.content.cloneNode(true);
+    const slugifyCandidate = value => value
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    const parseCandidatesTable = table => [...table.tBodies[0].rows].map(row => {
+      const [name, sex, office, position, locality] = [...row.cells];
+      const [place, department] = locality.firstChild.textContent.split(', ');
+      return {
+        name: name.textContent, sex: sex.textContent, office: office.textContent,
+        slug: slugifyCandidate(name.textContent),
+        position: position.textContent, department: department ?? (office.textContent === 'Président' ? '' : place),
+        commune: department ? place : '',
+        place, section: locality.querySelector('br')?.nextSibling?.textContent ?? ''
+      };
+    });
+    const candidateProfileUrl = (candidate, baseUrl, preserveFilters) => {
+      const url = new URL(baseUrl);
+      url.searchParams.set('page', 'candidat');
+      url.searchParams.set('candidat', candidate.slug);
+      if (!preserveFilters) {
+        for (const key of ['poste', 'departement', 'commune', 'section', 'tri', 'nom', 'vue', 'liste']) url.searchParams.delete(key);
+      }
+      url.hash = '';
+      return url.href;
+    };
+    const candidatePhotos = new Map([
+      ['jean-ernest-muscadin', './assets/fcn/jean-ernest-muscadin.jpg']
+    ]);
+    let resolvedTitle = template.dataset.title + ' | Fòs Chanjman Nasyonal';
     if (target === 'candidats') {
       const table = content.querySelector('.fcn-candidates-table');
-      const candidates = [...table.tBodies[0].rows].map(row => {
-        const [name, sex, office, position, locality] = [...row.cells];
-        const [place, department] = locality.firstChild.textContent.split(', ');
-        return {
-          name: name.textContent, sex: sex.textContent, office: office.textContent,
-          position: position.textContent, department: department ?? (office.textContent === 'Président' ? '' : place),
-          commune: department ? place : '',
-          place, section: locality.querySelector('br')?.nextSibling?.textContent ?? ''
-        };
-      });
+      const candidates = parseCandidatesTable(table);
       table.remove();
 
       const offices = new Map([
@@ -5671,81 +6012,310 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
         ['maire', 'Maire'], ['casec', 'CASEC'], ['asec', 'ASEC']
       ]);
       const form = content.querySelector('.fcn-candidates-filters');
-      const officeSelect = form.elements.poste;
-      const departmentSelect = form.elements.departement;
-      const communeSelect = form.elements.commune;
+      const { poste: officeSelect, departement: departmentSelect, commune: communeSelect, section: sectionSelect } = form.elements;
+      const selects = [officeSelect, departmentSelect, communeSelect, sectionSelect];
       const distinct = values => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
-      for (const [value, label] of offices) officeSelect.add(new Option(label, value));
-      for (const value of distinct(candidates.map(candidate => candidate.department))) {
-        departmentSelect.add(new Option(value, value));
-      }
-      const updateCommunes = () => {
-        const selected = communeSelect.value;
-        communeSelect.length = 1;
-        const matching = candidates.filter(candidate => !departmentSelect.value || candidate.department === departmentSelect.value);
-        for (const value of distinct(matching.map(candidate => candidate.commune))) {
-          communeSelect.add(new Option(value, value));
-        }
-        communeSelect.value = [...communeSelect.options].some(option => option.value === selected) ? selected : '';
+      const fillOptions = (select, values, selected) => {
+        select.length = 1;
+        for (const value of distinct(values)) select.add(new Option(value, value));
+        select.value = [...select.options].some(option => option.value === selected) ? selected : '';
       };
-      for (const select of [officeSelect, departmentSelect]) {
-        const value = current.searchParams.get(select.name);
-        if ([...select.options].some(option => option.value === value)) select.value = value;
-      }
-      updateCommunes();
-      const requestedCommune = current.searchParams.get('commune');
-      if ([...communeSelect.options].some(option => option.value === requestedCommune)) communeSelect.value = requestedCommune;
-      departmentSelect.addEventListener('change', updateCommunes);
+      for (const [value, label] of offices) officeSelect.add(new Option(label, value));
+      officeSelect.value = offices.has(current.searchParams.get('poste')) ? current.searchParams.get('poste') : '';
+      fillOptions(departmentSelect, candidates.map(candidate => candidate.department), current.searchParams.get('departement'));
 
-      const office = officeSelect.value;
-      const filterUrl = (officeValue, pageNumber, department = departmentSelect.value, commune = communeSelect.value) => {
+      const syncLocalities = (commune, section) => {
+        const matching = candidates.filter(candidate =>
+          (!officeSelect.value || candidate.office === offices.get(officeSelect.value))
+          && (!departmentSelect.value || candidate.department === departmentSelect.value));
+        fillOptions(communeSelect, matching.map(candidate => candidate.commune), commune);
+        communeSelect.disabled = communeSelect.length === 1;
+        fillOptions(sectionSelect, matching
+          .filter(candidate => !communeSelect.value || candidate.commune === communeSelect.value)
+          .map(candidate => candidate.section), section);
+        sectionSelect.disabled = sectionSelect.length === 1;
+      };
+      syncLocalities(current.searchParams.get('commune'), current.searchParams.get('section'));
+
+      const filters = Object.fromEntries(selects.map(select => [select.name, select.value]));
+      const office = filters.poste;
+      const directory = content.querySelector('.fcn-candidates-directory');
+      const search = directory.querySelector('.fcn-candidates-mobile-search');
+      const searchInput = search.elements.nom;
+      const nameQuery = current.searchParams.get('nom')?.trim() || '';
+      searchInput.value = nameQuery;
+      const filterToggle = directory.querySelector('.fcn-candidates-mobile-filter');
+      const viewButtons = [...directory.querySelectorAll('button[data-mobile-view]')];
+      const setMobileView = view => {
+        directory.dataset.mobileView = view;
+        for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.mobileView === view));
+      };
+      const requestedView = current.searchParams.get('vue');
+      setMobileView(['carte', 'liste'].includes(requestedView) ? requestedView : (current.hash === '#fcn-candidates-results-title' ? 'liste' : 'carte'));
+      for (const button of viewButtons) {
+        button.addEventListener('click', () => {
+          const view = button.dataset.mobileView;
+          setMobileView(view);
+          current.searchParams.set('vue', view);
+          history.replaceState(history.state, '', current.href);
+        });
+      }
+      const filterDrawer = directory.querySelector('.fcn-candidates-filter-drawer');
+      const drawerBody = filterDrawer.querySelector('.fcn-filter-drawer-body');
+      const drawerFooter = filterDrawer.querySelector('.fcn-filter-drawer-footer');
+      const filterSubmit = form.querySelector('.fcn-filter-submit');
+      const mobileLayout = matchMedia('(max-width:680px)');
+      filterSubmit.addEventListener('click', event => {
+        if (!filterDrawer.open) return;
+        event.preventDefault();
+        form.requestSubmit();
+      });
+      filterToggle.addEventListener('click', () => {
+        filterDrawer.showModal();
+        filterToggle.setAttribute('aria-expanded', 'true');
+      });
+      filterDrawer.querySelector('.fcn-filter-drawer-close').addEventListener('click', () => filterDrawer.close());
+      filterDrawer.addEventListener('close', () => filterToggle.setAttribute('aria-expanded', 'false'));
+      filterDrawer.addEventListener('click', event => {
+        if (event.target === filterDrawer && event.clientX < filterDrawer.getBoundingClientRect().left) filterDrawer.close();
+      });
+      const mobileStatus = directory.querySelector('.fcn-candidates-mobile-status');
+      directory.querySelector('.fcn-candidates-mobile-share').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(fcnPublicPageUrl());
+          mobileStatus.textContent = 'Lien copié';
+        } catch {
+          mobileStatus.textContent = fcnPublicPageUrl();
+        }
+      });
+      const sort = current.searchParams.get('tri') === 'za' ? 'za' : 'az';
+      const sortSelect = content.querySelector('.fcn-candidates-sort select');
+      sortSelect.value = sort;
+      const filterUrl = (changes = {}, pageNumber) => {
         const url = new URL(current);
-        for (const [key, value] of [
-          ['poste', officeValue], ['departement', department],
-          ['commune', commune], ['liste', pageNumber]
-        ]) {
+        for (const [key, value] of Object.entries({ ...filters, ...changes, liste: pageNumber })) {
           if (value) url.searchParams.set(key, value);
           else url.searchParams.delete(key);
         }
         url.hash = 'fcn-candidats-list';
         return url;
       };
+      const applyFilters = () => {
+        syncLocalities(communeSelect.value, sectionSelect.value);
+        const changes = Object.fromEntries(selects.map(select => [select.name, select.value]));
+        const url = filterUrl(filterDrawer.open ? { ...changes, vue: 'liste' } : changes);
+        if (filterDrawer.open) url.hash = 'fcn-candidates-results-title';
+        location.assign(url.href);
+      };
+      form.addEventListener('change', () => syncLocalities(communeSelect.value, sectionSelect.value));
+      search.addEventListener('submit', event => {
+        event.preventDefault();
+        location.assign(filterUrl({ nom: searchInput.value.trim(), vue: 'liste' }));
+      });
+      sortSelect.addEventListener('change', () => location.assign(filterUrl({ tri: sortSelect.value === 'za' ? 'za' : '' })));
       form.addEventListener('submit', event => {
         event.preventDefault();
-        location.assign(filterUrl(officeSelect.value, null));
+        applyFilters();
       });
 
-      const menu = content.querySelector('.fcn-candidates-menu');
-      for (const [value, label] of [['', 'Tous les postes'], ...offices]) {
-        const link = document.createElement('a');
-        link.href = filterUrl(value, null).href;
-        link.textContent = label;
-        link.setAttribute('data-fcn-external', '');
-        if (value === office) link.setAttribute('aria-current', 'page');
-        menu.append(link);
+      const geographyReset = { departement: '', commune: '', section: '' };
+      const updateDraft = changes => {
+        for (const select of selects) {
+          if (Object.hasOwn(changes, select.name)) select.value = changes[select.name];
+        }
+        syncLocalities(communeSelect.value, sectionSelect.value);
+        updateFilterSubmit();
+      };
+      const isDrawerClick = event => filterDrawer.open
+        && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+      const tabs = content.querySelector('.fcn-candidates-tabs');
+      for (const [value, label] of [['', 'Tout'], ...offices]) {
+        const tab = document.createElement('a');
+        tab.href = filterUrl(value === 'president' ? { ...geographyReset, poste: value } : { poste: value }).href;
+        tab.textContent = label;
+        tab.dataset.office = value;
+        tab.addEventListener('click', event => {
+          if (!isDrawerClick(event)) return;
+          event.preventDefault();
+          updateDraft(value === 'president' ? { ...geographyReset, poste: value } : { poste: value });
+        });
+        tab.setAttribute('data-fcn-external', '');
+        if (office === value) tab.setAttribute('aria-current', 'page');
+        tabs.append(tab);
       }
+      const filterScope = directory.querySelector('.fcn-candidates-scope');
+      const reset = form.querySelector('.fcn-filter-reset');
+      reset.href = filterUrl({ ...geographyReset, poste: '', nom: '' }).href;
+      reset.setAttribute('data-fcn-external', '');
+      const activeFilters = directory.querySelector('.fcn-candidates-active');
+      const showFilterSelection = () => {
+        filterScope.textContent = [
+          offices.get(officeSelect.value) || 'Tous les postes',
+          sectionSelect.value || communeSelect.value || departmentSelect.value || 'Tout Haïti',
+          'FCN #83'
+        ].join(' · ');
+        for (const tab of tabs.children) {
+          if (tab.dataset.office === officeSelect.value) tab.setAttribute('aria-current', 'page');
+          else tab.removeAttribute('aria-current');
+        }
+        activeFilters.replaceChildren();
+        for (const select of selects.filter(select => select.value)) {
+          const label = select.selectedOptions[0].textContent;
+          const link = document.createElement('a');
+          const changes = { [select.name]: '' };
+          if (select === departmentSelect) Object.assign(changes, geographyReset);
+          if (select === communeSelect) changes.section = '';
+          link.href = filterUrl(changes).href;
+          link.textContent = `${label} ×`;
+          link.setAttribute('aria-label', `Retirer le filtre ${label}`);
+          link.setAttribute('data-fcn-external', '');
+          link.addEventListener('click', event => {
+            if (!isDrawerClick(event)) return;
+            event.preventDefault();
+            updateDraft(changes);
+          });
+          activeFilters.append(link);
+        }
+      };
       const labels = office ? [offices.get(office)] : [...offices.values()];
       const map = content.querySelector('.fcn-haiti-map');
-      const mapSummary = content.querySelector('.fcn-map-summary');
-      const mapOverview = content.querySelector('.fcn-map-overview');
+      const viewport = map.closest('.fcn-map-viewport');
+      const mapInfo = viewport.querySelector('.fcn-candidates-map-header');
+      const mapSummary = mapInfo.querySelector('.fcn-map-summary');
+      const mapActions = viewport.querySelector('.fcn-map-actions');
+      const mapOverview = mapActions.querySelector('.fcn-map-overview');
+      const zoomChip = directory.querySelector('.fcn-map-zoom-chip');
+      const zoomChipName = zoomChip.querySelector('.fcn-map-zoom-chip-name');
+      const mapClear = content.querySelector('.fcn-map-clear');
       const mapDepartments = content.querySelector('.fcn-map-departments');
-      const mapCandidates = candidates.filter(candidate => labels.includes(candidate.office));
+      const mobileFilterDetails = form.querySelector('.fcn-candidates-mobile-filter-details');
+      const viewSummary = directory.querySelector('.fcn-candidates-view');
+      const resultsLayout = directory.querySelector('.fcn-candidates-layout');
+      const mapFooter = content.querySelector('.fcn-map-footer');
+      const arrangeFilterDetails = () => {
+        if (mobileLayout.matches) {
+          mobileFilterDetails.append(tabs, viewSummary, mapDepartments);
+          drawerBody.append(form);
+          drawerFooter.append(filterSubmit);
+        } else {
+          filterDrawer.close();
+          resultsLayout.before(tabs, viewSummary);
+          resultsLayout.prepend(form);
+          form.append(filterSubmit);
+          mapFooter.before(mapDepartments);
+        }
+        updateFilterSubmit();
+      };
+      mobileLayout.addEventListener('change', arrangeFilterDetails);
+      const nameTerms = slugifyCandidate(nameQuery).split('-').filter(Boolean);
+      const nameMatches = candidates.filter(candidate => nameTerms.every(term => candidate.slug.includes(term)));
+      const mapCandidates = nameMatches.filter(candidate => labels.includes(candidate.office));
+      const matchesGeography = (candidate, department, commune, section) =>
+        (!department || candidate.department === department)
+        && (!commune || candidate.commune === commune)
+        && (!section || candidate.section === section);
+      const updateFilterSubmit = () => {
+        if (!mobileLayout.matches) {
+          filterSubmit.textContent = 'Appliquer les filtres';
+          return;
+        }
+        showFilterSelection();
+        for (const link of mapDepartments.children) {
+          if (link.dataset.department === departmentSelect.value) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
+        const selectedOffice = offices.get(officeSelect.value);
+        const count = nameMatches.filter(candidate =>
+          (!selectedOffice || candidate.office === selectedOffice)
+          && matchesGeography(candidate, departmentSelect.value, communeSelect.value, sectionSelect.value)).length;
+        filterSubmit.textContent = `Afficher ${count.toLocaleString('fr')} résultat${count === 1 ? '' : 's'} →`;
+      };
+      form.addEventListener('change', updateFilterSubmit);
+      showFilterSelection();
+      arrangeFilterDetails();
       const counts = new Map();
       for (const candidate of mapCandidates) {
         counts.set(candidate.department, (counts.get(candidate.department) ?? 0) + 1);
       }
+      const records = mapCandidates.filter(candidate =>
+        matchesGeography(candidate, filters.departement, filters.commune, filters.section));
+      const compareNames = new Intl.Collator('fr', { sensitivity: 'base' }).compare;
+      records.sort((a, b) => sort === 'za' ? compareNames(b.name, a.name) : compareNames(a.name, b.name));
       const nationwide = counts.get('') ?? 0;
-      const placeLabel = departmentSelect.value || 'Tout Haïti';
-      const mapCount = departmentSelect.value ? counts.get(departmentSelect.value) ?? 0 : mapCandidates.length;
-      mapSummary.textContent = `${placeLabel} · ${mapCount} candidature${mapCount > 1 ? 's' : ''}`
-        + (!departmentSelect.value && nationwide ? ` · ${nationwide} à l’échelle nationale` : '');
-      mapOverview.href = filterUrl(office, null, '', '').href;
-      mapOverview.setAttribute('data-fcn-external', '');
+      const countLabel = count => `${count.toLocaleString('fr')} candidature${count > 1 ? 's' : ''}`;
+      const mobileCount = directory.querySelector('.fcn-candidates-mobile-count');
+      mobileCount.querySelector('strong').textContent = countLabel(records.length);
+      mobileCount.querySelector('span').textContent = filters.departement || '';
+      const activeCount = selects.filter(select => select.value).length;
+      filterToggle.querySelector('.fcn-candidates-mobile-filter-label').textContent =
+        activeCount ? `Filtres (${activeCount})` : 'Filtres';
+      const mapTitle = mapInfo.querySelector('h3');
+      const overviewSummary = countLabel(mapCandidates.length)
+        + (nationwide ? ` · ${nationwide} à l’échelle nationale` : '');
+      mapSummary.textContent = overviewSummary;
+      const mapFilterUrl = changes => {
+        const url = filterUrl(changes);
+        url.searchParams.set('vue', 'carte');
+        url.hash = 'fcn-candidats-map';
+        return url.href;
+      };
+      mapClear.href = mapFilterUrl(geographyReset);
+      mapClear.hidden = !Object.keys(geographyReset).some(key => filters[key]);
+      mapClear.setAttribute('data-fcn-external', '');
+      const zoomIn = content.querySelector('[data-map-zoom="in"]');
+      const zoomOut = content.querySelector('[data-map-zoom="out"]');
+      const territory = map.querySelector('.fcn-map-territory');
+      const mapLabels = [...map.querySelectorAll('[data-map-label]')].map(marker => ({
+        text: marker.querySelector('text'),
+        rect: marker.querySelector('rect')
+      }));
+      let zoomLevel = 0;
+      let focusBounds;
+      let overviewBounds;
+      let labelBounds;
+      let preview;
+      const clearPreview = () => {
+        if (!preview) return;
+        preview.region.removeAttribute('data-preview');
+        preview.marker.removeAttribute('data-preview');
+        preview = null;
+        mapInfo.removeAttribute('data-department-info');
+        mapInfo.style.removeProperty('left');
+        mapInfo.style.removeProperty('top');
+        mapTitle.textContent = 'Tout Haïti';
+        mapSummary.textContent = overviewSummary;
+      };
+      const positionMapInfo = () => {
+        if (!preview) return;
+        const bounds = viewport.getBoundingClientRect();
+        const marker = preview.marker.getBoundingClientRect();
+        const inset = 14;
+        const gap = 12;
+        const markerLeft = marker.left - bounds.left;
+        const markerRight = marker.right - bounds.left;
+        const markerTop = marker.top - bounds.top;
+        const markerBottom = marker.bottom - bounds.top;
+        const infoWidth = mapInfo.offsetWidth;
+        const infoHeight = mapInfo.offsetHeight;
+        const maxLeft = viewport.clientWidth - infoWidth - inset;
+        const maxTop = viewport.clientHeight - infoHeight - mapActions.offsetHeight - inset;
+        let left = (markerLeft + markerRight - infoWidth) / 2;
+        let top = (markerTop + markerBottom - infoHeight) / 2;
+
+        if (markerRight + gap <= maxLeft) {
+          left = markerRight + gap;
+        } else if (markerLeft - gap - infoWidth >= inset) {
+          left = markerLeft - gap - infoWidth;
+        } else {
+          top = markerTop - gap - infoHeight >= inset ? markerTop - gap - infoHeight : markerBottom + gap;
+        }
+        mapInfo.style.left = `${Math.max(inset, Math.min(maxLeft, left))}px`;
+        mapInfo.style.top = `${Math.max(inset, Math.min(maxTop, top))}px`;
+      };
       for (const region of map.querySelectorAll('[data-map-department]')) {
         const department = region.dataset.mapDepartment;
         const count = counts.get(department) ?? 0;
-        const selected = departmentSelect.value === department;
-        const href = filterUrl(office, null, department, '').href;
+        const href = mapFilterUrl({ ...geographyReset, departement: department });
         const label = `${department} · ${count}`;
         const marker = [...map.querySelectorAll('[data-map-label]')].find(item => item.dataset.mapLabel === department);
         const mobileLink = document.createElement('a');
@@ -5753,34 +6323,123 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           link.setAttribute('href', href);
           link.setAttribute('data-fcn-external', '');
         }
-        region.setAttribute('aria-label', `${department}, ${count} candidature${count > 1 ? 's' : ''}`);
+        region.setAttribute('aria-label', `Zoomer sur ${department}, ${countLabel(count)}`);
+        mobileLink.setAttribute('aria-label', `Zoomer sur ${department}, ${countLabel(count)}`);
         marker.querySelector('text').textContent = label;
-        marker.toggleAttribute('data-selected', selected);
         mobileLink.textContent = label;
-        if (selected) {
-          region.setAttribute('aria-current', 'true');
-          mobileLink.setAttribute('aria-current', 'true');
-        }
+        mobileLink.dataset.department = department;
+        if (mobileLayout.matches && departmentSelect.value === department) mobileLink.setAttribute('aria-current', 'true');
         mapDepartments.append(mobileLink);
-      }
-      const zoomIn = content.querySelector('[data-map-zoom="in"]');
-      const zoomOut = content.querySelector('[data-map-zoom="out"]');
-      let zoomLevel = 0;
-      zoomOut.disabled = true;
-      for (const [button, step] of [[zoomIn, 1], [zoomOut, -1]]) {
-        button.addEventListener('click', () => {
-          zoomLevel += step;
-          const factor = 1.3 ** zoomLevel;
-          const width = 760 / factor;
-          const height = 540 / factor;
-          map.setAttribute('viewBox', `${(760 - width) / 2} ${(540 - height) / 2} ${width} ${height}`);
-          zoomIn.disabled = zoomLevel === 2;
-          zoomOut.disabled = zoomLevel === 0;
+
+        const showPreview = () => {
+          clearPreview();
+          preview = { region, marker };
+          region.setAttribute('data-preview', '');
+          marker.setAttribute('data-preview', '');
+          mapInfo.setAttribute('data-department-info', '');
+          mapTitle.textContent = department;
+          const registrationLabel = count === 1 ? 'candidat inscrit aux préliminaires' : 'candidats inscrits aux préliminaires';
+          mapSummary.textContent = `${count.toLocaleString('fr')} ${registrationLabel}`;
+          positionMapInfo();
+        };
+        const hidePreview = () => {
+          if (preview?.region === region) clearPreview();
+        };
+        const zoomToRegion = event => {
+          if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          focusBounds = region.getBBox();
+          zoomChipName.textContent = department;
+          zoomChip.setAttribute('aria-label', `Revenir à la vue d’ensemble depuis ${department}`);
+          zoomChip.hidden = false;
+          setZoom(2);
+        };
+        mobileLink.addEventListener('click', event => {
+          if (isDrawerClick(event)) {
+            event.preventDefault();
+            updateDraft({ ...geographyReset, departement: department });
+          } else {
+            zoomToRegion(event);
+          }
         });
+
+        for (const link of [region, marker]) {
+          link.addEventListener('click', zoomToRegion);
+          link.addEventListener('pointerenter', event => {
+            if (event.pointerType !== 'touch') showPreview();
+          });
+          link.addEventListener('pointerleave', hidePreview);
+          link.addEventListener('pointercancel', hidePreview);
+        }
+        region.addEventListener('focus', showPreview);
+        region.addEventListener('blur', hidePreview);
       }
-      const records = labels.flatMap(label => candidates.filter(candidate => candidate.office === label
-        && (!departmentSelect.value || candidate.department === departmentSelect.value)
-        && (!communeSelect.value || candidate.commune === communeSelect.value)));
+      viewport.addEventListener('pointerleave', clearPreview);
+      viewport.addEventListener('keydown', event => {
+        if (event.key === 'Escape') clearPreview();
+      });
+      const renderZoom = () => {
+        if (!map.clientWidth || !map.clientHeight) return;
+        if (!overviewBounds) {
+          overviewBounds = territory.getBBox();
+          labelBounds = map.getBBox();
+        }
+        const aspect = map.clientWidth && map.clientHeight ? map.clientWidth / map.clientHeight : 760 / 540;
+        const mapCenterX = overviewBounds.x + overviewBounds.width / 2;
+        const mapCenterY = overviewBounds.y + overviewBounds.height / 2;
+        const padding = 22;
+        const extentX = Math.max(mapCenterX - labelBounds.x, labelBounds.x + labelBounds.width - mapCenterX);
+        const extentY = Math.max(mapCenterY - labelBounds.y, labelBounds.y + labelBounds.height - mapCenterY);
+        const overviewWidth = 2 * Math.max(extentX + padding, (extentY + padding) * aspect);
+        const focus = zoomLevel > 0 ? focusBounds : null;
+        const focusWidth = focus ? Math.max(focus.width + 2 * padding, (focus.height + 2 * padding) * aspect) : 0;
+        const width = Math.max(overviewWidth / 1.3 ** zoomLevel, focusWidth);
+        const height = width / aspect;
+        const centerX = focus ? focus.x + focus.width / 2 : mapCenterX;
+        const centerY = focus ? focus.y + focus.height / 2 : mapCenterY;
+        map.setAttribute('viewBox', `${centerX - width / 2} ${centerY - height / 2} ${width} ${height}`);
+        if (map.clientWidth) {
+          const unitsPerPixel = width / map.clientWidth;
+          const fontSize = parseFloat(getComputedStyle(viewport).fontSize);
+          map.style.setProperty('--fcn-map-label-size', `${fontSize * unitsPerPixel}px`);
+          const labelHeight = (fontSize + 10) * unitsPerPixel;
+          for (const { text, rect } of mapLabels) {
+            const labelWidth = text.getComputedTextLength() + 16 * unitsPerPixel;
+            rect.setAttribute('width', labelWidth);
+            rect.setAttribute('x', -labelWidth / 2);
+            rect.setAttribute('height', labelHeight);
+            rect.setAttribute('y', -labelHeight / 2);
+            text.setAttribute('y', 0);
+          }
+        }
+        zoomIn.disabled = zoomLevel === 3;
+        zoomOut.disabled = zoomLevel === 0;
+        positionMapInfo();
+      };
+      const setZoom = level => {
+        zoomLevel = level;
+        if (level === 0) {
+          focusBounds = null;
+          zoomChip.hidden = true;
+        }
+        renderZoom();
+      };
+      for (const [button, step] of [[zoomIn, 1], [zoomOut, -1]]) {
+        button.addEventListener('click', () => setZoom(zoomLevel + step));
+      }
+      const resetMapZoom = () => {
+        clearPreview();
+        setZoom(0);
+      };
+      mapOverview.addEventListener('click', resetMapZoom);
+      zoomChip.addEventListener('click', () => {
+        resetMapZoom();
+        zoomIn.focus({ preventScroll: true });
+      });
+      requestAnimationFrame(() => {
+        renderZoom();
+        new ResizeObserver(renderZoom).observe(map);
+      });
       const pageSize = 12;
       const totalPages = Math.ceil(records.length / pageSize);
       const requestedPage = Number(current.searchParams.get('liste'));
@@ -5790,42 +6449,271 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
       const first = (page - 1) * pageSize;
       const last = Math.min(first + pageSize, records.length);
       const summary = content.querySelector('.fcn-candidates-summary');
-      summary.textContent = records.length
-        ? `${records.length} candidature${records.length > 1 ? 's' : ''} · ${first + 1} à ${last}`
-        : 'Aucune candidature ne correspond à ces filtres.';
+      content.querySelector('#fcn-candidates-results-title').textContent = countLabel(records.length);
+      summary.textContent = records.length ? `${first + 1}–${last} sur ${records.length.toLocaleString('fr')}` : '';
+      summary.hidden = !records.length;
 
       const grid = content.querySelector('.fcn-candidates-grid');
+      content.querySelector('.fcn-candidates-empty').hidden = records.length > 0;
+      grid.hidden = records.length === 0;
       const cardTemplate = content.querySelector('.fcn-candidate-card-template');
       for (const candidate of records.slice(first, last)) {
         const card = cardTemplate.content.cloneNode(true);
-        const names = candidate.name.split(/\s+/);
-        card.querySelector('.fcn-candidate-monogram span').textContent = names[0][0] + names.at(-1)[0];
-        card.querySelector('h3').textContent = candidate.name;
+        const photoUrl = candidatePhotos.get(candidate.slug);
+        if (photoUrl) {
+          const photo = document.createElement('img');
+          photo.src = photoUrl;
+          photo.alt = '';
+          photo.loading = 'lazy';
+          card.querySelector('.fcn-candidate-monogram').replaceChildren(photo);
+        }
+        const cardLink = card.querySelector('.fcn-candidate-card-link');
+        cardLink.textContent = candidate.name;
+        cardLink.href = candidateProfileUrl(candidate, current, true);
         card.querySelector('.fcn-candidate-office').textContent = candidate.office;
+        const locality = card.querySelector('.fcn-candidate-location-text');
+        const locationLines = [candidate.place, candidate.commune && candidate.department];
+        for (const value of locationLines.filter(Boolean)) {
+          const line = document.createElement('span');
+          line.textContent = value;
+          locality.append(line);
+        }
+        if (candidate.section) {
+          const section = document.createElement('span');
+          section.className = 'fcn-candidate-location-section';
+          section.textContent = candidate.section;
+          locality.append(section);
+        }
         const position = card.querySelector('.fcn-candidate-position');
-        position.textContent = [candidate.position !== '—' ? candidate.position : '', candidate.sex !== '—' ? `Sexe ${candidate.sex}` : ''].filter(Boolean).join(' · ');
-        position.hidden = !position.textContent;
-        const locality = card.querySelector('.fcn-candidate-location');
-        locality.textContent = [candidate.place, candidate.commune && candidate.department].filter(Boolean).join(', ');
-        if (candidate.section) locality.append(document.createElement('br'), candidate.section);
+        position.textContent = candidate.position === '—' ? 'Position non renseignée' : candidate.position;
         grid.append(card);
       }
 
       const pagination = content.querySelector('.fcn-candidates-pagination');
       pagination.hidden = totalPages < 2;
       if (totalPages > 1) {
-        const status = document.createElement('span');
-        status.textContent = `Page ${page} sur ${totalPages}`;
-        pagination.append(status);
-        for (const [label, number] of [['Précédente', page - 1], ['Suivante', page + 1]]) {
-          if (number < 1 || number > totalPages) continue;
+        const addPageLink = (number, label = String(number)) => {
           const link = document.createElement('a');
-          link.className = 'fcn-project-button';
-          link.href = filterUrl(office, number).href;
+          const url = filterUrl({ vue: 'liste' }, number);
+          url.hash = 'fcn-candidates-results-title';
+          link.href = url.href;
           link.textContent = label;
           link.setAttribute('data-fcn-external', '');
+          if (label === String(number)) link.setAttribute('aria-label', `Page ${number}`);
+          if (number === page) link.setAttribute('aria-current', 'page');
           pagination.append(link);
+        };
+        if (page > 1) addPageLink(page - 1, 'Précédente');
+        const visiblePages = [...new Set([1, page - 1, page, page + 1, totalPages])]
+          .filter(number => number >= 1 && number <= totalPages)
+          .sort((a, b) => a - b);
+        visiblePages.forEach((number, index) => {
+          if (index > 0 && number - visiblePages[index - 1] > 1) {
+            const gap = document.createElement('span');
+            gap.textContent = '…';
+            gap.setAttribute('aria-hidden', 'true');
+            pagination.append(gap);
+          }
+          addPageLink(number);
+        });
+        if (page < totalPages) addPageLink(page + 1, 'Suivante');
+      }
+    } else if (target === 'candidat') {
+      const directoryTemplate = document.getElementById('fcn-subpage-candidats');
+      const table = directoryTemplate?.content.querySelector('.fcn-candidates-table');
+      const candidates = table ? parseCandidatesTable(table) : [];
+      const requestedSlug = current.searchParams.get('candidat');
+      const candidate = candidates.find(item => item.slug === requestedSlug) ?? candidates[0];
+      if (candidate) {
+        const isFemale = candidate.sex === 'F';
+        const roleLabel = isFemale ? 'Candidate' : 'Candidat';
+        const localityText = [candidate.place, candidate.commune && candidate.department].filter(Boolean).join(', ') || 'Haïti';
+        const fullLocality = candidate.section ? `${localityText} · ${candidate.section}` : localityText;
+        const scopeLabel = candidate.office === 'Président' ? 'National' : (candidate.department || localityText);
+        const backUrl = new URL(current);
+        backUrl.searchParams.set('page', 'candidats');
+        backUrl.searchParams.delete('candidat');
+        backUrl.hash = 'fcn-candidats-list';
+
+        content.querySelector('.fcn-candidate-back').href = backUrl.href;
+        const photoUrl = candidatePhotos.get(candidate.slug);
+        if (photoUrl) {
+          const portrait = content.querySelector('.fcn-candidate-portrait');
+          portrait.src = photoUrl;
+          portrait.alt = `Portrait de ${candidate.name}`;
+          portrait.hidden = false;
+          content.querySelector('.fcn-candidate-portrait-placeholder').hidden = true;
+        } else {
+          const nameParts = candidate.name.split(/\s+/);
+          content.querySelector('.fcn-candidate-portrait-initials').textContent = nameParts[0][0] + nameParts.at(-1)[0];
         }
+        content.querySelector('.fcn-candidate-kicker').textContent = `${roleLabel} ${candidate.office} · ${scopeLabel}`;
+        content.querySelector('#fcn-candidate-name').textContent = candidate.name;
+        content.querySelector('.fcn-candidate-meta-office').textContent = candidate.office;
+        content.querySelector('.fcn-candidate-meta-party').textContent = 'FCN · #83';
+        content.querySelector('.fcn-candidate-meta-locality').textContent = fullLocality;
+
+        const bioParts = [
+          `${candidate.name} se présente au poste de ${candidate.office}`,
+          candidate.position !== '—' ? `(${candidate.position})` : '',
+          `pour ${fullLocality} sous la bannière de Fòs Chanjman Nasyonal (FCN).`
+        ].filter(Boolean).join(' ');
+        content.querySelector('.fcn-candidate-bio-lead').textContent = bioParts;
+
+        if (candidate.slug === 'jean-ernest-muscadin') {
+          content.querySelector('.fcn-candidate-editorial-note').hidden = false;
+        }
+
+        const facts = content.querySelector('.fcn-candidate-facts');
+        const factItems = [
+          ['Nom complet', candidate.name],
+          ['Poste', candidate.office],
+          ['Position', candidate.position !== '—' ? candidate.position : 'Non renseignée'],
+          ['Sexe', candidate.sex === 'F' ? 'Féminin' : candidate.sex === 'M' ? 'Masculin' : candidate.sex],
+          ['Territoire', localityText],
+          ...(candidate.section ? [['Section communale', candidate.section]] : []),
+          ['Parti politique', 'Fòs Chanjman Nasyonal (FCN)']
+        ];
+        for (const [label, value] of factItems) {
+          const item = document.createElement('div');
+          const dt = document.createElement('dt');
+          const dd = document.createElement('dd');
+          dt.textContent = label;
+          dd.textContent = value;
+          item.append(dt, dd);
+          facts.append(item);
+        }
+
+        const officeCount = candidates.filter(item => item.office === candidate.office).length;
+        content.querySelector('.fcn-candidate-support-summary').textContent =
+          `${candidate.name} fait partie des ${officeCount} candidature${officeCount > 1 ? 's' : ''} au poste de ${candidate.office} et des ${candidates.length} candidatures portées par Fòs Chanjman Nasyonal.`;
+
+        const officeParamMap = new Map([
+          ['Président', 'president'], ['Sénateur', 'senateur'], ['Député', 'depute'],
+          ['Maire', 'maire'], ['CASEC', 'casec'], ['ASEC', 'asec']
+        ]);
+        const seeAllUrl = new URL(current);
+        seeAllUrl.searchParams.set('page', 'candidats');
+        seeAllUrl.searchParams.delete('candidat');
+        seeAllUrl.searchParams.delete('liste');
+        const officeSlug = officeParamMap.get(candidate.office);
+        if (officeSlug) seeAllUrl.searchParams.set('poste', officeSlug);
+        seeAllUrl.hash = 'fcn-candidats-list';
+        const seeAllLink = content.querySelector('.fcn-candidate-see-all');
+        seeAllLink.href = seeAllUrl.href;
+        seeAllLink.setAttribute('data-fcn-external', '');
+        seeAllLink.setAttribute('data-fcn-local-route', '');
+
+        const related = [
+          ...candidates.filter(item => item.slug !== candidate.slug && item.office === candidate.office && (!candidate.department || item.department === candidate.department)),
+          ...candidates.filter(item => item.slug !== candidate.slug && item.office === candidate.office),
+          ...candidates.filter(item => item.slug !== candidate.slug && candidate.department && item.department === candidate.department),
+          ...candidates.filter(item => item.slug !== candidate.slug)
+        ].filter((item, idx, arr) => arr.findIndex(other => other.slug === item.slug) === idx).slice(0, 4);
+
+        const othersList = content.querySelector('.fcn-candidate-others-list');
+        for (const other of related) {
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.className = 'fcn-candidate-other-link';
+          link.href = candidateProfileUrl(other, current, false);
+          link.setAttribute('data-fcn-external', '');
+          link.setAttribute('data-fcn-local-route', '');
+
+          const avatar = document.createElement('span');
+          avatar.className = 'fcn-candidate-other-avatar';
+          avatar.setAttribute('aria-hidden', 'true');
+          const otherPhoto = candidatePhotos.get(other.slug);
+          if (otherPhoto) {
+            const img = document.createElement('img');
+            img.src = otherPhoto;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            avatar.append(img);
+          } else {
+            const parts = other.name.split(/\s+/);
+            avatar.textContent = parts[0][0] + parts.at(-1)[0];
+          }
+
+          const info = document.createElement('span');
+          info.className = 'fcn-candidate-other-info';
+          const title = document.createElement('strong');
+          title.textContent = other.name;
+          const sub = document.createElement('span');
+          const otherPlace = other.department || other.place || 'Haïti';
+          sub.textContent = `${other.office} · ${otherPlace}`;
+          info.append(title, sub);
+
+          const arrow = document.createElement('span');
+          arrow.className = 'fcn-candidate-other-arrow';
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = '→';
+
+          link.append(avatar, info, arrow);
+          li.append(link);
+          othersList.append(li);
+        }
+
+        const shareBtn = content.querySelector('.fcn-candidate-share-btn');
+        const shareStatus = content.querySelector('.fcn-candidate-share-status');
+        shareBtn.addEventListener('click', async () => {
+          const shareUrl = fcnPublicPageUrl(candidateProfileUrl(candidate, new URL(location.href), false));
+          try {
+            if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+              await navigator.share({ title: `${candidate.name} — ${candidate.office} | FCN`, url: shareUrl });
+              return;
+            }
+            await navigator.clipboard.writeText(shareUrl);
+            shareStatus.textContent = typeof fcnTranslate === 'function' ? fcnTranslate('Lien copié') : 'Lien copié';
+          } catch {
+            shareStatus.textContent = shareUrl;
+          }
+        });
+
+        const tablist = content.querySelector('.fcn-candidate-tablist');
+        const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+        const panels = [...content.querySelectorAll('[role="tabpanel"]')];
+        const selectTab = (nextTab, moveFocus = false) => {
+          for (const tab of tabs) {
+            const active = tab === nextTab;
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+          }
+          for (const panel of panels) {
+            const active = panel.getAttribute('aria-labelledby') === nextTab.id;
+            if (active) {
+              panel.removeAttribute('hidden');
+              panel.tabIndex = 0;
+            } else {
+              panel.setAttribute('hidden', 'until-found');
+              panel.removeAttribute('tabindex');
+            }
+          }
+          nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          if (moveFocus) nextTab.focus();
+        };
+        tabs.forEach(tab => tab.addEventListener('click', () => selectTab(tab)));
+        tablist.addEventListener('keydown', event => {
+          const idx = tabs.indexOf(document.activeElement);
+          if (idx === -1) return;
+          let nextIdx;
+          if (event.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') nextIdx = 0;
+          else if (event.key === 'End') nextIdx = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          selectTab(tabs[nextIdx], true);
+        });
+        panels.forEach(panel => {
+          panel.addEventListener('beforematch', () => {
+            const matchingTab = tabs.find(tab => tab.id === panel.getAttribute('aria-labelledby'));
+            if (matchingTab) selectTab(matchingTab);
+          });
+        });
+
+        resolvedTitle = `${candidate.name} — ${candidate.office} | Fòs Chanjman Nasyonal`;
       }
     }
     container.append(content);
@@ -5849,8 +6737,9 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
         });
       });
     }
-    document.title = template.dataset.title + ' | Fòs Chanjman Nasyonal';
-    if (current.hash) {
+    document.title = resolvedTitle;
+    const restoreCandidateScroll = target === 'candidats' && navigation?.type === 'reload';
+    if (current.hash && !restoreCandidateScroll) {
       requestAnimationFrame(() => document.getElementById(current.hash.slice(1))?.scrollIntoView());
     }
   }
@@ -5869,8 +6758,8 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     const slug = localSlug ?? (match?.[1] === 'editorial' ? 'blog' : match?.[1]);
     if (slug && !routes.has(slug)) continue;
     const destination = new URL(current);
-    if (target === 'candidats') {
-      for (const key of ['liste', 'poste', 'departement', 'commune']) destination.searchParams.delete(key);
+    if (target === 'candidats' || target === 'candidat') {
+      for (const key of ['liste', 'poste', 'departement', 'commune', 'section', 'tri', 'nom', 'vue', 'candidat']) destination.searchParams.delete(key);
     }
     if (slug) destination.searchParams.set('page', slug);
     else destination.searchParams.delete('page');
@@ -6106,7 +6995,25 @@ const fcnTranslate = (() => {
     "{count} résultat(s)": ["{count} rezilta", "{count} results", "{count} resultados"],
     "Autre": ["Lòt", "Other", "Otro"],
     "À saisir sur Zeffy : {amount} $ · don ponctuel": ["Antre sou Zeffy: {amount} $ · don yon sèl fwa", "Enter on Zeffy: ${amount} · one-time donation", "Introduce en Zeffy: {amount} $ · donación única"],
-    "À saisir sur Zeffy : {amount} $ · don régulier": ["Antre sou Zeffy: {amount} $ · don regilye", "Enter on Zeffy: ${amount} · recurring donation", "Introduce en Zeffy: {amount} $ · donación periódica"]
+    "À saisir sur Zeffy : {amount} $ · don régulier": ["Antre sou Zeffy: {amount} $ · don regilye", "Enter on Zeffy: ${amount} · recurring donation", "Introduce en Zeffy: {amount} $ · donación periódica"],
+    "Candidats": ["Kandida yo", "Candidates", "Candidatos"],
+    "Photo à venir": ["Foto ap vini", "Photo coming soon", "Foto próximamente"],
+    "Partager": ["Pataje", "Share", "Compartir"],
+    "Lien copié": ["Lyen an kopye", "Link copied", "Enlace copiado"],
+    "Soutenir le candidat": ["Soutni kandida a", "Support the candidate", "Apoyar al candidato"],
+    "Poste": ["Pòs", "Office", "Cargo"],
+    "Parti": ["Pati", "Party", "Partido"],
+    "Localité": ["Lokalite", "Locality", "Localidad"],
+    "Aperçu sur le candidat": ["Apèsi sou kandida a", "Candidate overview", "Resumen del candidato"],
+    "Biographie": ["Biyografi", "Biography", "Biografía"],
+    "Programme politique": ["Pwogram politik", "Political platform", "Programa político"],
+    "Localité & Équipe": ["Lokalite ak Ekip", "Locality & Team", "Localidad y Equipo"],
+    "À propos du candidat": ["Konsènan kandida a", "About the candidate", "Sobre el candidato"],
+    "Source et transparence": ["Sous ak transparans", "Source & transparency", "Fuente y transparencia"],
+    "Soutenir cette candidature": ["Soutni kandidati sa a", "Support this candidacy", "Apoyar esta candidatura"],
+    "Autres candidats": ["Lòt kandida", "Other candidates", "Otros candidatos"],
+    "Tout voir": ["Wè tout", "See all", "Ver todo"],
+    "Voir la fiche": ["Gade fich la", "View profile", "Ver ficha"]
   }));
   const languageMenu = document.querySelector('.fcn-language');
   const summary = languageMenu.querySelector('summary');
@@ -6115,7 +7022,6 @@ const fcnTranslate = (() => {
   const shareStatus = languageMenu.querySelector('.fcn-language-share-status');
   const shareContent = {
   "fr": {
-    "url": "https://www.foschanjman.com/fr/",
     "title": "Fòs Chanjman Nasyonal — Accueil",
     "description": "Fòs Chanjman Nasyonal place le peuple au cœur de sa vision. Découvrez le site en français.",
     "button": "Partager le site",
@@ -6123,7 +7029,6 @@ const fcnTranslate = (() => {
     "copy": "Copier le lien"
   },
   "ht": {
-    "url": "https://www.foschanjman.com/ht/",
     "title": "Fòs Chanjman Nasyonal — Akèy",
     "description": "Fòs Chanjman Nasyonal mete pèp la nan kè vizyon li. Dekouvri sit la an kreyòl ayisyen.",
     "button": "Pataje sit la",
@@ -6131,7 +7036,6 @@ const fcnTranslate = (() => {
     "copy": "Kopye lyen an"
   },
   "en": {
-    "url": "https://www.foschanjman.com/en/",
     "title": "Fòs Chanjman Nasyonal — Home",
     "description": "Fòs Chanjman Nasyonal puts people at the heart of its vision. Explore the site in English.",
     "button": "Share the site",
@@ -6139,7 +7043,6 @@ const fcnTranslate = (() => {
     "copy": "Copy the link"
   },
   "es": {
-    "url": "https://www.foschanjman.com/es/",
     "title": "Fòs Chanjman Nasyonal — Inicio",
     "description": "Fòs Chanjman Nasyonal pone al pueblo en el centro de su visión. Descubre el sitio en español.",
     "button": "Compartir el sitio",
@@ -6195,16 +7098,7 @@ const fcnTranslate = (() => {
   }
 
   function currentShareUrl() {
-    const url = new URL(shareContent[language].url);
-    if (subpage) {
-      const current = new URL(location.href);
-      for (const key of ['page', 'poste', 'departement', 'commune', 'liste']) {
-        const value = current.searchParams.get(key);
-        if (value) url.searchParams.set(key, value);
-      }
-      url.hash = current.hash;
-    }
-    return url.href;
+    return fcnPublicPageUrl(withLanguage(location.href, language));
   }
 
   function applyLanguage(code) {
@@ -6237,21 +7131,8 @@ const fcnTranslate = (() => {
     document.dispatchEvent(new Event('fcn-language-change'));
   }
 
-  const publicHosts = ['www.foschanjman.com', 'foschanjman.com'];
-  const embeddedOnPublicSite = window.top !== window && document.referrer
-    && publicHosts.includes(new URL(document.referrer).hostname);
   for (const choice of choices) {
     const url = new URL(location.href);
-    if (embeddedOnPublicSite) {
-      // The public language path also supplies the localized social preview.
-      const publicUrl = new URL(shareContent[choice.hreflang].url);
-      url.hostname = publicUrl.hostname;
-      url.pathname = publicUrl.pathname;
-      url.searchParams.delete('lang');
-      choice.href = url.href;
-      choice.target = '_top';
-      continue;
-    }
     choice.href = withLanguage(url, choice.hreflang);
     choice.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
