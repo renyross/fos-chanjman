@@ -8,5 +8,11 @@
   }
   target.hash = current.hash;
   link.href = target.href;
+  if (window.parent !== window) {
+    const address = { type: 'fcn-page-address', search: target.search, hash: target.hash };
+    for (const origin of ['https://www.foschanjman.com', 'https://foschanjman.com']) {
+      window.parent.postMessage(address, origin);
+    }
+  }
   location.replace(target.href);
 })();
