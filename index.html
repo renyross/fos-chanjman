@@ -1470,7 +1470,6 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   const menu = header.querySelector('.fcn-nav');
   const toggle = header.querySelector('.fcn-menu-toggle');
   const groups = [...menu.querySelectorAll('details')];
-  const pages = [...menu.querySelectorAll('a[href^="/fr/"]:not([hreflang])')];
 
   function normalize(value) {
     return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase(document.documentElement.lang);
@@ -1483,6 +1482,8 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
     search.addEventListener('submit', event => {
       event.preventDefault();
       const words = normalize(input.value).trim().split(/\s+/).filter(Boolean);
+      const pages = [...menu.querySelectorAll('a[data-fcn-local-route]:not([hreflang])')]
+        .filter(link => fcnCurrentPageUrl(link.href).searchParams.has('page'));
       const matches = words.length ? pages.filter(link => {
         const text = normalize(link.textContent + ' ' + link.getAttribute('href'));
         return words.every(word => text.includes(word));
@@ -6874,7 +6875,7 @@ function fcnShowPageAddress() {
     }
   }
 
-  for (const link of document.querySelectorAll('.fcn-header a[href], .fcn-hero a[href^="?page="], .fcn-home-main a[href], .fcn-site-footer a[href], #fcn-subpage a[href]')) {
+  for (const link of document.querySelectorAll('.fcn-header a[href], .fcn-hero a[href], .fcn-home-main a[href], .fcn-site-footer a[href], #fcn-subpage a[href]')) {
     if (link.closest('.fcn-language') || link.hasAttribute('data-fcn-external')) continue;
     const reference = link.getAttribute('href');
     if (reference.startsWith('#')) {
@@ -7380,7 +7381,12 @@ const fcnTranslate = (() => {
     shareUrl.content = shareInput.value;
     entries.forEach(update => update());
     if (subpage) document.title = pageTitle;
-    for (const link of localLinks) link.setAttribute('href', withLanguage(new URL(link.getAttribute('href'), location.href), language));
+    for (const link of localLinks) {
+      const route = fcnCurrentPageUrl(new URL(link.getAttribute('href'), location.href));
+      const destination = withLanguage(route, language);
+      const permalink = route.searchParams.has('page') ? new URL(fcnPublicPageUrl(destination)) : null;
+      link.setAttribute('href', permalink?.origin === location.origin ? permalink.href : destination);
+    }
     summary.textContent = language.toUpperCase();
     summary.setAttribute('aria-label', selected.dataset.languageLabel);
     choices.forEach(choice => {
