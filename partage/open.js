@@ -2,7 +2,9 @@
   const link = document.getElementById('open-shared-page');
   const current = new URL(location.href);
   const target = new URL(link.href);
-  for (const key of ['lang', 'poste', 'departement', 'commune', 'section', 'tri', 'nom', 'vue', 'liste']) {
+  const keys = ['lang', 'poste', 'departement', 'commune', 'section', 'tri', 'nom', 'vue', 'liste'];
+  if (!target.searchParams.has('page')) keys.push('page', 'candidat');
+  for (const key of keys) {
     const value = current.searchParams.get(key);
     if (value) target.searchParams.set(key, value);
   }

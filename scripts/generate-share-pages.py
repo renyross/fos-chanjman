@@ -4,6 +4,7 @@ from html import escape, unescape
 import json
 from pathlib import Path
 import re
+import sys
 import unicodedata
 from urllib.parse import urlencode
 
@@ -14,6 +15,8 @@ SOURCE = (ROOT / "index.html").read_text(encoding="utf-8")
 DEFAULT_IMAGE = unescape(re.search(r'<meta property="og:image" content="([^"]+)"', SOURCE)[1])
 TRANSLATIONS = json.loads(SOURCE.split("new Map(Object.entries(", 1)[1].split("));", 1)[0])
 LANGUAGES = ("ht", "en", "es")
+LEGACY_ALIASES = "--legacy-aliases" in sys.argv
+HOME_PREVIEWS = {"fr": "francais", "ht": "kreyol", "en": "english", "es": "espanol"}
 ROUTE_DESCRIPTIONS = json.loads((ROOT / "scripts/seo-descriptions.json").read_text(encoding="utf-8"))
 SHORT_TITLES = {
     "reflexion-societale-le-comportement-de-lhomme-politique-haitien-face-a-la-population": (
@@ -78,10 +81,10 @@ def candidate_slug(name):
     return re.sub(r"[^a-z0-9]+", "-", lower).strip("-")
 
 
-def render_preview(path, title, description, params, language, image=DEFAULT_IMAGE):
-    public_url = PUBLIC_ROOT + path
+def render_preview(path, title, description, params, language, image=DEFAULT_IMAGE, *, canonical=None):
+    public_url = PUBLIC_ROOT + (canonical or path)
     relative_root = "../" * len(path.strip("/").split("/"))
-    destination = relative_root + "?" + urlencode(params)
+    destination = relative_root + ("?" + urlencode(params) if params else "")
     page = f'''<!doctype html>
 <html lang="{language}">
 <head>
@@ -116,6 +119,17 @@ def render_preview(path, title, description, params, language, image=DEFAULT_IMA
     file.write_text(page, encoding="utf-8")
 
 
+if LEGACY_ALIASES:
+    for language, home in HOME_PREVIEWS.items():
+        localized_home = (ROOT / home / "index.html").read_text(encoding="utf-8")
+        title = unescape(re.search(r"<title>(.*?)</title>", localized_home)[1])
+        description = unescape(re.search(r'<meta name="description" content="([^"]+)"', localized_home)[1])
+        image = unescape(re.search(r'<meta property="og:image" content="([^"]+)"', localized_home)[1])
+        params = {"lang": language} if language != "fr" else {}
+        for path in (f"{language}/", f"{language}/accueil/"):
+            render_preview(path, title, description, params, language, image, canonical=f"{home}/")
+
+
 templates = re.findall(r'<template id="fcn-subpage-([a-z0-9-]+)" data-title="([^"]+)">', SOURCE)
 for slug, raw_title in templates:
     for language in ("fr", *LANGUAGES):
@@ -127,7 +141,12 @@ for slug, raw_title in templates:
         params = {"page": slug}
         if language != "fr":
             params["lang"] = language
-        render_preview(preview_path(slug, language), f"{title} | FCN", description, params, language)
+        share_path = preview_path(slug, language)
+        render_preview(share_path, f"{title} | FCN", description, params, language)
+        if LEGACY_ALIASES:
+            aliases = (slug, "editorial") if slug == "blog" else (slug,)
+            for alias in aliases:
+                render_preview(f"{language}/{alias}/", f"{title} | FCN", description, params, language, canonical=share_path)
 
 directory = SOURCE.split('<table class="fcn-candidates-table" hidden>', 1)[1].split("</table>", 1)[0]
 candidates = {}
