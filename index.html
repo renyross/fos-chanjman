@@ -5996,12 +5996,6 @@ function fcnShowPageAddress() {
   const current = fcnCurrentPageUrl();
   const target = current.searchParams.get('page');
   const navigation = performance.getEntriesByType('navigation')[0];
-  if (target === 'diaspora' && current.hash === '#retombees-diaspora' && navigation?.type === 'reload') {
-    current.searchParams.delete('page');
-    current.hash = '';
-    location.replace(current.href);
-    return;
-  }
   const template = subpages.find(page => page.id === 'fcn-subpage-' + target);
   if (template) {
     document.querySelector('.fcn-hero').hidden = true;
