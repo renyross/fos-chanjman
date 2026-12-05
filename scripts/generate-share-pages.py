@@ -14,15 +14,50 @@ SOURCE = (ROOT / "index.html").read_text(encoding="utf-8")
 DEFAULT_IMAGE = unescape(re.search(r'<meta property="og:image" content="([^"]+)"', SOURCE)[1])
 TRANSLATIONS = json.loads(SOURCE.split("new Map(Object.entries(", 1)[1].split("));", 1)[0])
 LANGUAGES = ("ht", "en", "es")
+ROUTE_DESCRIPTIONS = json.loads((ROOT / "scripts/seo-descriptions.json").read_text(encoding="utf-8"))
+SHORT_TITLES = {
+    "reflexion-societale-le-comportement-de-lhomme-politique-haitien-face-a-la-population": (
+        "Les responsables politiques et le peuple haïtien", "Dirijan politik yo ak pèp ayisyen an",
+        "Haitian politicians and the public", "Los políticos y el pueblo haitiano",
+    ),
+    "vertieres-pour-moi-est-une-memoire-pour-tous-une-inspiration-pour-demain": (
+        "Vertières, mémoire et inspiration", "Vètyè, memwa ak enspirasyon",
+        "Vertières, memory and inspiration", "Vertières, memoria e inspiración",
+    ),
+    "retourner-dans-les-ruines-manipulation-ou-strategie": (
+        "Retour aux ruines : manipulation ou stratégie ?", "Retounen nan dekonm yo: manipilasyon oswa estrateji?",
+        "Back to the ruins: manipulation or strategy?", "Volver a las ruinas: ¿manipulación o estrategia?",
+    ),
+    "haiti-sous-tutelle-deguisee-lheure-de-la-reappropriation-nationale": (
+        "Haïti sous tutelle : la souveraineté en question", "Ayiti anba titèl: kesyon souverènte a",
+        "Haiti under trusteeship: a question of sovereignty", "Haití bajo tutela: la soberanía en cuestión",
+    ),
+    "234-ans-du-bwa-kay-iman-lheritage-qui-nous-oblige": (
+        "Bwa Kay Iman : 234 ans d’héritage", "Bwa Kay Iman: 234 lane eritaj",
+        "Bwa Kay Iman: 234 years of legacy", "Bwa Kay Iman: 234 años de legado",
+    ),
+    "nos-sympathies-a-un-membre-du-parti-et-grand-entrepreneur-de-montreal": (
+        "Hommage à un membre du FCN à Montréal", "Omaj pou yon manm FCN Monreyal",
+        "A tribute to an FCN member in Montréal", "Homenaje a un miembro del FCN en Montreal",
+    ),
+    "hopital-de-mirebalais-pille-symptome-d-un-etat-a-bout-de-souffle": (
+        "Le pillage de l’hôpital de Mirebalais", "Piyaj lopital Mibalè a",
+        "The looting of Mirebalais Hospital", "El saqueo del hospital de Mirebalais",
+    ),
+    "jeune-diplome-et-chomeur-une-equation-haitienne-insoutenable": (
+        "Le chômage des jeunes diplômés en Haïti", "Chomaj jèn diplome yo ann Ayiti",
+        "Unemployment among young graduates in Haiti", "Desempleo de jóvenes titulados en Haití",
+    ),
+    "un-cep-face-a-la-candidature-de-jean-ernest-muscadin": (
+        "Jean Ernest Muscadin : sa candidature face au CEP", "Kandidati Jean Ernest Muscadin devan KEP la",
+        "Jean Ernest Muscadin’s candidacy and the CEP", "La candidatura de Jean Ernest Muscadin ante el CEP",
+    ),
+}
 PREVIEW_COPY = {
-    "fr": ("Consultez « {title} » sur le site de {brand}.",
-           "Consultez la fiche de {name}, candidat au poste de {office} pour {brand}.", "Ouvrir la page"),
-    "ht": ("Gade « {title} » sou sit {brand} la.",
-           "Gade pwofil {name}, kandida pou pòs {office} pou {brand}.", "Louvri paj la"),
-    "en": ("Explore “{title}” on the {brand} website.",
-           "View the profile of {name}, a {brand} candidate for {office}.", "Open the page"),
-    "es": ("Consulta «{title}» en el sitio de {brand}.",
-           "Consulta el perfil de {name}, candidato al cargo de {office} por {brand}.", "Abrir la página"),
+    "fr": ("{name} se présente au poste de {office} pour {place} sous la bannière du {brand}. Consultez sa fiche de candidature.", "Ouvrir la page"),
+    "ht": ("{name} kandida pou pòs {office} pou {place} anba banyè {brand}. Gade fich kandidati a.", "Louvri paj la"),
+    "en": ("{name} is running for {office} in {place} with {brand}. View the candidate’s profile in the FCN directory.", "Open the page"),
+    "es": ("{name} se presenta al cargo de {office} por {place} con {brand}. Consulta su perfil en el directorio del FCN.", "Abrir la página"),
 }
 
 
@@ -71,7 +106,7 @@ def render_preview(path, title, description, params, language, image=DEFAULT_IMA
   <main>
     <h1>{escape(title)}</h1>
     <p>{escape(description)}</p>
-    <a id="open-shared-page" href="{escape(destination)}">{PREVIEW_COPY[language][2]}</a>
+    <a id="open-shared-page" href="{escape(destination)}">{PREVIEW_COPY[language][1]}</a>
   </main>
 </body>
 </html>
@@ -84,8 +119,11 @@ def render_preview(path, title, description, params, language, image=DEFAULT_IMA
 templates = re.findall(r'<template id="fcn-subpage-([a-z0-9-]+)" data-title="([^"]+)">', SOURCE)
 for slug, raw_title in templates:
     for language in ("fr", *LANGUAGES):
-        title = translate(unescape(raw_title), language)
-        description = PREVIEW_COPY[language][0].format(title=title, brand=BRAND)
+        if slug in SHORT_TITLES:
+            title = SHORT_TITLES[slug][("fr", *LANGUAGES).index(language)]
+        else:
+            title = translate(unescape(raw_title), language)
+        description = ROUTE_DESCRIPTIONS[slug][language]
         params = {"page": slug}
         if language != "fr":
             params["lang"] = language
@@ -93,20 +131,32 @@ for slug, raw_title in templates:
 
 directory = SOURCE.split('<table class="fcn-candidates-table" hidden>', 1)[1].split("</table>", 1)[0]
 candidates = {}
-for raw_name, raw_office in re.findall(r'<th scope="row">([^<]+)</th><td>[^<]+</td><td>([^<]+)</td>', directory):
-    name, office = unescape(raw_name), unescape(raw_office)
-    candidates.setdefault(candidate_slug(name), (name, office))
+candidate_rows = re.findall(
+    r'<th scope="row">([^<]+)</th><td>[^<]+</td><td>([^<]+)</td><td>[^<]+</td><td>([^<]+)',
+    directory,
+)
+for raw_name, raw_office, raw_place in candidate_rows:
+    name, office, place = map(unescape, (raw_name, raw_office, raw_place))
+    candidates.setdefault(candidate_slug(name), (name, office, place))
 images = {"jean-ernest-muscadin": PUBLIC_ROOT + "assets/fcn/jean-ernest-muscadin.jpg"}
-for slug, (name, office) in candidates.items():
+for slug, (name, office, place) in candidates.items():
     for language in ("fr", *LANGUAGES):
         localized_office = translate(office, language)
-        description = PREVIEW_COPY[language][1].format(name=name, office=localized_office, brand=BRAND)
+        labels = TRANSLATIONS.get(place)
+        localized_place = labels[LANGUAGES.index(language)] if language != "fr" and labels else place
+        copy = PREVIEW_COPY[language][0]
+        description = copy.format(name=name, office=localized_office, place=localized_place, brand=BRAND)
+        if len(description) > 160:
+            description = copy.format(name=name, office=localized_office, place=localized_place, brand="FCN")
+        if len(description) > 160:
+            description = description.rsplit(". ", 1)[0] + "."
+        title = f"{name} — {localized_office} | FCN"
         params = {"page": "candidat", "candidat": slug}
         if language != "fr":
             params["lang"] = language
         render_preview(
             preview_path(f"candidat/{slug}", language),
-            f"{name} — {localized_office} | FCN",
+            title,
             description,
             params,
             language,

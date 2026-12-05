@@ -1,0 +1,212 @@
+{
+  "a-propos-de-nous": {
+    "fr": "Découvrez l’histoire, la mission et la vision de Fòs Chanjman Nasyonal, ainsi que les principes qui guident l’engagement du parti en Haïti.",
+    "ht": "Dekouvri istwa, misyon ak vizyon Fòs Chanjman Nasyonal, ansanm ak prensip ki gide angajman pati a ann Ayiti.",
+    "en": "Learn about the history, mission and vision of Fòs Chanjman Nasyonal and the principles that guide the party’s work in Haiti.",
+    "es": "Conoce la historia, la misión y la visión de Fòs Chanjman Nasyonal, así como los principios que orientan el trabajo del partido en Haití."
+  },
+  "nos-valeurs": {
+    "fr": "Explorez les valeurs de Fòs Chanjman Nasyonal, de la justice sociale à la solidarité, et leur place dans la vision du parti pour Haïti.",
+    "ht": "Dekouvri valè Fòs Chanjman Nasyonal yo, soti nan jistis sosyal rive nan solidarite, ak plas yo nan vizyon pati a pou Ayiti.",
+    "en": "Explore the values of Fòs Chanjman Nasyonal, from social justice to solidarity, and how they shape the party’s vision for Haiti.",
+    "es": "Conoce los valores de Fòs Chanjman Nasyonal, desde la justicia social hasta la solidaridad, y su papel en la visión del partido para Haití."
+  },
+  "charteandstatuts": {
+    "fr": "Consultez la charte et les statuts du FCN pour comprendre ses principes, ses règles d’organisation et les modalités d’adhésion au parti.",
+    "ht": "Konsilte chat ak estati FCN pou konprann prensip li yo, règ òganizasyon li ak kondisyon pou antre nan pati a.",
+    "en": "Read the FCN charter and bylaws to understand the party’s principles, organizational rules and membership requirements.",
+    "es": "Consulta la carta y los estatutos del FCN para conocer sus principios, las reglas de organización y los requisitos de afiliación al partido."
+  },
+  "conseil-administratif": {
+    "fr": "Découvrez les membres du conseil administratif de Fòs Chanjman Nasyonal et les fonctions qu’ils occupent dans l’organisation du parti.",
+    "ht": "Dekouvri manm konsèy administrasyon Fòs Chanjman Nasyonal yo ak fonksyon yo okipe nan òganizasyon pati a.",
+    "en": "Meet the members of the Fòs Chanjman Nasyonal board of directors and learn about their roles in the party’s organization.",
+    "es": "Conoce a los integrantes del consejo de administración de Fòs Chanjman Nasyonal y las funciones que desempeñan en el partido."
+  },
+  "fondateurs-du-parti-copy": {
+    "fr": "Découvrez les personnes qui ont fondé Fòs Chanjman Nasyonal et leur rôle dans la création du parti en Haïti.",
+    "ht": "Dekouvri moun ki te fonde Fòs Chanjman Nasyonal yo ak wòl yo nan kreyasyon pati a ann Ayiti.",
+    "en": "Meet the founders of Fòs Chanjman Nasyonal and learn about their role in establishing the political party in Haiti.",
+    "es": "Conoce a las personas que fundaron Fòs Chanjman Nasyonal y su papel en la creación del partido en Haití."
+  },
+  "coordination-departementale": {
+    "fr": "Découvrez comment Fòs Chanjman Nasyonal organise sa coordination dans les départements et anime ses activités sur le terrain en Haïti.",
+    "ht": "Dekouvri jan Fòs Chanjman Nasyonal òganize kowòdinasyon li nan depatman yo ak aktivite l sou teren an ann Ayiti.",
+    "en": "See how Fòs Chanjman Nasyonal coordinates its teams across Haiti’s departments and organizes its work in local communities.",
+    "es": "Descubre cómo Fòs Chanjman Nasyonal coordina sus equipos en los departamentos de Haití y organiza sus actividades locales."
+  },
+  "projets": {
+    "fr": "Découvrez les projets du FCN pour Haïti, notamment ses propositions de participation citoyenne et d’intégration de la diaspora.",
+    "ht": "Dekouvri pwojè FCN pou Ayiti, tankou pwopozisyon pou patisipasyon sitwayen ak entegrasyon dyaspora a.",
+    "en": "Explore FCN’s projects for Haiti, including its proposals for civic participation and greater involvement of the Haitian diaspora.",
+    "es": "Explora los proyectos del FCN para Haití, incluidas sus propuestas de participación ciudadana e integración de la diáspora haitiana."
+  },
+  "jeunesse-and-mobilisation": {
+    "fr": "Découvrez les initiatives du FCN pour la jeunesse haïtienne et les possibilités de participer à la mobilisation citoyenne sur le terrain.",
+    "ht": "Dekouvri inisyativ FCN pou jèn ayisyen yo ak fason yo ka patisipe nan mobilizasyon sitwayen sou teren an.",
+    "en": "Explore FCN’s initiatives for young Haitians and learn how they can take part in civic mobilization in their communities.",
+    "es": "Descubre las iniciativas del FCN para la juventud haitiana y cómo participar en la movilización ciudadana en las comunidades."
+  },
+  "diaspora": {
+    "fr": "Découvrez les propositions de Fòs Chanjman Nasyonal pour renforcer la participation de la diaspora haïtienne à la vie du pays.",
+    "ht": "Dekouvri pwopozisyon Fòs Chanjman Nasyonal pou ranfòse patisipasyon dyaspora ayisyen an nan lavi peyi a.",
+    "en": "Learn how Fòs Chanjman Nasyonal proposes to strengthen the participation of Haitians abroad in the life of their country.",
+    "es": "Conoce las propuestas de Fòs Chanjman Nasyonal para reforzar la participación de la diáspora haitiana en la vida del país."
+  },
+  "evenements-and-calendrier": {
+    "fr": "Consultez le calendrier de Fòs Chanjman Nasyonal pour suivre les rencontres, événements et activités organisés par le parti.",
+    "ht": "Konsilte kalandriye Fòs Chanjman Nasyonal la pou swiv rankont, evènman ak aktivite pati a òganize yo.",
+    "en": "Check the Fòs Chanjman Nasyonal calendar to follow upcoming meetings, events and activities organized by the party.",
+    "es": "Consulta el calendario de Fòs Chanjman Nasyonal para seguir las reuniones, los eventos y las actividades que organiza el partido."
+  },
+  "blog": {
+    "fr": "Lisez les articles et éditoriaux du journal de Fòs Chanjman Nasyonal sur la vie politique, les institutions et la société haïtiennes.",
+    "ht": "Li atik ak editoryal nan jounal Fòs Chanjman Nasyonal sou lavi politik, enstitisyon ak sosyete ayisyen an.",
+    "en": "Read articles and editorials from the Fòs Chanjman Nasyonal journal on Haitian politics, institutions and society.",
+    "es": "Lee los artículos y editoriales del diario de Fòs Chanjman Nasyonal sobre la política, las instituciones y la sociedad haitianas."
+  },
+  "fcn-dans-la-presse": {
+    "fr": "Retrouvez les articles, reportages et analyses sur Fòs Chanjman Nasyonal publiés par des médias haïtiens et internationaux.",
+    "ht": "Jwenn atik, repòtaj ak analiz sou Fòs Chanjman Nasyonal medya ayisyen ak entènasyonal pibliye yo.",
+    "en": "Find articles, reports and analysis about Fòs Chanjman Nasyonal from Haitian and international media outlets.",
+    "es": "Encuentra artículos, reportajes y análisis sobre Fòs Chanjman Nasyonal publicados por medios haitianos e internacionales."
+  },
+  "fcn-entrevue": {
+    "fr": "Retrouvez les entrevues consacrées à Fòs Chanjman Nasyonal et écoutez les interventions de ses représentants dans les médias.",
+    "ht": "Jwenn entèvyou sou Fòs Chanjman Nasyonal epi koute entèvansyon reprezantan li yo nan medya yo.",
+    "en": "Browse interviews about Fòs Chanjman Nasyonal and hear the party’s representatives discuss their work in the media.",
+    "es": "Consulta las entrevistas sobre Fòs Chanjman Nasyonal y escucha las intervenciones de sus representantes en los medios."
+  },
+  "espace-multimedia-fcn": {
+    "fr": "Explorez l’espace multimédia de Fòs Chanjman Nasyonal pour retrouver les vidéos, les enregistrements et les images du parti.",
+    "ht": "Eksplore espas miltimedya Fòs Chanjman Nasyonal pou jwenn videyo, anrejistreman ak imaj pati a.",
+    "en": "Explore the Fòs Chanjman Nasyonal media library for videos, audio recordings and images from the party.",
+    "es": "Explora el espacio multimedia de Fòs Chanjman Nasyonal para encontrar vídeos, grabaciones de audio e imágenes del partido."
+  },
+  "tournee-des-colloques-departementales": {
+    "fr": "Suivez la tournée des colloques de Fòs Chanjman Nasyonal et retrouvez ses rencontres et échanges dans les départements d’Haïti.",
+    "ht": "Swiv toune rankont Fòs Chanjman Nasyonal la epi jwenn enfòmasyon sou echanj li yo nan depatman Ayiti yo.",
+    "en": "Follow the Fòs Chanjman Nasyonal conference tour and learn about its meetings and discussions across Haiti’s departments.",
+    "es": "Sigue la gira de coloquios de Fòs Chanjman Nasyonal y conoce sus reuniones y debates en los departamentos de Haití."
+  },
+  "communiques-officiels": {
+    "fr": "Consultez les communiqués officiels de Fòs Chanjman Nasyonal pour suivre les annonces, déclarations et prises de position du parti.",
+    "ht": "Konsilte kominike ofisyèl Fòs Chanjman Nasyonal pou swiv anons, deklarasyon ak pozisyon pati a.",
+    "en": "Read the official statements of Fòs Chanjman Nasyonal to follow the party’s announcements, declarations and positions.",
+    "es": "Consulta los comunicados oficiales de Fòs Chanjman Nasyonal para seguir los anuncios, las declaraciones y las posturas del partido."
+  },
+  "boutique": {
+    "fr": "Découvrez les articles présentés dans la boutique officielle de Fòs Chanjman Nasyonal et consultez les informations disponibles sur chaque produit.",
+    "ht": "Dekouvri atik ki nan boutik ofisyèl Fòs Chanjman Nasyonal la epi gade enfòmasyon ki disponib sou chak pwodui.",
+    "en": "Browse the items in the official Fòs Chanjman Nasyonal shop and view the available information about each product.",
+    "es": "Descubre los artículos de la tienda oficial de Fòs Chanjman Nasyonal y consulta la información disponible sobre cada producto."
+  },
+  "contact": {
+    "fr": "Contactez Fòs Chanjman Nasyonal. Retrouvez son adresse en Haïti, son courriel et ses coordonnées pour joindre l’équipe du FCN.",
+    "ht": "Kontakte Fòs Chanjman Nasyonal. Jwenn adrès li ann Ayiti, imèl li ak lòt enfòmasyon pou jwenn ekip FCN an.",
+    "en": "Contact Fòs Chanjman Nasyonal. Find the party’s address in Haiti, email address and contact information for getting in touch with the FCN team.",
+    "es": "Contacta con Fòs Chanjman Nasyonal. Consulta su dirección en Haití, su correo electrónico y los datos para comunicarte con el equipo del FCN."
+  },
+  "candidats": {
+    "fr": "Découvrez les candidats de Fòs Chanjman Nasyonal, les postes auxquels ils se présentent et les départements ou communes qu’ils souhaitent représenter.",
+    "ht": "Dekouvri kandida Fòs Chanjman Nasyonal yo, pòs y ap chèche okipe ak depatman oswa komin yo vle reprezante ann Ayiti.",
+    "en": "Explore the Fòs Chanjman Nasyonal candidate directory to see the offices candidates are running for and the communities they seek to represent.",
+    "es": "Consulta la lista de candidatos de Fòs Chanjman Nasyonal, los cargos a los que aspiran y los departamentos o municipios que desean representar."
+  },
+  "candidat": {
+    "fr": "Consultez une fiche de candidature du FCN pour découvrir le poste visé, le territoire concerné et les informations du répertoire des candidats.",
+    "ht": "Konsilte yon fich kandida FCN pou wè pòs kandida a vize a, zòn nan ak enfòmasyon ki nan lis kandida yo.",
+    "en": "Open an FCN candidate profile to find the office the candidate seeks, the area they would represent and details from the candidate directory.",
+    "es": "Consulta un perfil de candidatura del FCN para conocer el cargo, el territorio y la información disponible en el directorio de candidatos."
+  },
+  "devenir-membre": {
+    "fr": "Découvrez comment adhérer à Fòs Chanjman Nasyonal et accéder aux informations et démarches proposées aux futurs membres du parti.",
+    "ht": "Dekouvri kijan pou antre nan Fòs Chanjman Nasyonal ak enfòmasyon sou demach ki disponib pou moun ki vle vin manm pati a.",
+    "en": "Learn how to join Fòs Chanjman Nasyonal and find information about the steps and resources available to prospective party members.",
+    "es": "Conoce cómo afiliarte a Fòs Chanjman Nasyonal y consulta los pasos y la información disponible para futuros integrantes del partido."
+  },
+  "devenir-benevole": {
+    "fr": "Découvrez comment devenir bénévole auprès de Fòs Chanjman Nasyonal et participer aux activités et initiatives du parti sur le terrain.",
+    "ht": "Dekouvri kijan pou vin volontè nan Fòs Chanjman Nasyonal epi patisipe nan aktivite ak inisyativ pati a sou teren an.",
+    "en": "Learn how to volunteer with Fòs Chanjman Nasyonal and get involved in the party’s activities and initiatives in local communities.",
+    "es": "Descubre cómo colaborar como voluntario con Fòs Chanjman Nasyonal y participar en las actividades e iniciativas del partido."
+  },
+  "don": {
+    "fr": "Consultez les informations officielles de Fòs Chanjman Nasyonal sur les dons et découvrez les moyens proposés pour soutenir ses activités.",
+    "ht": "Gade enfòmasyon ofisyèl Fòs Chanjman Nasyonal sou don ak mwayen ki disponib pou soutni aktivite pati a.",
+    "en": "Find official information from Fòs Chanjman Nasyonal about donations and the available ways to support the party’s activities.",
+    "es": "Consulta la información oficial de Fòs Chanjman Nasyonal sobre donaciones y las formas disponibles de apoyar sus actividades."
+  },
+  "reflexion-societale-le-comportement-de-lhomme-politique-haitien-face-a-la-population": {
+    "fr": "Un éditorial du FCN sur la manière dont les responsables politiques haïtiens se comportent envers la population et sur leurs responsabilités.",
+    "ht": "Yon editoryal FCN sou fason responsab politik ayisyen yo aji ak popilasyon an ak sou responsabilite yo.",
+    "en": "An FCN editorial on how Haitian politicians treat the public and on the responsibilities that come with holding political office.",
+    "es": "Un editorial del FCN sobre cómo actúan los dirigentes políticos haitianos ante la población y las responsabilidades de sus cargos."
+  },
+  "vertieres-pour-moi-est-une-memoire-pour-tous-une-inspiration-pour-demain": {
+    "fr": "Un texte du journal du FCN sur la mémoire de Vertières, l’héritage de cette bataille et son pouvoir d’inspiration pour les générations à venir.",
+    "ht": "Yon tèks nan jounal FCN sou memwa Vètyè, eritaj batay sa a ak jan li ka enspire jenerasyon k ap vini yo.",
+    "en": "An FCN article on the memory of Vertières, the legacy of the battle and how it can inspire future generations.",
+    "es": "Un artículo del FCN sobre la memoria de Vertières, el legado de la batalla y su capacidad de inspirar a futuras generaciones."
+  },
+  "le-peuple-haitien-se-meurt": {
+    "fr": "Lisez cet éditorial du journal du FCN sur la situation du peuple haïtien et les difficultés que traverse le pays.",
+    "ht": "Li editoryal sa a nan jounal FCN sou sitiyasyon pèp ayisyen an ak difikilte peyi a ap travèse.",
+    "en": "Read this FCN editorial on the situation of the Haitian people and the difficulties the country is facing.",
+    "es": "Lee este editorial del FCN sobre la situación del pueblo haitiano y las dificultades que atraviesa el país."
+  },
+  "retourner-dans-les-ruines-manipulation-ou-strategie": {
+    "fr": "Dans le journal du FCN, un éditorial examine les motivations et les enjeux du retour dans les ruines, entre manipulation et stratégie.",
+    "ht": "Nan jounal FCN, yon editoryal egzamine rezon ak sa ki anje nan retounen nan dekonm yo, ant manipilasyon ak estrateji.",
+    "en": "An FCN editorial examining the motives and stakes behind returning to the ruins and asking whether it is manipulation or strategy.",
+    "es": "Un editorial del FCN examina los motivos y lo que está en juego al volver a las ruinas, entre la manipulación y la estrategia."
+  },
+  "haiti-sous-tutelle-deguisee-lheure-de-la-reappropriation-nationale": {
+    "fr": "Un éditorial du FCN interroge la souveraineté d’Haïti, l’influence extérieure sur ses institutions et les conditions d’une réappropriation nationale.",
+    "ht": "Yon editoryal FCN poze kesyon sou souverènte Ayiti, enfliyans etranje sou enstitisyon li yo ak jan peyi a ka reprann kontwòl li.",
+    "en": "An FCN editorial on Haiti’s sovereignty, foreign influence on its institutions and what it would take to regain national control.",
+    "es": "Un editorial del FCN sobre la soberanía de Haití, la influencia extranjera en sus instituciones y la recuperación del control nacional."
+  },
+  "la-nature-reprend-toujours-sa-place": {
+    "fr": "Retrouvez « La nature reprend toujours sa place », une réflexion publiée dans le journal de Fòs Chanjman Nasyonal.",
+    "ht": "Li « Lanati toujou reprann plas li », yon refleksyon ki parèt nan jounal Fòs Chanjman Nasyonal.",
+    "en": "Read “Nature always reclaims its place,” a reflection published in the Fòs Chanjman Nasyonal journal.",
+    "es": "Lee «La naturaleza siempre recupera su lugar», una reflexión publicada en el diario de Fòs Chanjman Nasyonal."
+  },
+  "234-ans-du-bwa-kay-iman-lheritage-qui-nous-oblige": {
+    "fr": "Un article du FCN revient sur la mémoire du Bwa Kay Iman et sur les responsabilités que cet héritage fait naître pour Haïti aujourd’hui.",
+    "ht": "Yon atik FCN retounen sou memwa Bwa Kay Iman ak responsabilite eritaj sa a pote pou Ayiti jodi a.",
+    "en": "An FCN article looks back at the memory of Bwa Kay Iman and considers what its legacy asks of Haiti today.",
+    "es": "Un artículo del FCN recuerda Bwa Kay Iman y examina las responsabilidades que su legado plantea para Haití hoy."
+  },
+  "fos-chanjman-nasyonal": {
+    "fr": "Retrouvez le texte « Fòs Chanjman Nasyonal » publié dans le journal du FCN et explorez les autres articles et éditoriaux du parti.",
+    "ht": "Li tèks « Fòs Chanjman Nasyonal » ki pibliye nan jounal FCN epi dekouvri lòt atik ak editoryal pati a.",
+    "en": "Read “Fòs Chanjman Nasyonal” in the FCN journal and explore the party’s other articles and editorials.",
+    "es": "Lee «Fòs Chanjman Nasyonal» en el diario del FCN y explora otros artículos y editoriales del partido."
+  },
+  "nos-sympathies-a-un-membre-du-parti-et-grand-entrepreneur-de-montreal": {
+    "fr": "Lisez le message de condoléances publié par le FCN en hommage à un membre du parti et entrepreneur de Montréal.",
+    "ht": "Li mesaj kondoleyans FCN pibliye pou rann omaj ak yon manm pati a ki te antreprenè Monreyal.",
+    "en": "Read the FCN’s message of condolence in tribute to a party member and entrepreneur from Montréal.",
+    "es": "Lee el mensaje de condolencias que el FCN publicó en homenaje a un integrante del partido y empresario de Montreal."
+  },
+  "hopital-de-mirebalais-pille-symptome-d-un-etat-a-bout-de-souffle": {
+    "fr": "Un éditorial du FCN revient sur le pillage de l’hôpital de Mirebalais et sur ce qu’il révèle des difficultés de l’État haïtien.",
+    "ht": "Yon editoryal FCN retounen sou piyaj lopital Mibalè a ak sa li montre sou difikilte Leta ayisyen an.",
+    "en": "An FCN editorial examines the looting of Mirebalais Hospital and what it reveals about the challenges facing the Haitian state.",
+    "es": "Un editorial del FCN analiza el saqueo del hospital de Mirebalais y lo que revela sobre las dificultades del Estado haitiano."
+  },
+  "jeune-diplome-et-chomeur-une-equation-haitienne-insoutenable": {
+    "fr": "Le journal du FCN examine le chômage des jeunes diplômés en Haïti et les difficultés liées à leur entrée sur le marché du travail.",
+    "ht": "Jounal FCN egzamine chomaj jèn diplome yo ann Ayiti ak difikilte yo jwenn lè y ap antre sou mache travay la.",
+    "en": "The FCN journal examines unemployment among young graduates in Haiti and the challenges they face when entering the job market.",
+    "es": "El diario del FCN analiza el desempleo de los jóvenes titulados en Haití y las dificultades que enfrentan al incorporarse al mercado laboral."
+  },
+  "un-cep-face-a-la-candidature-de-jean-ernest-muscadin": {
+    "fr": "Un éditorial du FCN analyse le traitement de la candidature de Jean Ernest Muscadin par le CEP et soulève des questions d’égalité électorale.",
+    "ht": "Yon editoryal FCN analize jan KEP trete kandidati Jean Ernest Muscadin epi li poze kesyon sou egalite nan eleksyon yo.",
+    "en": "An FCN editorial examines the electoral council’s handling of Jean Ernest Muscadin’s candidacy and raises questions about equal treatment.",
+    "es": "Un editorial del FCN analiza cómo el consejo electoral trató la candidatura de Jean Ernest Muscadin y plantea cuestiones de igualdad electoral."
+  }
+}
