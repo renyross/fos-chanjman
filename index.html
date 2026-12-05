@@ -7354,7 +7354,16 @@ const fcnTranslate = (() => {
   }
 
   function currentShareUrl() {
-    return fcnPublicPageUrl(withLanguage(fcnCurrentPageUrl(), language));
+    const current = new URL(withLanguage(fcnCurrentPageUrl(), language));
+    if (current.searchParams.get('page') === 'candidats') {
+      const official = new URL(`https://www.foschanjman.com/${language}/candidats`);
+      official.search = current.search;
+      official.searchParams.delete('page');
+      official.searchParams.delete('lang');
+      official.hash = current.hash;
+      return official.href;
+    }
+    return fcnPublicPageUrl(current);
   }
 
   function applyLanguage(code) {
