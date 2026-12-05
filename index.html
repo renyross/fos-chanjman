@@ -5944,11 +5944,12 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 <script id="fcn-share-url-script">
 function fcnCurrentPageUrl(source = location.href) {
   const page = new URL(source);
-  const permalink = /^(.*\/)partage\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/.exec(page.pathname);
+  const permalink = /^(.*\/)partage\/(?:(ht|en|es)\/)?([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/.exec(page.pathname);
   if (permalink) {
-    const [, root, route, candidate] = permalink;
+    const [, root, language, route, candidate] = permalink;
     page.pathname = root;
     page.searchParams.set('page', route);
+    if (language && !page.searchParams.has('lang')) page.searchParams.set('lang', language);
     if (route === 'candidat' && candidate) page.searchParams.set('candidat', candidate);
   }
   return page;
@@ -5962,15 +5963,25 @@ function fcnPublicPageUrl(source = location.href) {
   publicPage.search = page.search;
   publicPage.hash = page.hash;
 
+  const language = page.searchParams.get('lang');
+  const locale = ['ht', 'en', 'es'].includes(language) ? language : '';
   const route = page.searchParams.get('page');
-  if (!route || !document.getElementById(`fcn-subpage-${route}`)) return publicPage.href;
+  if (!route) {
+    const home = { ht: 'kreyol/', en: 'english/', es: 'espanol/' }[locale];
+    if (!home) return publicPage.href;
+    const share = new URL(home, publicPage);
+    share.hash = publicPage.hash;
+    return share.href;
+  }
+  if (!document.getElementById(`fcn-subpage-${route}`)) return publicPage.href;
   const candidate = route === 'candidat'
     ? (page.searchParams.get('candidat') || document.documentElement.dataset.fcnCandidateSlug) : '';
   const slug = candidate && /^[a-z0-9-]+$/.test(candidate) ? `${route}/${candidate}` : route;
-  const share = new URL(`partage/${slug}/`, publicPage);
+  const share = new URL(`partage/${locale ? locale + "/" : ""}${slug}/`, publicPage);
   share.search = publicPage.search;
   share.searchParams.delete('page');
   share.searchParams.delete('candidat');
+  share.searchParams.delete('lang');
   share.hash = publicPage.hash;
   return share.href;
 }
@@ -5994,11 +6005,11 @@ function fcnShowPageAddress() {
   const current = fcnCurrentPageUrl();
   const share = new URL(fcnPublicPageUrl(current));
   if (share.origin !== location.origin || share.pathname === location.pathname) return;
-  const base = document.createElement('base');
+  const base = document.head.querySelector('base') || document.createElement('base');
   base.href = new URL('.', current).href;
   try {
     history.replaceState(history.state, '', share.href);
-    document.head.prepend(base);
+    if (!base.isConnected) document.head.prepend(base);
   } catch (error) {
     if (error.name !== 'SecurityError') throw error;
   }
@@ -6897,6 +6908,18 @@ function fcnShowPageAddress() {
 <script id="fcn-language-script">
 const fcnTranslate = (() => {
   const translations = new Map(Object.entries({
+    "Diaspora": ["Dyaspora", "Diaspora", "Diáspora"],
+    "Tournée des colloques départementaux": ["Toune rankont depatmantal yo", "Departmental conference tour", "Gira de coloquios departamentales"],
+    "Communiqués officiels": ["Kominike ofisyèl", "Official statements", "Comunicados oficiales"],
+    "Profil du candidat": ["Pwofil kandida a", "Candidate profile", "Perfil del candidato"],
+    "Réflexion sociétale : Le comportement de l’homme politique haïtien face à la population": ["Refleksyon sou sosyete a: fason politisyen ayisyen aji ak popilasyon an", "A reflection on how Haitian politicians treat the public", "Reflexión social: el comportamiento del político haitiano frente a la población"],
+    "« Vertières pour moi est une mémoire pour tous, une inspiration pour demain »": ["« Pou mwen, Vètyè se yon memwa pou tout moun, yon enspirasyon pou demen »", "“For me, Vertières is a shared memory and an inspiration for tomorrow”", "«Para mí, Vertières es una memoria para todos y una inspiración para el mañana»"],
+    "Le peuple haïtien se meurt.": ["Pèp ayisyen an ap mouri.", "The Haitian people are dying.", "El pueblo haitiano se está muriendo."],
+    "Retourner dans les ruines : manipulation ou stratégie ?": ["Retounen nan dekonm yo: manipilasyon oswa estrateji?", "Returning to the ruins: manipulation or strategy?", "Volver a las ruinas: ¿manipulación o estrategia?"],
+    "234 ans du Bwa Kay Iman : l’héritage qui nous oblige": ["234 lane depi Bwa Kay Iman: eritaj ki ban nou yon devwa", "234 years since Bwa Kay Iman: the legacy that calls us to act", "234 años de Bwa Kay Iman: el legado que nos compromete"],
+    "Fòs Chanjman Nasyonal": ["Fòs Chanjman Nasyonal", "Fòs Chanjman Nasyonal", "Fòs Chanjman Nasyonal"],
+    "Nos sympathies à un membre du parti et grand entrepreneur de Montréal": ["Kondoleyans nou pou yon manm pati a ak yon gwo antreprenè Monreyal", "Our condolences to a party member and leading Montréal entrepreneur", "Nuestras condolencias a un miembro del partido y destacado empresario de Montreal"],
+    "Un CEP face à la candidature de Jean Ernest Muscadin": ["Yon KEP devan kandidati Jean Ernest Muscadin", "The Provisional Electoral Council and Jean Ernest Muscadin’s candidacy", "El Consejo Electoral Provisional ante la candidatura de Jean Ernest Muscadin"],
     "Fòs Chanjman Nasyonal (FCN) place le peuple au cœur de sa vision": ["Fòs Chanjman Nasyonal (FCN) mete pèp la nan kè vizyon li", "Fòs Chanjman Nasyonal (FCN) puts people at the heart of its vision", "Fòs Chanjman Nasyonal (FCN) pone al pueblo en el centro de su visión"],
     "Fòs Chanjman Nasyonal — Accueil": ["Fòs Chanjman Nasyonal — Akèy", "Fòs Chanjman Nasyonal — Home", "Fòs Chanjman Nasyonal — Inicio"],
     "Rechercher sur le site": ["Chèche sou sit la", "Search the website", "Buscar en el sitio"],
@@ -7327,7 +7350,7 @@ const fcnTranslate = (() => {
   }
 
   function currentShareUrl() {
-    return fcnPublicPageUrl(withLanguage(location.href, language));
+    return fcnPublicPageUrl(withLanguage(fcnCurrentPageUrl(), language));
   }
 
   function applyLanguage(code) {
@@ -7342,9 +7365,18 @@ const fcnTranslate = (() => {
     shareInput.setAttribute('aria-label', share.copy);
     shareInput.hidden = true;
     shareStatus.textContent = '';
-    const pageTitle = subpage ? translate(subpageTitle) + ' | Fòs Chanjman Nasyonal' : share.title;
+    const localizedTitle = document.documentElement.dataset.fcnCandidateSlug
+      ? subpageTitle.replace(/ — ([^—]+)$/, (_, office) => ` — ${translate(office)}`)
+      : translate(subpageTitle);
+    const pageTitle = subpage ? localizedTitle + ' | Fòs Chanjman Nasyonal' : share.title;
     shareTitle.forEach(meta => { meta.content = pageTitle; });
-    shareDescription.forEach(meta => { meta.content = share.description; });
+    const description = subpage ? {
+      fr: `Consultez « ${localizedTitle} » sur le site de Fòs Chanjman Nasyonal.`,
+      ht: `Gade « ${localizedTitle} » sou sit Fòs Chanjman Nasyonal la.`,
+      en: `Explore “${localizedTitle}” on the Fòs Chanjman Nasyonal website.`,
+      es: `Consulta «${localizedTitle}» en el sitio de Fòs Chanjman Nasyonal.`
+    }[language] : share.description;
+    shareDescription.forEach(meta => { meta.content = description; });
     shareUrl.content = shareInput.value;
     entries.forEach(update => update());
     if (subpage) document.title = pageTitle;
@@ -7362,8 +7394,7 @@ const fcnTranslate = (() => {
   }
 
   for (const choice of choices) {
-    const url = new URL(location.href);
-    choice.href = withLanguage(url, choice.hreflang);
+    choice.href = withLanguage(fcnCurrentPageUrl(), choice.hreflang);
     choice.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -7371,7 +7402,8 @@ const fcnTranslate = (() => {
       languageMenu.open = false;
       summary.focus();
       try {
-        history.replaceState(history.state, '', choice.href);
+        history.replaceState(history.state, '', withLanguage(fcnCurrentPageUrl(), language));
+        if (subpage) fcnShowPageAddress();
       } catch (error) {
         if (error.name !== 'SecurityError') throw error;
       }
@@ -7392,7 +7424,7 @@ const fcnTranslate = (() => {
     }
   });
 
-  applyLanguage(new URLSearchParams(location.search).get('lang'));
+  applyLanguage(fcnCurrentPageUrl().searchParams.get('lang'));
   return translate;
 })();
 </script>
