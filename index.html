@@ -6002,6 +6002,17 @@ function fcnPublicPageUrl(source = location.href) {
       ['jean-ernest-muscadin', './assets/fcn/jean-ernest-muscadin.jpg']
     ]);
     let resolvedTitle = template.dataset.title + ' | Fòs Chanjman Nasyonal';
+    let routeTranslate = text => text;
+    let routeLanguage = current.searchParams.get('lang');
+    let refreshRouteLanguage = () => {};
+    const localize = (source, values = {}) =>
+      routeTranslate(source).replace(/\{(\w+)\}/g, (placeholder, key) => values[key] ?? placeholder);
+    const formatNumber = value => value.toLocaleString(document.documentElement.lang || 'fr');
+    document.addEventListener('fcn-language-change', event => {
+      routeTranslate = event.detail.translate;
+      routeLanguage = document.documentElement.lang;
+      refreshRouteLanguage();
+    });
     if (target === 'candidats') {
       const table = content.querySelector('.fcn-candidates-table');
       const candidates = parseCandidatesTable(table);
@@ -6083,7 +6094,7 @@ function fcnPublicPageUrl(source = location.href) {
       directory.querySelector('.fcn-candidates-mobile-share').addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(fcnPublicPageUrl());
-          mobileStatus.textContent = 'Lien copié';
+          mobileStatus.textContent = localize('Lien copié');
         } catch {
           mobileStatus.textContent = fcnPublicPageUrl();
         }
@@ -6092,7 +6103,9 @@ function fcnPublicPageUrl(source = location.href) {
       const sortSelect = content.querySelector('.fcn-candidates-sort select');
       sortSelect.value = sort;
       const filterUrl = (changes = {}, pageNumber) => {
-        const url = new URL(current);
+        const url = new URL(location.href);
+        if (routeLanguage && routeLanguage !== 'fr') url.searchParams.set('lang', routeLanguage);
+        else url.searchParams.delete('lang');
         for (const [key, value] of Object.entries({ ...filters, ...changes, liste: pageNumber })) {
           if (value) url.searchParams.set(key, value);
           else url.searchParams.delete(key);
@@ -6140,6 +6153,7 @@ function fcnPublicPageUrl(source = location.href) {
           updateDraft(value === 'president' ? { ...geographyReset, poste: value } : { poste: value });
         });
         tab.setAttribute('data-fcn-external', '');
+        tab.setAttribute('data-fcn-local-route', '');
         if (office === value) tab.setAttribute('aria-current', 'page');
         tabs.append(tab);
       }
@@ -6147,11 +6161,12 @@ function fcnPublicPageUrl(source = location.href) {
       const reset = form.querySelector('.fcn-filter-reset');
       reset.href = filterUrl({ ...geographyReset, poste: '', nom: '' }).href;
       reset.setAttribute('data-fcn-external', '');
+      reset.setAttribute('data-fcn-local-route', '');
       const activeFilters = directory.querySelector('.fcn-candidates-active');
       const showFilterSelection = () => {
         filterScope.textContent = [
-          offices.get(officeSelect.value) || 'Tous les postes',
-          sectionSelect.value || communeSelect.value || departmentSelect.value || 'Tout Haïti',
+          localize(offices.get(officeSelect.value) || 'Tous les postes'),
+          localize(sectionSelect.value || communeSelect.value || departmentSelect.value || 'Tout Haïti'),
           'FCN #83'
         ].join(' · ');
         for (const tab of tabs.children) {
@@ -6167,8 +6182,9 @@ function fcnPublicPageUrl(source = location.href) {
           if (select === communeSelect) changes.section = '';
           link.href = filterUrl(changes).href;
           link.textContent = `${label} ×`;
-          link.setAttribute('aria-label', `Retirer le filtre ${label}`);
+          link.setAttribute('aria-label', localize('Retirer le filtre {label}', { label }));
           link.setAttribute('data-fcn-external', '');
+          link.setAttribute('data-fcn-local-route', '');
           link.addEventListener('click', event => {
             if (!isDrawerClick(event)) return;
             event.preventDefault();
@@ -6216,7 +6232,7 @@ function fcnPublicPageUrl(source = location.href) {
         && (!section || candidate.section === section);
       const updateFilterSubmit = () => {
         if (!mobileLayout.matches) {
-          filterSubmit.textContent = 'Appliquer les filtres';
+          filterSubmit.textContent = localize('Appliquer les filtres');
           return;
         }
         showFilterSelection();
@@ -6228,7 +6244,7 @@ function fcnPublicPageUrl(source = location.href) {
         const count = nameMatches.filter(candidate =>
           (!selectedOffice || candidate.office === selectedOffice)
           && matchesGeography(candidate, departmentSelect.value, communeSelect.value, sectionSelect.value)).length;
-        filterSubmit.textContent = `Afficher ${count.toLocaleString('fr')} résultat${count === 1 ? '' : 's'} →`;
+        filterSubmit.textContent = localize(count === 1 ? 'Afficher {count} résultat →' : 'Afficher {count} résultats →', { count: formatNumber(count) });
       };
       form.addEventListener('change', updateFilterSubmit);
       showFilterSelection();
@@ -6242,7 +6258,7 @@ function fcnPublicPageUrl(source = location.href) {
       const compareNames = new Intl.Collator('fr', { sensitivity: 'base' }).compare;
       records.sort((a, b) => sort === 'za' ? compareNames(b.name, a.name) : compareNames(a.name, b.name));
       const nationwide = counts.get('') ?? 0;
-      const countLabel = count => `${count.toLocaleString('fr')} candidature${count > 1 ? 's' : ''}`;
+      const countLabel = count => localize(count === 1 ? '{count} candidature' : '{count} candidatures', { count: formatNumber(count) });
       const mobileCount = directory.querySelector('.fcn-candidates-mobile-count');
       mobileCount.querySelector('strong').textContent = countLabel(records.length);
       mobileCount.querySelector('span').textContent = filters.departement || '';
@@ -6250,9 +6266,9 @@ function fcnPublicPageUrl(source = location.href) {
       filterToggle.querySelector('.fcn-candidates-mobile-filter-label').textContent =
         activeCount ? `Filtres (${activeCount})` : 'Filtres';
       const mapTitle = mapInfo.querySelector('h3');
-      const overviewSummary = countLabel(mapCandidates.length)
-        + (nationwide ? ` · ${nationwide} à l’échelle nationale` : '');
-      mapSummary.textContent = overviewSummary;
+      const overviewSummary = () => countLabel(mapCandidates.length)
+        + (nationwide ? ` · ${localize('{count} à l’échelle nationale', { count: formatNumber(nationwide) })}` : '');
+      mapSummary.textContent = overviewSummary();
       const mapFilterUrl = changes => {
         const url = filterUrl(changes);
         url.searchParams.set('vue', 'carte');
@@ -6262,6 +6278,7 @@ function fcnPublicPageUrl(source = location.href) {
       mapClear.href = mapFilterUrl(geographyReset);
       mapClear.hidden = !Object.keys(geographyReset).some(key => filters[key]);
       mapClear.setAttribute('data-fcn-external', '');
+      mapClear.setAttribute('data-fcn-local-route', '');
       const zoomIn = content.querySelector('[data-map-zoom="in"]');
       const zoomOut = content.querySelector('[data-map-zoom="out"]');
       const territory = map.querySelector('.fcn-map-territory');
@@ -6282,8 +6299,8 @@ function fcnPublicPageUrl(source = location.href) {
         mapInfo.removeAttribute('data-department-info');
         mapInfo.style.removeProperty('left');
         mapInfo.style.removeProperty('top');
-        mapTitle.textContent = 'Tout Haïti';
-        mapSummary.textContent = overviewSummary;
+        mapTitle.textContent = localize('Tout Haïti');
+        mapSummary.textContent = overviewSummary();
       };
       const positionMapInfo = () => {
         if (!preview) return;
@@ -6322,9 +6339,10 @@ function fcnPublicPageUrl(source = location.href) {
         for (const link of [region, marker, mobileLink]) {
           link.setAttribute('href', href);
           link.setAttribute('data-fcn-external', '');
+          link.setAttribute('data-fcn-local-route', '');
         }
-        region.setAttribute('aria-label', `Zoomer sur ${department}, ${countLabel(count)}`);
-        mobileLink.setAttribute('aria-label', `Zoomer sur ${department}, ${countLabel(count)}`);
+        region.setAttribute('aria-label', `${localize('Zoomer sur {place}', { place: department })}, ${countLabel(count)}`);
+        mobileLink.setAttribute('aria-label', `${localize('Zoomer sur {place}', { place: department })}, ${countLabel(count)}`);
         marker.querySelector('text').textContent = label;
         mobileLink.textContent = label;
         mobileLink.dataset.department = department;
@@ -6338,8 +6356,9 @@ function fcnPublicPageUrl(source = location.href) {
           marker.setAttribute('data-preview', '');
           mapInfo.setAttribute('data-department-info', '');
           mapTitle.textContent = department;
-          const registrationLabel = count === 1 ? 'candidat inscrit aux préliminaires' : 'candidats inscrits aux préliminaires';
-          mapSummary.textContent = `${count.toLocaleString('fr')} ${registrationLabel}`;
+          const registrationLabel = count === 1
+            ? '{count} candidat inscrit aux préliminaires' : '{count} candidats inscrits aux préliminaires';
+          mapSummary.textContent = localize(registrationLabel, { count: formatNumber(count) });
           positionMapInfo();
         };
         const hidePreview = () => {
@@ -6350,7 +6369,7 @@ function fcnPublicPageUrl(source = location.href) {
           event.preventDefault();
           focusBounds = region.getBBox();
           zoomChipName.textContent = department;
-          zoomChip.setAttribute('aria-label', `Revenir à la vue d’ensemble depuis ${department}`);
+          zoomChip.setAttribute('aria-label', localize('Revenir à la vue d’ensemble depuis {place}', { place: department }));
           zoomChip.hidden = false;
           setZoom(2);
         };
@@ -6450,13 +6469,17 @@ function fcnPublicPageUrl(source = location.href) {
       const last = Math.min(first + pageSize, records.length);
       const summary = content.querySelector('.fcn-candidates-summary');
       content.querySelector('#fcn-candidates-results-title').textContent = countLabel(records.length);
-      summary.textContent = records.length ? `${first + 1}–${last} sur ${records.length.toLocaleString('fr')}` : '';
+      const summaryText = () => records.length ? localize('{first}–{last} sur {total}', {
+        first: formatNumber(first + 1), last: formatNumber(last), total: formatNumber(records.length)
+      }) : '';
+      summary.textContent = summaryText();
       summary.hidden = !records.length;
 
       const grid = content.querySelector('.fcn-candidates-grid');
       content.querySelector('.fcn-candidates-empty').hidden = records.length > 0;
       grid.hidden = records.length === 0;
       const cardTemplate = content.querySelector('.fcn-candidate-card-template');
+      const sectionLabels = [];
       for (const candidate of records.slice(first, last)) {
         const card = cardTemplate.content.cloneNode(true);
         const photoUrl = candidatePhotos.get(candidate.slug);
@@ -6482,6 +6505,7 @@ function fcnPublicPageUrl(source = location.href) {
           const section = document.createElement('span');
           section.className = 'fcn-candidate-location-section';
           section.textContent = candidate.section;
+          sectionLabels.push({ element: section, value: candidate.section });
           locality.append(section);
         }
         const position = card.querySelector('.fcn-candidate-position');
@@ -6490,6 +6514,31 @@ function fcnPublicPageUrl(source = location.href) {
       }
 
       const pagination = content.querySelector('.fcn-candidates-pagination');
+      refreshRouteLanguage = () => {
+        updateFilterSubmit();
+        showFilterSelection();
+        mobileCount.querySelector('strong').textContent = countLabel(records.length);
+        const filtersLabel = localize('Filtres');
+        filterToggle.querySelector('.fcn-candidates-mobile-filter-label').textContent =
+          activeCount ? `${filtersLabel} (${formatNumber(activeCount)})` : filtersLabel;
+        directory.querySelector('#fcn-candidates-results-title').textContent = countLabel(records.length);
+        summary.textContent = summaryText();
+        clearPreview();
+        mapTitle.textContent = localize('Tout Haïti');
+        mapSummary.textContent = overviewSummary();
+        for (const link of [...map.querySelectorAll('[data-map-department]'), ...mapDepartments.children]) {
+          const place = link.dataset.mapDepartment || link.dataset.department;
+          link.setAttribute('aria-label', `${localize('Zoomer sur {place}', { place })}, ${countLabel(counts.get(place) ?? 0)}`);
+        }
+        for (const { element, value } of sectionLabels) {
+          const section = /^(\d+)(?:ère|er|ème|e) section (.+)$/i.exec(value);
+          element.textContent = section && routeLanguage !== 'fr'
+            ? localize('Section {number} · {place}', { number: section[1], place: section[2] }) : value;
+        }
+        for (const link of pagination.querySelectorAll('[data-page-number]')) {
+          link.setAttribute('aria-label', localize('Page {number}', { number: link.dataset.pageNumber }));
+        }
+      };
       pagination.hidden = totalPages < 2;
       if (totalPages > 1) {
         const addPageLink = (number, label = String(number)) => {
@@ -6499,7 +6548,8 @@ function fcnPublicPageUrl(source = location.href) {
           link.href = url.href;
           link.textContent = label;
           link.setAttribute('data-fcn-external', '');
-          if (label === String(number)) link.setAttribute('aria-label', `Page ${number}`);
+          link.setAttribute('data-fcn-local-route', '');
+          if (label === String(number)) link.dataset.pageNumber = number;
           if (number === page) link.setAttribute('aria-current', 'page');
           pagination.append(link);
         };
@@ -6553,13 +6603,6 @@ function fcnPublicPageUrl(source = location.href) {
         content.querySelector('.fcn-candidate-meta-party').textContent = 'FCN · #83';
         content.querySelector('.fcn-candidate-meta-locality').textContent = fullLocality;
 
-        const bioParts = [
-          `${candidate.name} se présente au poste de ${candidate.office}`,
-          candidate.position !== '—' ? `(${candidate.position})` : '',
-          `pour ${fullLocality} sous la bannière de Fòs Chanjman Nasyonal (FCN).`
-        ].filter(Boolean).join(' ');
-        content.querySelector('.fcn-candidate-bio-lead').textContent = bioParts;
-
         if (candidate.slug === 'jean-ernest-muscadin') {
           content.querySelector('.fcn-candidate-editorial-note').hidden = false;
         }
@@ -6584,10 +6627,6 @@ function fcnPublicPageUrl(source = location.href) {
           facts.append(item);
         }
 
-        const officeCount = candidates.filter(item => item.office === candidate.office).length;
-        content.querySelector('.fcn-candidate-support-summary').textContent =
-          `${candidate.name} fait partie des ${officeCount} candidature${officeCount > 1 ? 's' : ''} au poste de ${candidate.office} et des ${candidates.length} candidatures portées par Fòs Chanjman Nasyonal.`;
-
         const officeParamMap = new Map([
           ['Président', 'president'], ['Sénateur', 'senateur'], ['Député', 'depute'],
           ['Maire', 'maire'], ['CASEC', 'casec'], ['ASEC', 'asec']
@@ -6611,6 +6650,7 @@ function fcnPublicPageUrl(source = location.href) {
           ...candidates.filter(item => item.slug !== candidate.slug)
         ].filter((item, idx, arr) => arr.findIndex(other => other.slug === item.slug) === idx).slice(0, 4);
 
+        const relatedLabels = [];
         const othersList = content.querySelector('.fcn-candidate-others-list');
         for (const other of related) {
           const li = document.createElement('li');
@@ -6643,6 +6683,7 @@ function fcnPublicPageUrl(source = location.href) {
           const sub = document.createElement('span');
           const otherPlace = other.department || other.place || 'Haïti';
           sub.textContent = `${other.office} · ${otherPlace}`;
+          relatedLabels.push({ element: sub, office: other.office, place: otherPlace });
           info.append(title, sub);
 
           const arrow = document.createElement('span');
@@ -6661,7 +6702,7 @@ function fcnPublicPageUrl(source = location.href) {
           const shareUrl = fcnPublicPageUrl(candidateProfileUrl(candidate, new URL(location.href), false));
           try {
             if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-              await navigator.share({ title: `${candidate.name} — ${candidate.office} | FCN`, url: shareUrl });
+              await navigator.share({ title: `${candidate.name} — ${localize(candidate.office)} | FCN`, url: shareUrl });
               return;
             }
             await navigator.clipboard.writeText(shareUrl);
@@ -6714,6 +6755,32 @@ function fcnPublicPageUrl(source = location.href) {
         });
 
         resolvedTitle = `${candidate.name} — ${candidate.office} | Fòs Chanjman Nasyonal`;
+        refreshRouteLanguage = () => {
+          const office = localize(candidate.office);
+          const place = localize(fullLocality);
+          const position = candidate.position === '—' ? '' : ` (${localize(candidate.position)})`;
+          const title = `${candidate.name} — ${office} | Fòs Chanjman Nasyonal`;
+          document.title = title;
+          for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+            meta.content = title;
+          }
+          container.querySelector('.fcn-candidate-kicker').textContent =
+            `${localize(roleLabel)} · ${office} · ${localize(scopeLabel)}`;
+          container.querySelector('.fcn-candidate-meta-office').textContent = office;
+          container.querySelector('.fcn-candidate-meta-locality').textContent = place;
+          if (photoUrl) container.querySelector('.fcn-candidate-portrait').alt = localize('Portrait de {name}', { name: candidate.name });
+          container.querySelector('.fcn-candidate-bio-lead').textContent = localize(
+            '{name} se présente au poste de {office}{position} pour {place} sous la bannière de Fòs Chanjman Nasyonal (FCN).',
+            { name: candidate.name, office, position, place }
+          );
+          container.querySelector('.fcn-candidate-support-summary').textContent = localize(
+            '{name} figure parmi les candidatures au poste de {office}. Fòs Chanjman Nasyonal présente {total} candidatures au total.',
+            { name: candidate.name, office, total: formatNumber(candidates.length) }
+          );
+          for (const related of relatedLabels) {
+            related.element.textContent = `${localize(related.office)} · ${localize(related.place)}`;
+          }
+        };
       }
     }
     container.append(content);
@@ -6996,6 +7063,111 @@ const fcnTranslate = (() => {
     "Autre": ["Lòt", "Other", "Otro"],
     "À saisir sur Zeffy : {amount} $ · don ponctuel": ["Antre sou Zeffy: {amount} $ · don yon sèl fwa", "Enter on Zeffy: ${amount} · one-time donation", "Introduce en Zeffy: {amount} $ · donación única"],
     "À saisir sur Zeffy : {amount} $ · don régulier": ["Antre sou Zeffy: {amount} $ · don regilye", "Enter on Zeffy: ${amount} · recurring donation", "Introduce en Zeffy: {amount} $ · donación periódica"],
+    "Les candidats du FCN": ["Kandida FCN yo", "FCN candidates", "Candidatos del FCN"],
+    "Découvrez les candidats de": ["Dekouvri kandida", "Meet the candidates of", "Conozca a los candidatos de"],
+    ", leurs postes et les territoires qu’ils souhaitent représenter.": ["yo, pòs yo ak zòn yo vle reprezante.", ", the offices they are running for and the areas they seek to represent.", ", los cargos a los que aspiran y los territorios que buscan representar."],
+    "Découvrir les candidats": ["Dekouvri kandida yo", "Meet the candidates", "Conocer a los candidatos"],
+    "Découvrir le Conseil administratif": ["Dekouvri Konsèy administrasyon an", "Meet the Board of Directors", "Conocer al Consejo de Administración"],
+    "Les candidatures": ["Kandidati yo", "Candidacies", "Candidaturas"],
+    "Rechercher un nom ou un prénom": ["Chèche yon non oswa yon prenon", "Search by first or last name", "Buscar por nombre o apellido"],
+    "Rechercher un nom ou un prénom…": ["Chèche yon non oswa yon prenon…", "Search by first or last name…", "Buscar por nombre o apellido…"],
+    "Filtres": ["Filtè", "Filters", "Filtros"],
+    "Vue des candidatures": ["Fason pou wè kandidati yo", "Candidate directory view", "Vista de candidaturas"],
+    "Carte": ["Kat", "Map", "Mapa"],
+    "Liste": ["Lis", "List", "Lista"],
+    "Copier le lien": ["Kopye lyen an", "Copy link", "Copiar enlace"],
+    "Candidatures par poste": ["Kandidati selon pòs", "Candidacies by office", "Candidaturas por cargo"],
+    "Vous consultez": ["W ap gade", "You’re viewing", "Está viendo"],
+    "Filtres actifs": ["Filtè ki aktive", "Active filters", "Filtros activos"],
+    "Voir la carte ↓": ["Gade kat la ↓", "View map ↓", "Ver mapa ↓"],
+    "Filtrer le répertoire": ["Filtre repètwa a", "Filter the directory", "Filtrar el directorio"],
+    "Fermer les filtres": ["Fèmen filtè yo", "Close filters", "Cerrar filtros"],
+    "Affiner la recherche": ["Afinen rechèch la", "Refine your search", "Afinar la búsqueda"],
+    "Réinitialiser": ["Reyajiste", "Reset", "Restablecer"],
+    "Poste électif": ["Pòs elektif", "Elected office", "Cargo electivo"],
+    "Tous les postes": ["Tout pòs", "All offices", "Todos los cargos"],
+    "Département": ["Depatman", "Department", "Departamento"],
+    "Tous les départements": ["Tout depatman", "All departments", "Todos los departamentos"],
+    "Commune / circonscription": ["Komin / sikonskripsyon", "Commune / constituency", "Comuna / circunscripción"],
+    "Toutes les communes": ["Tout komin", "All communes", "Todas las comunas"],
+    "Section / localité": ["Seksyon / lokalite", "Section / locality", "Sección / localidad"],
+    "Toutes les sections": ["Tout seksyon", "All sections", "Todas las secciones"],
+    "Appliquer les filtres": ["Aplike filtè yo", "Apply filters", "Aplicar filtros"],
+    "Tout Haïti": ["Tout Ayiti", "All of Haiti", "Todo Haití"],
+    "Carte interactive des départements d’Haïti": ["Kat entèaktif depatman Ayiti yo", "Interactive map of Haiti’s departments", "Mapa interactivo de los departamentos de Haití"],
+    "Zoom de la carte": ["Zoum kat la", "Map zoom", "Zoom del mapa"],
+    "Agrandir la carte": ["Agrandi kat la", "Zoom in", "Acercar el mapa"],
+    "Réduire la carte": ["Diminye kat la", "Zoom out", "Alejar el mapa"],
+    "↶ Vue d’ensemble": ["↶ Gade tout kat la", "↶ Overview", "↶ Vista general"],
+    "× Effacer la sélection": ["× Efase seleksyon an", "× Clear selection", "× Borrar selección"],
+    "Candidatures par département": ["Kandidati selon depatman", "Candidacies by department", "Candidaturas por departamento"],
+    "Limites administratives ·": ["Limit administratif ·", "Administrative boundaries ·", "Límites administrativos ·"],
+    "Trier": ["Triye", "Sort", "Ordenar"],
+    "Trier par nom": ["Triye selon non", "Sort by name", "Ordenar por nombre"],
+    "Aucune candidature ne correspond à ces filtres.": ["Pa gen okenn kandidati ki koresponn ak filtè sa yo.", "No candidacies match these filters.", "Ninguna candidatura coincide con estos filtros."],
+    "Pages des candidatures": ["Paj kandidati yo", "Candidacy pages", "Páginas de candidaturas"],
+    "Numéro de parti 83": ["Nimewo pati a 83", "Party number 83", "Número de partido 83"],
+    "Voir le profil →": ["Gade pwofil la →", "View profile →", "Ver perfil →"],
+    "Tout": ["Tout", "All", "Todo"],
+    "Président": ["Prezidan", "President", "Presidente"],
+    "Sénateur": ["Senatè", "Senator", "Senador"],
+    "Député": ["Depite", "Deputy", "Diputado"],
+    "Maire": ["Majistra", "Mayor", "Alcalde"],
+    "Haïti": ["Ayiti", "Haiti", "Haití"],
+    "Titulaire": ["Titilè", "Principal", "Titular"],
+    "Position non renseignée": ["Pozisyon an pa endike", "Position not specified", "Posición no indicada"],
+    "Précédente": ["Anvan", "Previous", "Anterior"],
+    "Suivante": ["Apre", "Next", "Siguiente"],
+    "{count} candidature": ["{count} kandidati", "{count} candidacy", "{count} candidatura"],
+    "{count} candidatures": ["{count} kandidati", "{count} candidacies", "{count} candidaturas"],
+    "{count} à l’échelle nationale": ["{count} nan nivo nasyonal", "{count} nationwide", "{count} a nivel nacional"],
+    "{count} candidat inscrit aux préliminaires": ["{count} kandida ki enskri pou preliminè yo", "{count} candidate registered in the preliminary round", "{count} candidato inscrito en las preliminares"],
+    "{count} candidats inscrits aux préliminaires": ["{count} kandida ki enskri pou preliminè yo", "{count} candidates registered in the preliminary round", "{count} candidatos inscritos en las preliminares"],
+    "Afficher {count} résultat →": ["Montre {count} rezilta →", "Show {count} result →", "Mostrar {count} resultado →"],
+    "Afficher {count} résultats →": ["Montre {count} rezilta →", "Show {count} results →", "Mostrar {count} resultados →"],
+    "{first}–{last} sur {total}": ["{first}–{last} sou {total}", "{first}–{last} of {total}", "{first}–{last} de {total}"],
+    "Retirer le filtre {label}": ["Retire filtè {label} la", "Remove the {label} filter", "Quitar el filtro {label}"],
+    "Zoomer sur {place}": ["Zoume sou {place}", "Zoom in on {place}", "Acercar {place}"],
+    "Revenir à la vue d’ensemble depuis {place}": ["Retounen sou tout kat la depi {place}", "Return to the overview from {place}", "Volver a la vista general desde {place}"],
+    "Page {number}": ["Paj {number}", "Page {number}", "Página {number}"],
+    "Détails de la candidature": ["Detay sou kandidati a", "Candidacy details", "Detalles de la candidatura"],
+    "Un article détaillé consacré à cette candidature est disponible dans le Journal du FCN.": ["Gen yon atik detaye sou kandidati sa a nan Jounal FCN an.", "A detailed article about this candidacy is available in the FCN Journal.", "Hay un artículo detallado sobre esta candidatura en el Diario del FCN."],
+    "Lire l’article dans le Journal": ["Li atik la nan Jounal la", "Read the article in the Journal", "Leer el artículo en el Diario"],
+    "La biographie complète apparaîtra ici dès sa publication par Fòs Chanjman Nasyonal et les sources officielles.": ["Biyografi konplè a ap parèt la lè Fòs Chanjman Nasyonal ak sous ofisyèl yo pibliye li.", "The full biography will appear here once Fòs Chanjman Nasyonal and official sources publish it.", "La biografía completa aparecerá aquí cuando Fòs Chanjman Nasyonal y las fuentes oficiales la publiquen."],
+    "Engagements et valeurs": ["Angajman ak valè", "Commitments and values", "Compromisos y valores"],
+    "Fòs Chanjman Nasyonal porte un programme fondé sur l’équité, la transparence, la justice sociale et l’inclusion pour toute la population haïtienne.": ["Fòs Chanjman Nasyonal pote yon pwogram ki baze sou ekite, transparans, jistis sosyal ak enklizyon pou tout popilasyon ayisyen an.", "Fòs Chanjman Nasyonal promotes a platform based on fairness, transparency, social justice and inclusion for all Haitians.", "Fòs Chanjman Nasyonal impulsa un programa basado en la equidad, la transparencia, la justicia social y la inclusión de toda la población haitiana."],
+    "Nos priorités couvrent l’éducation et la sensibilisation, le développement communautaire local et la préservation du patrimoine national.": ["Priyorite nou yo se edikasyon ak sansibilizasyon, devlopman kominotè lokal ak prezèvasyon patrimwàn nasyonal la.", "Our priorities include education and awareness, local community development and preservation of national heritage.", "Nuestras prioridades incluyen la educación y la sensibilización, el desarrollo comunitario local y la preservación del patrimonio nacional."],
+    "Découvrir nos 15 valeurs": ["Dekouvri 15 valè nou yo", "Explore our 15 values", "Conocer nuestros 15 valores"],
+    "Voir les projets du FCN": ["Gade pwojè FCN yo", "View FCN projects", "Ver los proyectos del FCN"],
+    "Informations de candidature": ["Enfòmasyon sou kandidati a", "Candidacy information", "Información de la candidatura"],
+    "Contacter Fòs Chanjman Nasyonal": ["Kontakte Fòs Chanjman Nasyonal", "Contact Fòs Chanjman Nasyonal", "Contactar con Fòs Chanjman Nasyonal"],
+    "Source": ["Sous", "Source", "Fuente"],
+    "Liste officielle des candidatures de Fòs Chanjman Nasyonal.": ["Lis ofisyèl kandidati Fòs Chanjman Nasyonal yo.", "Official list of Fòs Chanjman Nasyonal candidacies.", "Lista oficial de candidaturas de Fòs Chanjman Nasyonal."],
+    "Consulter toute la liste": ["Gade tout lis la", "View the full list", "Consultar la lista completa"],
+    "Nom complet": ["Non konplè", "Full name", "Nombre completo"],
+    "Position": ["Pozisyon", "Position", "Posición"],
+    "Non renseignée": ["Pa endike", "Not specified", "No indicada"],
+    "Sexe": ["Sèks", "Sex", "Sexo"],
+    "Féminin": ["Fanm", "Female", "Femenino"],
+    "Masculin": ["Gason", "Male", "Masculino"],
+    "Territoire": ["Teritwa", "Territory", "Territorio"],
+    "Section {number} · {place}": ["Seksyon {number} · {place}", "Section {number} · {place}", "Sección {number} · {place}"],
+    "Section communale": ["Seksyon kominal", "Communal section", "Sección comunal"],
+    "Parti politique": ["Pati politik", "Political party", "Partido político"],
+    "Candidat": ["Kandida", "Candidate", "Candidato"],
+    "Candidate": ["Kandida", "Candidate", "Candidata"],
+    "National": ["Nasyonal", "Nationwide", "Nacional"],
+    "Portrait de {name}": ["Pòtrè {name}", "Portrait of {name}", "Retrato de {name}"],
+    "{name} se présente au poste de {office}{position} pour {place} sous la bannière de Fòs Chanjman Nasyonal (FCN).": ["{name} kandida pou pòs {office}{position} pou {place} anba banyè Fòs Chanjman Nasyonal (FCN).", "{name} is running for {office}{position} in {place} for Fòs Chanjman Nasyonal (FCN).", "{name} se presenta al cargo de {office}{position} por {place} bajo la bandera de Fòs Chanjman Nasyonal (FCN)."],
+    "{name} figure parmi les candidatures au poste de {office}. Fòs Chanjman Nasyonal présente {total} candidatures au total.": ["{name} sou lis kandida pou pòs {office}. Fòs Chanjman Nasyonal prezante {total} kandidati antou.", "{name} is among the candidates for {office}. Fòs Chanjman Nasyonal is fielding {total} candidacies in total.", "{name} figura entre las candidaturas al cargo de {office}. Fòs Chanjman Nasyonal presenta {total} candidaturas en total."],
+    "1er Adjoint": ["1ye adjwen", "1st deputy", "1.º adjunto"],
+    "2ème Adjoint": ["2yèm adjwen", "2nd deputy", "2.º adjunto"],
+    "3ème Adjoint": ["3yèm adjwen", "3rd deputy", "3.º adjunto"],
+    "4ème Adjoint": ["4yèm adjwen", "4th deputy", "4.º adjunto"],
+    "5ème Adjoint": ["5yèm adjwen", "5th deputy", "5.º adjunto"],
+    "6ème Adjoint": ["6yèm adjwen", "6th deputy", "6.º adjunto"],
+    "7ème Adjoint": ["7yèm adjwen", "7th deputy", "7.º adjunto"],
+    "8ème Adjoint": ["8yèm adjwen", "8th deputy", "8.º adjunto"],
     "Nos candidats": ["Kandida nou yo", "Our candidates", "Nuestros candidatos"],
     "Candidats": ["Kandida yo", "Candidates", "Candidatos"],
     "Photo à venir": ["Foto ap vini", "Photo coming soon", "Foto próximamente"],
@@ -7120,7 +7292,7 @@ const fcnTranslate = (() => {
     shareUrl.content = shareInput.value;
     entries.forEach(update => update());
     if (subpage) document.title = pageTitle;
-    for (const link of localLinks) link.href = withLanguage(link.href, language);
+    for (const link of localLinks) link.setAttribute('href', withLanguage(new URL(link.getAttribute('href'), location.href), language));
     summary.textContent = language.toUpperCase();
     summary.setAttribute('aria-label', selected.dataset.languageLabel);
     choices.forEach(choice => {
@@ -7129,7 +7301,7 @@ const fcnTranslate = (() => {
     });
     const play = document.querySelector('.fcn-podcast-play');
     if (play) play.setAttribute('aria-label', translate(play.firstElementChild.textContent === 'Ⅱ' ? 'Mettre en pause' : 'Lire'));
-    document.dispatchEvent(new Event('fcn-language-change'));
+    document.dispatchEvent(new CustomEvent('fcn-language-change', { detail: { translate } }));
   }
 
   for (const choice of choices) {
