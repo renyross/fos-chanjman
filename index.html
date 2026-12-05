@@ -999,8 +999,8 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   .fcn-candidates-mobile-views{display:flex;margin-inline-start:auto}
   .fcn-candidates-mobile-views button:first-child{border-radius:6px 0 0 6px}
   .fcn-candidates-mobile-views button:last-child{border-radius:0 6px 6px 0}
-  .fcn-candidates-mobile-count{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#543d5e;font-size:.8rem}
-  .fcn-candidates-mobile-count strong{color:#341544;font-size:1.2rem}
+  .fcn-candidates-mobile-place{margin:0;text-align:right;color:#543d5e;font-size:.8rem}
+  .fcn-candidates-mobile-place:empty{display:none}
   .fcn-candidates-mobile-status{margin:0;color:#652b87;font-size:.8rem;overflow-wrap:anywhere}
   .fcn-candidates-mobile-status:empty{display:none}
   .fcn-candidates-filter-drawer[open]{position:fixed;inset:0 0 0 auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(92vw,430px);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-left:1px solid #e8dceb;background:#fff;color:#341544}
@@ -1024,7 +1024,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
   .fcn-candidates-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fcn-filter-heading{grid-column:1/-1}
   .fcn-candidates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fcn-candidates-directory[data-mobile-view="liste"] :is(.fcn-candidates-map,.fcn-candidates-mobile-count,.fcn-map-zoom-chip){display:none}
+  .fcn-candidates-directory[data-mobile-view="liste"] :is(.fcn-candidates-map,.fcn-candidates-mobile-place,.fcn-map-zoom-chip){display:none}
 }
 @media(max-width:360px){.fcn-candidates-filters,.fcn-candidates-grid{grid-template-columns:minmax(0,1fr)}}
 .fcn-candidate-profile{padding-block:clamp(28px,4.5vw,56px) clamp(48px,7vw,92px);background:#fff;color:#341544}
@@ -4109,7 +4109,7 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
           <button type="button" class="fcn-candidates-mobile-share" aria-label="Copier le lien" title="Copier le lien"><span class="fcn-toolbar-icon fcn-toolbar-icon--link" aria-hidden="true"></span></button>
         </div>
         <p class="fcn-candidates-mobile-status" role="status"></p>
-        <div class="fcn-candidates-mobile-count"><strong></strong><span></span></div>
+        <p class="fcn-candidates-mobile-place"></p>
       </div>
       <nav id="fcn-candidates-tabs" class="fcn-candidates-tabs" aria-label="Candidatures par poste"></nav>
       <div class="fcn-candidates-view">
@@ -6269,9 +6269,7 @@ function fcnPublicPageUrl(source = location.href) {
       records.sort((a, b) => sort === 'za' ? compareNames(b.name, a.name) : compareNames(a.name, b.name));
       const nationwide = counts.get('') ?? 0;
       const countLabel = count => localize(count === 1 ? '{count} candidature' : '{count} candidatures', { count: formatNumber(count) });
-      const mobileCount = directory.querySelector('.fcn-candidates-mobile-count');
-      mobileCount.querySelector('strong').textContent = countLabel(records.length);
-      mobileCount.querySelector('span').textContent = filters.departement || '';
+      directory.querySelector('.fcn-candidates-mobile-place').textContent = filters.departement || '';
       const activeCount = selects.filter(select => select.value).length;
       filterToggle.querySelector('.fcn-candidates-mobile-filter-label').textContent =
         activeCount ? `Filtres (${activeCount})` : 'Filtres';
@@ -6527,7 +6525,6 @@ function fcnPublicPageUrl(source = location.href) {
       refreshRouteLanguage = () => {
         updateFilterSubmit();
         showFilterSelection();
-        mobileCount.querySelector('strong').textContent = countLabel(records.length);
         const filtersLabel = localize('Filtres');
         filterToggle.querySelector('.fcn-candidates-mobile-filter-label').textContent =
           activeCount ? `${filtersLabel} (${formatNumber(activeCount)})` : filtersLabel;
