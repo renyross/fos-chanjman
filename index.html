@@ -81,9 +81,6 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 .fcn-language-share-url{display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:4px;padding:6px;color:#432052;font-size:14px}
 .fcn-language-share[hidden],.fcn-language-share-url[hidden],.fcn-language-share-status:empty{display:none}
 .fcn-language-share-status{display:block;padding:4px 12px;color:#432052;font-size:13px}
-.fcn-whatsapp-share{display:inline-flex;align-items:center;width:fit-content;min-height:44px;margin-block:0 12px;padding:8px 14px;border:1px solid #dfd0e6;border-radius:8px;background:#fff;color:#432052;font-size:14px;font-weight:700;text-decoration:none}
-.fcn-whatsapp-share:hover,.fcn-whatsapp-share:focus-visible{background:#f4eaf8}
-.fcn-whatsapp-share[hidden]{display:none}
 .fcn-subpanel a{display:block;padding:9px 12px;color:#432052;font-size:14px;border-radius:6px}
 .fcn-subpanel a:hover,.fcn-subpanel a:focus-visible{background:#f4eaf8}
 .fcn-button{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:46px;padding:10px 17px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:800;line-height:1.2}
@@ -7315,17 +7312,6 @@ const fcnTranslate = (() => {
   const choices = [...languageMenu.querySelectorAll('a[hreflang]')];
   const languages = ['ht', 'en', 'es'];
   const subpage = document.querySelector('#fcn-subpage main');
-  const whatsappShare = document.createElement('a');
-  whatsappShare.className = 'fcn-whatsapp-share';
-  whatsappShare.textContent = 'Pataje sou WhatsApp';
-  whatsappShare.target = '_blank';
-  whatsappShare.rel = 'noopener noreferrer';
-  whatsappShare.hidden = true;
-  if (subpage) {
-    subpage.querySelector('.fcn-subpage-crumb, h1')?.after(whatsappShare);
-  } else {
-    document.querySelector('.fcn-hero-actions')?.append(whatsappShare);
-  }
   const subpageTitle = subpage ? document.title.replace(/ \| Fòs Chanjman Nasyonal$/, '') : '';
   const roots = document.querySelectorAll('title, .fcn-header, .fcn-hero, .fcn-home-main, #fcn-subpage main, .fcn-site-footer, .fcn-back-top');
   const localLinks = document.querySelectorAll('a[data-fcn-local-route]');
@@ -7380,17 +7366,6 @@ const fcnTranslate = (() => {
     return fcnPublicPageUrl(current);
   }
 
-  function updateWhatsAppShare() {
-    whatsappShare.hidden = language !== 'ht';
-    if (whatsappShare.hidden) return;
-    const url = new URL('https://wa.me/');
-    url.searchParams.set('text', currentShareUrl());
-    whatsappShare.href = url.href;
-  }
-
-  whatsappShare.addEventListener('click', updateWhatsAppShare);
-  window.addEventListener('hashchange', updateWhatsAppShare);
-
   function applyLanguage(code) {
     const selected = choices.find(choice => choice.hreflang === code) ?? choices[0];
     language = selected.hreflang;
@@ -7400,7 +7375,6 @@ const fcnTranslate = (() => {
       ? ({fr: 'Partager cette page', ht: 'Pataje paj sa a', en: 'Share this page', es: 'Compartir esta página'})[language]
       : share.button;
     shareInput.value = currentShareUrl();
-    updateWhatsAppShare();
     shareInput.setAttribute('aria-label', share.copy);
     shareInput.hidden = true;
     shareStatus.textContent = '';
