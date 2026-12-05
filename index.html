@@ -5942,8 +5942,20 @@ body.brz{--fcn-section-title-size:clamp(32px,4.2vw,61px);--fcn-font:Manrope,Aria
 </main>
 </template>
 <script id="fcn-share-url-script">
-function fcnPublicPageUrl(source = location.href) {
+function fcnCurrentPageUrl(source = location.href) {
   const page = new URL(source);
+  const permalink = /^(.*\/)partage\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/.exec(page.pathname);
+  if (permalink) {
+    const [, root, route, candidate] = permalink;
+    page.pathname = root;
+    page.searchParams.set('page', route);
+    if (route === 'candidat' && candidate) page.searchParams.set('candidat', candidate);
+  }
+  return page;
+}
+
+function fcnPublicPageUrl(source = location.href) {
+  const page = fcnCurrentPageUrl(source);
   const localHosts = ['localhost', '127.0.0.1', '[::1]'];
   const hosted = ['http:', 'https:'].includes(page.protocol) && !localHosts.includes(page.hostname);
   const publicPage = hosted ? new URL(page) : new URL('https://renyross.github.io/fos-chanjman/');
@@ -5952,8 +5964,9 @@ function fcnPublicPageUrl(source = location.href) {
 
   const route = page.searchParams.get('page');
   if (!route || !document.getElementById(`fcn-subpage-${route}`)) return publicPage.href;
-  const candidate = route === 'candidat' ? document.documentElement.dataset.fcnCandidateSlug : '';
-  const slug = candidate ? `${route}/${candidate}` : route;
+  const candidate = route === 'candidat'
+    ? (page.searchParams.get('candidat') || document.documentElement.dataset.fcnCandidateSlug) : '';
+  const slug = candidate && /^[a-z0-9-]+$/.test(candidate) ? `${route}/${candidate}` : route;
   const share = new URL(`partage/${slug}/`, publicPage);
   share.search = publicPage.search;
   share.searchParams.delete('page');
@@ -5961,12 +5974,26 @@ function fcnPublicPageUrl(source = location.href) {
   share.hash = publicPage.hash;
   return share.href;
 }
+
+function fcnShowPageAddress() {
+  const current = fcnCurrentPageUrl();
+  const share = new URL(fcnPublicPageUrl(current));
+  if (share.origin !== location.origin || share.pathname === location.pathname) return;
+  const base = document.createElement('base');
+  base.href = new URL('.', current).href;
+  try {
+    history.replaceState(history.state, '', share.href);
+    document.head.prepend(base);
+  } catch (error) {
+    if (error.name !== 'SecurityError') throw error;
+  }
+}
 </script>
 <script id="fcn-index-subpage-script">
 (() => {
   const subpages = [...document.querySelectorAll('template[data-title]')];
   const routes = new Set(subpages.map(template => template.id.slice('fcn-subpage-'.length)));
-  const current = new URL(location.href);
+  const current = fcnCurrentPageUrl();
   const target = current.searchParams.get('page');
   const navigation = performance.getEntriesByType('navigation')[0];
   if (target === 'diaspora' && current.hash === '#retombees-diaspora' && navigation?.type === 'reload') {
@@ -6078,7 +6105,9 @@ function fcnPublicPageUrl(source = location.href) {
           const view = button.dataset.mobileView;
           setMobileView(view);
           current.searchParams.set('vue', view);
-          history.replaceState(history.state, '', current.href);
+          const address = new URL(location.href);
+          address.searchParams.set('vue', view);
+          history.replaceState(history.state, '', address.href);
         });
       }
       const filterDrawer = directory.querySelector('.fcn-candidates-filter-drawer');
@@ -6113,7 +6142,7 @@ function fcnPublicPageUrl(source = location.href) {
       const sortSelect = content.querySelector('.fcn-candidates-sort select');
       sortSelect.value = sort;
       const filterUrl = (changes = {}, pageNumber) => {
-        const url = new URL(location.href);
+        const url = fcnCurrentPageUrl();
         if (routeLanguage && routeLanguage !== 'fr') url.searchParams.set('lang', routeLanguage);
         else url.searchParams.delete('lang');
         for (const [key, value] of Object.entries({ ...filters, ...changes, liste: pageNumber })) {
@@ -6583,6 +6612,7 @@ function fcnPublicPageUrl(source = location.href) {
       const candidate = candidates.find(item => item.slug === requestedSlug) ?? candidates[0];
       if (candidate) {
         document.documentElement.dataset.fcnCandidateSlug = candidate.slug;
+        current.searchParams.set('candidat', candidate.slug);
         const isFemale = candidate.sex === 'F';
         const roleLabel = isFemale ? 'Candidate' : 'Candidat';
         const localityText = [candidate.place, candidate.commune && candidate.department].filter(Boolean).join(', ') || 'Haïti';
@@ -6707,7 +6737,7 @@ function fcnPublicPageUrl(source = location.href) {
         const shareBtn = content.querySelector('.fcn-candidate-share-btn');
         const shareStatus = content.querySelector('.fcn-candidate-share-status');
         shareBtn.addEventListener('click', async () => {
-          const shareUrl = fcnPublicPageUrl(candidateProfileUrl(candidate, new URL(location.href), false));
+          const shareUrl = fcnPublicPageUrl(candidateProfileUrl(candidate, fcnCurrentPageUrl(), false));
           try {
             if (navigator.share && matchMedia('(pointer: coarse)').matches) {
               await navigator.share({ title: `${candidate.name} — ${localize(candidate.office)} | FCN`, url: shareUrl });
@@ -6813,6 +6843,10 @@ function fcnPublicPageUrl(source = location.href) {
       });
     }
     document.title = resolvedTitle;
+    const validProfile = target === 'candidat' && document.documentElement.dataset.fcnCandidateSlug;
+    if (validProfile && current.searchParams.get('candidat') !== new URL(location.href).searchParams.get('candidat')) {
+      history.replaceState(history.state, '', current.href);
+    }
     const restoreCandidateScroll = target === 'candidats' && navigation?.type === 'reload';
     if (current.hash && !restoreCandidateScroll) {
       requestAnimationFrame(() => document.getElementById(current.hash.slice(1))?.scrollIntoView());
@@ -6823,7 +6857,10 @@ function fcnPublicPageUrl(source = location.href) {
     if (link.closest('.fcn-language') || link.hasAttribute('data-fcn-external')) continue;
     const reference = link.getAttribute('href');
     if (reference.startsWith('#')) {
-      if (link.closest('#fcn-subpage')) link.href = new URL(reference, current).href;
+      if (link.closest('#fcn-subpage')) {
+        const address = new URL(fcnPublicPageUrl(current));
+        link.href = new URL(reference, address.origin === location.origin ? address : current).href;
+      }
       continue;
     }
     const href = new URL(link.href);
@@ -6844,6 +6881,7 @@ function fcnPublicPageUrl(source = location.href) {
     if (slug && slug === target) link.setAttribute('aria-current', 'page');
     if (slug === 'a-propos-de-nous') link.setAttribute('data-fcn-about-link', '');
   }
+  if (template) fcnShowPageAddress();
 })();
 </script>
 <script id="fcn-language-script">
